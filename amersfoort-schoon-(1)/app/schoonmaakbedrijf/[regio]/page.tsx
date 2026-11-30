@@ -10,6 +10,8 @@ import { TrustMarquee } from "@/components/TrustMarquee";
 import { HowItWorks } from "@/components/HowItWorks";
 import { formatCityName, getClusterCities, getRegioInfo, regioData } from "@/lib/regios";
 import { constructMetadata } from "@/lib/seo";
+import { getRegioOverride } from "@/lib/regio-overrides";
+import { RegioCardSections } from "@/components/RegioCardSections";
 
 export function generateStaticParams() {
   return Object.keys(regioData).map((regio) => ({ regio }));
@@ -21,10 +23,13 @@ export async function generateMetadata({ params }: { params: { regio: string } }
 
   const city = formatCityName(safeRegio);
   const info = getRegioInfo(safeRegio);
+  const override = getRegioOverride("schoonmaakbedrijf", safeRegio);
 
   return constructMetadata({
-    title: `Schoonmaakbedrijf ${city} | Kantoor, Praktijk & Oplevering`,
-    description: `Zakelijk schoonmaakbedrijf in ${city} (${info.bedrijventerreinen}) en omgeving. Vaste schoonmaakploeg voor kantoren, praktijken, hotels en bouwoplevering.`,
+    title: override?.title ?? `Schoonmaakbedrijf ${city} | Kantoor, Praktijk & Oplevering`,
+    description:
+      override?.description ??
+      `Zakelijk schoonmaakbedrijf in ${city} (${info.bedrijventerreinen}) en omgeving. Vaste schoonmaakploeg voor kantoren, praktijken, hotels en bouwoplevering.`,
     path: `/schoonmaakbedrijf/${safeRegio}`,
   });
 }
@@ -36,6 +41,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
   const city = formatCityName(safeRegio);
   const info = getRegioInfo(safeRegio);
   const nearbyClusterSlugs = getClusterCities(info.cluster, safeRegio).slice(0, 6);
+  const override = getRegioOverride("schoonmaakbedrijf", safeRegio);
 
   return (
     <main className="relative w-full overflow-hidden">
@@ -45,17 +51,37 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
             <MapPin className="h-3.5 w-3.5" /> Werkzaam in {city} &amp; omgeving
           </span>
           <h1 className="mb-6 text-4xl font-medium text-white md:text-6xl">
-            Schoonmaakbedrijf <span className="text-[#E6D3AC]">{city}</span>
+            {override?.h1Prefix ?? "Schoonmaakbedrijf"} <span className="text-[#E6D3AC]">{city}</span>
           </h1>
           <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
-            Professionele schoonmaak voor bedrijven, instellingen en vastgoed in {city}. {info.highlight}
+            {override?.intro ??
+              `Professionele schoonmaak voor bedrijven, instellingen en vastgoed in ${city}. ${info.highlight}`}
           </p>
+          {override && (
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link
+                href="#contact"
+                className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#F5F3EE] px-7 text-sm font-bold text-accent transition-colors hover:bg-[#E6D3AC]"
+              >
+                Vrijblijvende offerte aanvragen
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href={`/kantoorschoonmaak/${safeRegio}`}
+                className="inline-flex min-h-14 items-center justify-center border border-[#F5F3EE]/70 px-7 text-sm font-bold text-[#F5F3EE] transition-colors hover:bg-[#F5F3EE] hover:text-accent"
+              >
+                Kantoorschoonmaak in {city}
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
       <div className="bg-background py-8">
         <TrustMarquee />
       </div>
+
+      {override?.cardSections && <RegioCardSections sections={override.cardSections} />}
 
       <section className="bg-white py-20 border-b border-[#DDD9CC]">
         <div className="container mx-auto max-w-5xl px-6">

@@ -10,6 +10,8 @@ import { Footer } from "@/components/Footer";
 import { Rekentool } from "@/components/Rekentool";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { StickyContact } from "@/components/StickyContact";
+import { RegioCardSections } from "@/components/RegioCardSections";
+import { getRegioOverride } from "@/lib/regio-overrides";
 
 interface RegioPageConfig {
   serviceName: string;
@@ -41,12 +43,15 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
 
     const city = formatCityName(safeRegio);
     const info = getRegioInfo(safeRegio);
+    const override = getRegioOverride(basePath, safeRegio);
 
     return constructMetadata({
-      title: `${serviceName} ${city} | Zakelijke Schoonmaak`,
-      description: `Professionele ${serviceName.toLowerCase()} in ${city} (${info.bedrijventerreinen})${
-        info.omgeving.length > 0 ? ` en ${info.omgeving.slice(0, 3).join(", ")}` : ""
-      }. Vaste schoonmaakploeg, heldere afspraken en offerte op maat.`,
+      title: override?.title ?? `${serviceName} ${city} | Zakelijke Schoonmaak`,
+      description:
+        override?.description ??
+        `Professionele ${serviceName.toLowerCase()} in ${city} (${info.bedrijventerreinen})${
+          info.omgeving.length > 0 ? ` en ${info.omgeving.slice(0, 3).join(", ")}` : ""
+        }. Vaste schoonmaakploeg, heldere afspraken en offerte op maat.`,
       path: `/${basePath}/${safeRegio}`,
       robots: { index: true, follow: true },
     });
@@ -60,9 +65,11 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
     const info = getRegioInfo(safeRegio);
     const serviceData = getService(SERVICE_SLUG_MAP[basePath] ?? basePath);
     const nearbyClusterSlugs = getClusterCities(info.cluster, safeRegio).slice(0, 6);
+    const override = getRegioOverride(basePath, safeRegio);
 
     const localizedFaqs = [
       ...(serviceData?.faq ?? []),
+      ...(override?.extraFaqs ?? []),
       {
         question: `Op welke bedrijventerreinen en locaties in ${city} voeren jullie ${serviceName.toLowerCase()} uit?`,
         answer: `Wij zijn in heel ${city} actief, waaronder op ${info.bedrijventerreinen}${
@@ -127,12 +134,12 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
             </div>
 
             <h1 className="max-w-4xl font-display text-4xl font-medium leading-tight sm:text-6xl">
-              {serviceName} in <span className="text-[#E6D3AC]">{city}</span>
+              {override?.h1Prefix ?? `${serviceName} in`} <span className="text-[#E6D3AC]">{city}</span>
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85">
-              Op zoek naar een betrouwbare B2B-partner voor {serviceName.toLowerCase()} in {city}?{" "}
-              {info.highlight}
+              {override?.intro ??
+                `Op zoek naar een betrouwbare B2B-partner voor ${serviceName.toLowerCase()} in ${city}? ${info.highlight}`}
             </p>
 
             <div className="mt-6 inline-flex flex-wrap items-center gap-2 border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-[#E6D3AC]">
@@ -234,6 +241,8 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
             </div>
           </div>
         </section>
+
+        {override?.cardSections && <RegioCardSections sections={override.cardSections} />}
 
         {/* LOKALE VEELGESTELDE VRAGEN */}
         <section className="border-b border-[#DDD9CC] bg-[#F5F3EE] py-16 sm:py-20">
