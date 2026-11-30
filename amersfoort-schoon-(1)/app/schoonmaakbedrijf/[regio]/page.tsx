@@ -11,7 +11,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { formatCityName, getClusterCities, getRegioInfo, regioData } from "@/lib/regios";
 import { constructMetadata } from "@/lib/seo";
 import { getRegioOverride } from "@/lib/regio-overrides";
-import { RegioCardSections } from "@/components/RegioCardSections";
+import { RegioCardSections, RegioTrustPoints } from "@/components/RegioCardSections";
 
 export function generateStaticParams() {
   return Object.keys(regioData).map((regio) => ({ regio }));
@@ -57,6 +57,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
             {override?.intro ??
               `Professionele schoonmaak voor bedrijven, instellingen en vastgoed in ${city}. ${info.highlight}`}
           </p>
+          {override?.trustPoints && <RegioTrustPoints points={override.trustPoints} center />}
           {override && (
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
               <Link

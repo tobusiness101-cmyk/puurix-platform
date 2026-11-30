@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 import { Rekentool } from "@/components/Rekentool";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { StickyContact } from "@/components/StickyContact";
-import { RegioCardSections } from "@/components/RegioCardSections";
+import { RegioCardSections, RegioTrustPoints } from "@/components/RegioCardSections";
 import { getRegioOverride } from "@/lib/regio-overrides";
 
 interface RegioPageConfig {
@@ -141,6 +141,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
               {override?.intro ??
                 `Op zoek naar een betrouwbare B2B-partner voor ${serviceName.toLowerCase()} in ${city}? ${info.highlight}`}
             </p>
+            {override?.trustPoints && <RegioTrustPoints points={override.trustPoints} />}
 
             <div className="mt-6 inline-flex flex-wrap items-center gap-2 border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-[#E6D3AC]">
               <Building2 className="h-4 w-4 shrink-0" />

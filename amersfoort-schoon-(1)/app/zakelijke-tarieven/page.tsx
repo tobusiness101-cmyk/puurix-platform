@@ -6,7 +6,7 @@ import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
   title: "Tarieven Zakelijke Schoonmaak",
-  description: "Bereken direct uw zakelijke schoonmaaktarieven voor kantoor, praktijk of short-stay in Oosterhout en Breda.",
+  description: "Bereken direct een indicatie van uw zakelijke schoonmaaktarief voor kantoor, praktijk of short-stay. Daarna ontvangt u een offerte op maat.",
   path: "/zakelijke-tarieven",
 });
 

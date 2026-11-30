@@ -7,7 +7,7 @@ import { constructMetadata } from "@/lib/seo";
 import { formatCityName, regioData } from "@/lib/regios";
 
 export const metadata = constructMetadata({
-  title: "Medische Schoonmaak & Praktijkschoonmaak (WIP)",
+  title: "Medische schoonmaak & praktijkschoonmaak",
   description:
     "Gespecialiseerde schoonmaak voor tandartspraktijken, huisartsen en zorginstellingen conform de WIP-richtlijnen voor infectiepreventie.",
   path: "/medische-schoonmaak",

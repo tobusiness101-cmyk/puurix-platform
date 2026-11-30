@@ -12,6 +12,8 @@ export type RegioPageOverride = {
   h1Prefix?: string;
   /** Vervangt de introtekst onder de H1. */
   intro?: string;
+  /** Korte vertrouwenspunten direct onder de intro (boven de vouw). */
+  trustPoints?: string[];
   /** Extra blok met kaarten, bijv. sectoren of werkwijze. */
   cardSections?: Array<{
     eyebrow: string;
@@ -23,13 +25,21 @@ export type RegioPageOverride = {
   extraFaqs?: Array<{ question: string; answer: string }>;
 };
 
-const werkwijzeBarneveld = {
+// Alleen beloftes die elders op de site al staan (o.a. /bedankt: "binnen 24 uur contact").
+const trustPoints = [
+  "Vaste schoonmaakploeg",
+  "Schoonmaak buiten werktijd",
+  "Reactie binnen 24 uur",
+  "Offerte op maat",
+];
+
+const werkwijze = (city: string) => ({
   eyebrow: "Zo werken wij",
   heading: "Duidelijke afspraken vanaf de eerste kennismaking",
   cards: [
     {
       title: "1. Kennismaking op locatie",
-      body: "We komen vrijblijvend langs in uw pand in Barneveld en bekijken samen welke ruimtes, werkzaamheden en tijden voor u belangrijk zijn.",
+      body: `We komen vrijblijvend langs in uw pand in ${city} en bekijken samen welke ruimtes, werkzaamheden en tijden voor u belangrijk zijn.`,
     },
     {
       title: "2. Schoonmaakplan en offerte",
@@ -44,9 +54,12 @@ const werkwijzeBarneveld = {
       body: "We lopen de werkzaamheden regelmatig met u door en stellen het plan bij als uw bezetting, openingstijden of wensen veranderen.",
     },
   ],
-};
+});
 
 export const regioOverrides: Record<string, RegioPageOverride> = {
+  // ==========================================================================
+  // BARNEVELD
+  // ==========================================================================
   "schoonmaakbedrijf:barneveld": {
     title: "Zakelijk schoonmaakbedrijf Barneveld",
     description:
@@ -54,12 +67,13 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
     h1Prefix: "Zakelijk schoonmaakbedrijf in",
     intro:
       "Puurix is gevestigd in Barneveld en verzorgt professionele schoonmaak voor bedrijven in de hele gemeente: van kantoren en bedrijfspanden op De Harselaar en De Briellaerd tot hotels en recreatieparken rond Voorthuizen en Garderen.",
+    trustPoints,
     cardSections: [
       {
         eyebrow: "Voor wie",
         heading: "Schoonmaak voor bedrijven in Barneveld",
         intro:
-          "Wij werken uitsluitend voor zakelijke klanten. Per type locatie stemmen we de werkzaamheden, frequentie en tijden af op uw bedrijfsvoering.",
+          "Wij zijn gespecialiseerd in zakelijke schoonmaak. Per type locatie stemmen we de werkzaamheden, frequentie en tijden af op uw bedrijfsvoering.",
         cards: [
           {
             title: "Kantoren & bedrijfspanden",
@@ -88,7 +102,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           },
         ],
       },
-      werkwijzeBarneveld,
+      werkwijze("Barneveld"),
     ],
   },
 
@@ -97,7 +111,8 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
     description:
       "Kantoorschoonmaak in Barneveld voor werkplekken, sanitair, pantry en vergaderruimtes. Vast team, planning buiten werktijd en een offerte op maat.",
     intro:
-      "Voor kantoren en bedrijfspanden in Barneveld: een vast schoonmaakteam dat werkplekken, vergaderruimtes, pantry en sanitair schoonhoudt, op tijden die passen bij uw werkdag. Puurix is zelf gevestigd in Barneveld en werkt alleen voor zakelijke klanten.",
+      "Voor kantoren en bedrijfspanden in Barneveld: een vast schoonmaakteam dat werkplekken, vergaderruimtes, pantry en sanitair schoonhoudt, op tijden die passen bij uw werkdag. Puurix is zelf gevestigd in Barneveld en gespecialiseerd in zakelijke schoonmaak.",
+    trustPoints,
     cardSections: [
       {
         eyebrow: "Kantoorschoonmaak in Barneveld",
@@ -119,7 +134,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           },
         ],
       },
-      werkwijzeBarneveld,
+      werkwijze("Barneveld"),
     ],
     extraFaqs: [
       {
@@ -131,6 +146,94 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
         question: "Komen jullie ook naar Voorthuizen, Kootwijkerbroek en Lunteren?",
         answer:
           "Ja. Vanuit Barneveld zijn we ook actief in onder meer Voorthuizen, Kootwijkerbroek, Lunteren, Terschuur, Stroe en Garderen.",
+      },
+    ],
+  },
+
+  // ==========================================================================
+  // AMERSFOORT
+  // ==========================================================================
+  "schoonmaakbedrijf:amersfoort": {
+    title: "Zakelijk schoonmaakbedrijf Amersfoort",
+    description:
+      "Zakelijk schoonmaakbedrijf voor Amersfoort: kantoren, praktijken, hotels en bouwopleveringen op De Hoef, Calveen, Isselt en De Wieken. Vraag een offerte aan.",
+    h1Prefix: "Zakelijk schoonmaakbedrijf in",
+    intro:
+      "Puurix verzorgt de schoonmaak van kantoren, praktijken en bedrijfspanden in heel Amersfoort: van kantoorhubs op De Hoef en Calveen tot bedrijfspanden op Isselt en De Wieken-Vinkenhoef, en in Hoogland, Vathorst en Leusden.",
+    trustPoints,
+    cardSections: [
+      {
+        eyebrow: "Voor wie",
+        heading: "Schoonmaak voor bedrijven in Amersfoort",
+        intro:
+          "Wij zijn gespecialiseerd in zakelijke schoonmaak. Per type locatie stemmen we de werkzaamheden, frequentie en tijden af op uw bedrijfsvoering.",
+        cards: [
+          {
+            title: "Kantoren & zakelijke dienstverleners",
+            body: "Werkplekken, vergaderruimtes, pantry en sanitair, vóór of na kantoortijd, met een vaste ploeg die uw pand kent.",
+            href: "/kantoorschoonmaak/amersfoort",
+          },
+          {
+            title: "Zorg- en praktijkruimtes",
+            body: "Behandelkamers, wachtkamers en sanitair met vaste werkinstructies en een planning rond uw spreekuren.",
+            href: "/medische-schoonmaak/amersfoort",
+          },
+          {
+            title: "Bouw- en opleveringsschoonmaak",
+            body: "Nieuwbouw of verbouwing langs de A1 en A28 stofvrij en klaar voor gebruik opgeleverd.",
+            href: "/opleveringsschoonmaak/amersfoort",
+          },
+          {
+            title: "Hotels & short-stay",
+            body: "Kamers, sanitair en algemene ruimtes op tijd klaar voor de volgende gasten.",
+            href: "/short-stay/amersfoort",
+          },
+        ],
+      },
+      werkwijze("Amersfoort"),
+    ],
+  },
+
+  "kantoorschoonmaak:amersfoort": {
+    title: "Kantoorschoonmaak Amersfoort | Vaste ploeg",
+    description:
+      "Kantoorschoonmaak in Amersfoort voor werkplekken, sanitair, pantry en vergaderruimtes. Vast team, planning buiten werktijd en een offerte op maat.",
+    intro:
+      "Voor kantoren en bedrijfspanden in Amersfoort: een vast schoonmaakteam dat werkplekken, vergaderruimtes, pantry en sanitair schoonhoudt, op tijden die passen bij uw werkdag.",
+    trustPoints,
+    cardSections: [
+      {
+        eyebrow: "Kantoorschoonmaak in Amersfoort",
+        heading: "Van De Hoef tot De Wieken-Vinkenhoef",
+        intro:
+          "Of uw kantoor nu op De Hoef, Calveen, Isselt, De Wieken-Vinkenhoef of in het centrum van Amersfoort zit: we stemmen het schoonmaakplan af op de grootte van uw pand, het aantal medewerkers en uw openingstijden.",
+        cards: [
+          {
+            title: "Kleine kantoren en MKB",
+            body: "Ook voor een kantoor met een handvol werkplekken maken we een vast schema, bijvoorbeeld één of twee keer per week.",
+          },
+          {
+            title: "Grotere kantoorpanden",
+            body: "Voor panden met meerdere verdiepingen, kantines of ontvangstruimtes werken we met een vaste ploeg en een duidelijke taakverdeling per ruimte.",
+          },
+          {
+            title: "Bedrijfsverzamelgebouwen",
+            body: "Algemene ruimtes, entree en sanitair van verzamelgebouwen, eventueel in combinatie met de schoonmaak van afzonderlijke huurders.",
+          },
+        ],
+      },
+      werkwijze("Amersfoort"),
+    ],
+    extraFaqs: [
+      {
+        question: "Wat kost kantoorschoonmaak in Amersfoort?",
+        answer:
+          "Dat hangt af van de oppervlakte, het aantal werkplekken en hoe vaak er wordt schoongemaakt. Met de rekentool op deze pagina krijgt u direct een indicatie; na een kennismaking op locatie ontvangt u een offerte op maat.",
+      },
+      {
+        question: "Komen jullie ook naar Leusden, Soest en Hoevelaken?",
+        answer:
+          "Ja. Naast Amersfoort zijn we ook actief in onder meer Hoogland, Vathorst, Leusden, Soest en Hoevelaken.",
       },
     ],
   },

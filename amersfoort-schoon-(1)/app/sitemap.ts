@@ -3,7 +3,9 @@ import { regioData } from "@/lib/regios";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://puurix.nl";
-  const lastModified = new Date();
+  // Geen datum van de build meer: die vertelde Google bij elke deploy dat álle
+  // pagina's gewijzigd waren. Zonder lastModified beslist Google zelf.
+  const lastModified = undefined;
 
   // Alle actieve steden/regio's uit lib/regios.ts (inclusief Amersfoort/Barneveld e.o. & Dordrecht/Drechtsteden)
   const regios = Object.keys(regioData);

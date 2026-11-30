@@ -1,6 +1,21 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { RegioPageOverride } from "@/lib/regio-overrides";
+
+export function RegioTrustPoints({ points, center = false }: { points: string[]; center?: boolean }) {
+  return (
+    <ul
+      className={`mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white/90 ${center ? "justify-center" : ""}`}
+    >
+      {points.map((point) => (
+        <li key={point} className="inline-flex items-center gap-2">
+          <Check className="h-4 w-4 shrink-0 text-[#E6D3AC]" />
+          {point}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function RegioCardSections({
   sections,

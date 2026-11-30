@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { constructMetadata } from "@/lib/seo";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { Rekentool } from "@/components/Rekentool";
 import { Footer } from "@/components/Footer";
@@ -7,7 +8,7 @@ import { Footer } from "@/components/Footer";
 // Tijdelijke data. Je kunt dit later naar een lib/projecten.ts verplaatsen.
 const projectData = {
   "bouwoplevering-breda": {
-    titel: "Bouwoplevering  Breda",
+    titel: "Bouwoplevering Breda",
     type: "Opleveringsschoonmaak",
     beschrijving: "Na een intensieve verbouwing hebben wij deze locatie volledig stofvrij en glanzend opgeleverd binnen een strakke deadline.",
   },
@@ -25,10 +26,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const project = projectData[params.slug as keyof typeof projectData];
   if (!project) return {};
-  return {
-    title: `${project.titel} |Projecten`,
+  return constructMetadata({
+    title: `Project: ${project.titel}`,
     description: project.beschrijving,
-  };
+    path: `/projecten/${params.slug}`,
+  });
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
