@@ -3,19 +3,15 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { reportAdsConversion } from "@/lib/analytics";
 
 export default function BedanktPage() {
   useEffect(() => {
+    // Alleen tellen na een echt verzonden formulier, niet bij een los bezoek of herladen.
     const submitted = sessionStorage.getItem("puurix_lead_submitted");
     if (submitted !== "true") return;
     sessionStorage.removeItem("puurix_lead_submitted");
-    const gtag = (window as any).gtag;
-
-    if (gtag) {
-      gtag("event", "conversion", {
-        send_to: "AW-8023888101/7743177979", 
-      });
-    }
+    reportAdsConversion("lead");
   }, []);
 
   return (
