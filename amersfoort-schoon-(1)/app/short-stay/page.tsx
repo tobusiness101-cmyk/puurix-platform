@@ -7,9 +7,9 @@ import { constructMetadata } from "@/lib/seo";
 import { formatCityName, regioData } from "@/lib/regios";
 
 export const metadata = constructMetadata({
-  title: "Hotelschoonmaak, Vakantieparken & Short-stay",
+  title: "Hotelschoonmaak & wisselschoonmaak vakantieparken",
   description:
-    "Professionele housekeeping, hotelschoonmaak en wisselschoonmaak voor hotels, vakantieparken, B&B's en zakelijke short-stay verhuurders.",
+    "Schoonmaak en wisselschoonmaak voor hotels, B&B's en vakantieparken. Vaste teams, afgestemd op uw wisseldagen. Vraag een offerte aan.",
   path: "/short-stay",
 });
 
@@ -26,17 +26,17 @@ export default function ShortStaySchoonmaakPage() {
               <Star className="h-3.5 w-3.5" /> Hotels, Vakantieparken &amp; Short-stay
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6 leading-tight">
-              Maximale gastwaardering door <span className="text-[#E6D3AC]">vlekkeloze kamers &amp; wissels.</span>
+              Hotelschoonmaak en wisselschoonmaak <span className="text-[#E6D3AC]">voor hotels en vakantieparken.</span>
             </h1>
             <p className="text-lg md:text-xl text-white/85 mb-10 leading-relaxed max-w-2xl">
-              Voor hotels, recreatieparken, groepsaccommodaties en zakelijke short-stay verhuurders bepaalt hygiëne direct de reviewscore. Puurix verzorgt betrouwbare housekeeping, wisselschoonmaak en het onderhoud van algemene ruimtes en lobby&apos;s.
+              Besteed de schoonmaak van uw hotel, B&amp;B, vakantiepark of groepsaccommodatie uit aan een vast team. Puurix verzorgt housekeeping, wisselschoonmaak en het onderhoud van algemene ruimtes en lobby&apos;s.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/zakelijke-tarieven"
                 className="bg-[#F5F3EE] text-accent font-bold py-4 px-8 hover:bg-[#E6D3AC] transition-colors flex items-center justify-center gap-2"
               >
-                Bereken Direct Uw Prijs <ArrowRight size={20} />
+                Bereken een indicatie <ArrowRight size={20} />
               </Link>
               <Link
                 href="/#contact"
@@ -66,27 +66,27 @@ export default function ShortStaySchoonmaakPage() {
               <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
                 <Star className="text-accent h-7 w-7" />
               </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">Consistente hotelkwaliteit</h3>
+              <h3 className="text-xl font-semibold text-primary mb-4">Vaste checklist per kamer of bungalow</h3>
               <p className="text-stone-600 leading-relaxed text-sm">
-                Netheid is de belangrijkste factor in gastbeoordelingen op Booking.com, Google en Airbnb. Onze teams werken met vaste kamer- en bungalowchecklists voor een uniforme oplevering.
+                Gasten letten bij hun beoordeling vaak op netheid. Daarom werken onze teams met een vaste checklist per kamer of bungalow, zodat elke eenheid op dezelfde manier wordt opgeleverd.
               </p>
             </div>
 
-            <div className="bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
+            <div id="vakantieparken" className="scroll-mt-28 bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
               <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
                 <Clock className="text-accent h-7 w-7" />
               </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">Strakke wisseltijden (Check-out / Check-in)</h3>
+              <h3 className="text-xl font-semibold text-primary mb-4">Vakantieparken: planning rond wisseldagen</h3>
               <p className="text-stone-600 leading-relaxed text-sm">
                 Op wisseldagen (zoals maandag en vrijdag op vakantieparken of dagelijkse hotelwissels tussen 11:00 en 15:00 uur) schalen wij gericht op zodat elke eenheid stipt op tijd gereed is.
               </p>
             </div>
 
-            <div className="bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
+            <div id="hotels" className="scroll-mt-28 bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
               <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
                 <Sparkles className="text-accent h-7 w-7" />
               </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">Kamers, lobby&apos;s &amp; faciliteiten</h3>
+              <h3 className="text-xl font-semibold text-primary mb-4">Hotels en B&amp;B&apos;s: kamers en algemene ruimtes</h3>
               <p className="text-stone-600 leading-relaxed text-sm">
                 Naast gastenkamers en vakantiewoningen verzorgen wij ook de dagelijkse reiniging van recepties, ontbijtzalen, vergaderruimtes en centrale sanitaire voorzieningen.
               </p>
@@ -104,7 +104,7 @@ export default function ShortStaySchoonmaakPage() {
                 Complete housekeeping &amp; turnover-service voor beheerders
               </h2>
               <p className="text-lg text-stone-600 mb-8 leading-relaxed">
-                Wij werken voor hotels, boutique B&amp;B&apos;s, recreatieparken, groepsaccommodaties en zakelijke short-stay portefeuilles. Onze planning sluit naadloos aan op uw reserveringssysteem en receptie.
+                Wij werken voor hotels, boutique B&amp;B&apos;s, recreatieparken, groepsaccommodaties en zakelijke short-stay portefeuilles. We plannen de werkzaamheden op basis van uw aankomst- en vertreklijst en stemmen af met uw receptie.
               </p>
 
               <ul className="space-y-4">

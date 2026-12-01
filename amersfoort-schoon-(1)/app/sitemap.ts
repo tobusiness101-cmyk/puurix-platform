@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const vasteUrls: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/werkgebied`, lastModified, priority: 0.9 },
     { url: `${baseUrl}/zakelijke-tarieven`, lastModified, priority: 0.8 },
+    { url: `${baseUrl}/kennisbank/horeca-en-scholen-schoonmaak`, lastModified, priority: 0.7 },
     { url: `${baseUrl}/particuliere-schoonmaak`, lastModified, priority: 0.8 },
     { url: `${baseUrl}/algemene-voorwaarden`, lastModified, priority: 0.3 },
     { url: `${baseUrl}/privacybeleid`, lastModified, priority: 0.3 },

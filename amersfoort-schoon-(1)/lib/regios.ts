@@ -101,7 +101,7 @@ export const regioData: Record<string, RegioInfo> = {
     bedrijventerreinen: "Veldzicht en Kerkdennen",
     b2bFocus: "recreatieparken, hotels, zorginstellingen en MKB-kantoren",
     highlight:
-      "Van zakelijke kantoorpanden op bedrijventerrein Veldzicht tot hotels, B&B's en vakantieparken in de bosrijke omgeving van Ermelo: wij zorgen voor constante topkwaliteit.",
+      "Van zakelijke kantoorpanden op bedrijventerrein Veldzicht tot hotels, B&B's en vakantieparken in de bosrijke omgeving van Ermelo: wij werken met een vaste ploeg en duidelijke afspraken.",
   },
   scherpenzeel: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
@@ -325,7 +325,7 @@ export const regioData: Record<string, RegioInfo> = {
     bedrijventerreinen: "Dombosch (Raamsdonksveer) en Centraleweg",
     b2bFocus: "kantoor- en bedrijfspanden op Dombosch langs de A27/A59",
     highlight:
-      "Van het historische centrum van Geertruidenberg tot het grote zakelijke bedrijventerrein Dombosch in Raamsdonksveer: wij kennen de regio en leveren topkwaliteit.",
+      "Van het historische centrum van Geertruidenberg tot het grote zakelijke bedrijventerrein Dombosch in Raamsdonksveer: wij werken met een vaste ploeg en duidelijke afspraken.",
   },
   "gilze-en-rijen": {
     cluster: "Breda, Oosterhout & Noord-Brabant",

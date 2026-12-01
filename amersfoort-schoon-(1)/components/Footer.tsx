@@ -1,10 +1,11 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { company } from "@/lib/company";
+import { regioData } from "@/lib/regios";
 
 const services = [
   { label: "Kantoorschoonmaak", href: "/kantoorschoonmaak" },
-  { label: "Zorg & praktijken (WIP)", href: "/medische-schoonmaak" },
+  { label: "Zorg & praktijken", href: "/medische-schoonmaak" },
   { label: "Opleveringsschoonmaak", href: "/opleveringsschoonmaak" },
   { label: "Hotels, recreatie & short-stay", href: "/short-stay" },
   { label: "Zakelijke rekentool", href: "/zakelijke-tarieven" },
@@ -32,7 +33,7 @@ export const Footer = () => (
           Puurix<span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-gold align-baseline" />
         </Link>
         <p className="mt-5 max-w-sm text-sm leading-6 text-white/70">
-          Professionele schoonmaak voor zakelijke en particuliere opdrachtgevers. Een vast team, heldere afspraken en zichtbaar resultaat.
+          Zakelijke schoonmaak vanuit Barneveld. Een vast team, heldere afspraken en zichtbaar resultaat.
         </p>
         <div className="mt-7 flex items-start gap-3 text-sm text-white/70">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E6D3AC]" />
@@ -65,7 +66,7 @@ export const Footer = () => (
           ))}
           <li className="pt-1">
             <Link href="/werkgebied" className="font-semibold text-[#E6D3AC] hover:underline">
-              Bekijk alle 39 plaatsen &rarr;
+              Bekijk alle {Object.keys(regioData).length} plaatsen &rarr;
             </Link>
           </li>
         </ul>

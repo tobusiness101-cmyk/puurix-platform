@@ -21,15 +21,17 @@ export type RegioPageOverride = {
     intro?: string;
     cards: RegioCard[];
   }>;
+  /** Vervangt de standaard doelgroepzin uit lib/regios.ts (bijv. zonder hotels op een kantoorpagina). */
+  b2bFocus?: string;
   /** Extra vragen bovenop de standaard FAQ. */
   extraFaqs?: Array<{ question: string; answer: string }>;
 };
 
-// Alleen beloftes die elders op de site al staan (o.a. /bedankt: "binnen 24 uur contact").
+// Alleen beloftes die Puurix kan waarmaken. Geen reactietermijn zonder bevestiging.
 const trustPoints = [
   "Vaste schoonmaakploeg",
   "Schoonmaak buiten werktijd",
-  "Reactie binnen 24 uur",
+  "Kennismaking op locatie",
   "Offerte op maat",
 ];
 
@@ -61,12 +63,12 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
   // BARNEVELD
   // ==========================================================================
   "schoonmaakbedrijf:barneveld": {
-    title: "Zakelijk schoonmaakbedrijf Barneveld",
+    title: "Schoonmaakbedrijf Barneveld voor bedrijven",
     description:
-      "Zakelijk schoonmaakbedrijf uit Barneveld. Vaste schoonmaakploeg voor kantoren, hotels, recreatieparken, horeca en scholen. Vraag vrijblijvend een offerte aan.",
+      "Schoonmaakbedrijf in Barneveld voor kantoren, hotels, vakantieparken, horeca en scholen. Vast team, kennismaking op locatie, offerte op maat.",
     h1Prefix: "Zakelijk schoonmaakbedrijf in",
     intro:
-      "Puurix is gevestigd in Barneveld en verzorgt professionele schoonmaak voor bedrijven in de hele gemeente: van kantoren en bedrijfspanden op De Harselaar en De Briellaerd tot hotels en recreatieparken rond Voorthuizen en Garderen.",
+      "Puurix is gevestigd in Barneveld en verzorgt schoonmaak voor bedrijven in de gemeente: van kantoren en bedrijfspanden op De Harselaar en De Briellaerd tot hotels en vakantieparken rond Voorthuizen en Garderen. U krijgt een vast team en vooraf duidelijke afspraken.",
     trustPoints,
     cardSections: [
       {
@@ -86,9 +88,9 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             href: "/short-stay/barneveld",
           },
           {
-            title: "Recreatieparken & wisselschoonmaak",
-            body: "Snelle, gestructureerde wisselschoonmaak van vakantieverblijven en groepsaccommodaties rond Voorthuizen en Garderen.",
-            href: "/short-stay/barneveld",
+            title: "Vakantieparken & wisselschoonmaak",
+            body: "Gestructureerde wisselschoonmaak van vakantieverblijven en groepsaccommodaties rond Voorthuizen en Garderen.",
+            href: "/short-stay#vakantieparken",
           },
           {
             title: "Restaurants & horeca",
@@ -104,14 +106,36 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
       },
       werkwijze("Barneveld"),
     ],
+    extraFaqs: [
+      {
+        question: "Voor welke soorten bedrijven werkt Puurix in Barneveld?",
+        answer:
+          "Voor kantoren en bedrijfspanden, hotels en B&B's, vakantieparken en groepsaccommodaties, horeca en scholen.",
+      },
+      {
+        question: "Wat kost zakelijke schoonmaak in Barneveld?",
+        answer:
+          "Dat hangt af van de oppervlakte, het soort ruimte, de frequentie en de werkzaamheden. Na de kennismaking op locatie krijgt u een offerte met de prijs per werkzaamheid. De rekentool geeft vooraf een eerste indicatie.",
+      },
+      {
+        question: "Kunnen jullie buiten openingstijden schoonmaken?",
+        answer: "Ja. We stemmen het tijdstip af op de openingstijden van uw bedrijf.",
+      },
+      {
+        question: "Waar in en rond Barneveld werken jullie?",
+        answer:
+          "In Barneveld (onder meer De Harselaar, De Briellaerd, Valkseweg en het centrum) en in de kernen Voorthuizen, Garderen, Stroe, Terschuur en Kootwijkerbroek. Ook voor bedrijven in Lunteren, Ede, Nijkerk, Putten, Ermelo en Amersfoort.",
+      },
+    ],
   },
 
   "kantoorschoonmaak:barneveld": {
-    title: "Kantoorschoonmaak Barneveld | Vaste ploeg",
+    title: "Kantoorschoonmaak Barneveld | Vast team",
     description:
       "Kantoorschoonmaak in Barneveld voor werkplekken, sanitair, pantry en vergaderruimtes. Vast team, planning buiten werktijd en een offerte op maat.",
     intro:
       "Voor kantoren en bedrijfspanden in Barneveld: een vast schoonmaakteam dat werkplekken, vergaderruimtes, pantry en sanitair schoonhoudt, op tijden die passen bij uw werkdag. Puurix is zelf gevestigd in Barneveld en gespecialiseerd in zakelijke schoonmaak.",
+    b2bFocus: "kleine kantoren, mkb en bedrijfsverzamelgebouwen op De Harselaar, De Briellaerd, aan de Valkseweg en in het centrum",
     trustPoints,
     cardSections: [
       {
@@ -141,11 +165,6 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
         question: "Wat kost kantoorschoonmaak in Barneveld?",
         answer:
           "Dat hangt af van de oppervlakte, het aantal werkplekken en hoe vaak er wordt schoongemaakt. Met de rekentool op deze pagina krijgt u direct een indicatie; na een kennismaking op locatie ontvangt u een offerte op maat.",
-      },
-      {
-        question: "Komen jullie ook naar Voorthuizen, Kootwijkerbroek en Lunteren?",
-        answer:
-          "Ja. Vanuit Barneveld zijn we ook actief in onder meer Voorthuizen, Kootwijkerbroek, Lunteren, Terschuur, Stroe en Garderen.",
       },
     ],
   },

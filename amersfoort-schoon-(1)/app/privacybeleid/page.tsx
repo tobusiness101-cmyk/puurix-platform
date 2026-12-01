@@ -5,6 +5,7 @@ import { CookieSettingsButton } from "@/components/PrivacyConsent";
 
 export const metadata: Metadata = {
   title: "Privacybeleid",
+  alternates: { canonical: "/privacybeleid" },
   description: "Lees hoe Puurix omgaat met uw persoonsgegevens conform de AVG (GDPR).",
 };
 

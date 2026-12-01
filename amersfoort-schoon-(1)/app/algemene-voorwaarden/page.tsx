@@ -4,6 +4,7 @@ import { company } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Algemene Voorwaarden",
+  alternates: { canonical: "/algemene-voorwaarden" },
   description: "De algemene leverings- en betalingsvoorwaarden van Puurix Schoonmaakbedrijf.",
 };
 

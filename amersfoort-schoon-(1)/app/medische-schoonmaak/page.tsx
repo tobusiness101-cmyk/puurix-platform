@@ -66,7 +66,7 @@ export default function MedischeSchoonmaakPage() {
               <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
                 <ShieldCheck className="text-accent h-7 w-7" />
               </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">Conform WIP- &amp; SRI-richtlijnen</h3>
+              <h3 className="text-xl font-semibold text-primary mb-4">Afgestemd op richtlijnen voor infectiepreventie</h3>
               <p className="text-stone-600 leading-relaxed text-sm">
                 Onze werkinstructies sluiten aan op de geldende richtlijnen voor infectiepreventie in onder meer mondzorgpraktijken, fysiotherapiepraktijken en gezondheidscentra.
               </p>

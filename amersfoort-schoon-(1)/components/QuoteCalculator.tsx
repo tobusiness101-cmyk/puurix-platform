@@ -201,6 +201,10 @@ export const QuoteCalculator = () => {
                 <select id="type-ruimte" required name="Type_Ruimte" className="w-full bg-background border border-border rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all appearance-none">
                   <option value="">Selecteer type...</option>
                   <option value="Kantoor">Kantoor</option>
+                  <option value="Hotel / B&B">Hotel / B&amp;B</option>
+                  <option value="Recreatiepark / Vakantiepark">Recreatiepark / Vakantiepark</option>
+                  <option value="Restaurant / Horeca">Restaurant / Horeca</option>
+                  <option value="School / Kinderopvang">School / Kinderopvang</option>
                   <option value="Praktijk / Zorginstelling">Praktijk / Zorginstelling</option>
                   <option value="Short-stay / Airbnb">Short-stay / Airbnb</option>
                   <option value="Opleveringsschoonmaak">Opleveringsschoonmaak (Bouw)</option>

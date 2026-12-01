@@ -42,9 +42,31 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
   const info = getRegioInfo(safeRegio);
   const nearbyClusterSlugs = getClusterCities(info.cluster, safeRegio).slice(0, 6);
   const override = getRegioOverride("schoonmaakbedrijf", safeRegio);
+  const faqs = override?.extraFaqs ?? [];
+
+  const faqJsonLd =
+    faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        }
+      : null;
 
   return (
     <main className="relative w-full overflow-hidden">
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <section className="relative bg-[#0B2E27] pt-40 pb-24 text-center">
         <div className="container relative z-10 mx-auto max-w-4xl px-6">
           <span className="mb-6 inline-flex items-center gap-2 border border-white/25 bg-white/10 px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-[#E6D3AC]">
@@ -179,6 +201,24 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
           )}
         </div>
       </section>
+
+      {faqs.length > 0 && (
+        <section className="border-t border-[#DDD9CC] bg-white py-16 sm:py-20">
+          <div className="container mx-auto max-w-4xl px-6 sm:px-8">
+            <h2 className="text-3xl font-medium text-ink sm:text-4xl">
+              Veelgestelde vragen over schoonmaak in {city}
+            </h2>
+            <div className="mt-8 space-y-4">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="border border-[#DDD9CC] bg-[#F5F3EE] p-6">
+                  <h3 className="text-lg font-semibold text-ink">{faq.question}</h3>
+                  <p className="mt-2 text-sm leading-6 text-stone-600">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <QuoteCalculator />
       <Footer />

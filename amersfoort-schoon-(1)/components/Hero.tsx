@@ -44,17 +44,17 @@ export const Hero = () => {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-4xl"
         >
-          <div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#E6D3AC] sm:text-sm">
-            <span className="h-px w-10 bg-gold" />
-            Professionele schoonmaak
-          </div>
-
-          <h1 className="max-w-4xl text-[clamp(3.6rem,8vw,7rem)] font-medium leading-[0.94] tracking-tight text-[#F5F3EE]">
-            Rust in <em className="font-medium not-italic text-[#E6D3AC]">elke</em> ruimte.
+          <h1 className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#E6D3AC] sm:text-sm">
+            <span className="h-px w-10 bg-gold" aria-hidden="true" />
+            Zakelijk schoonmaakbedrijf in Barneveld en de Gelderse Vallei
           </h1>
 
+          <p className="max-w-4xl text-[clamp(3.6rem,8vw,7rem)] font-medium leading-[0.94] tracking-tight text-[#F5F3EE]">
+            Rust in <em className="font-medium not-italic text-[#E6D3AC]">elke</em> ruimte.
+          </p>
+
           <p className="mt-7 max-w-2xl text-base leading-8 text-[#E9EEEA] sm:text-lg">
-            Puurix verzorgt de schoonmaak van kantoren, horeca, zorgpraktijken en opleveringen. Een vast team, heldere afspraken en een resultaat dat u direct ziet.
+            Puurix verzorgt schoonmaak voor bedrijven: kantoren, hotels, vakantieparken, horecazaken en scholen. U krijgt een vast team, afspraken die vooraf op papier staan en één aanspreekpunt.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">

@@ -1,20 +1,21 @@
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
 import { Testimonials } from "@/components/Testimonials";
-import { TrendingUp, ShieldCheck, HeartHandshake, CheckCircle2, ArrowRight, Briefcase } from "lucide-react";
+import { Clock, ClipboardList, Users, CheckCircle2, ArrowRight, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { formatCityName, regioData } from "@/lib/regios";
+import { formatCityName, getClusterCities } from "@/lib/regios";
 
 export const metadata = constructMetadata({
-  title: "Professionele Kantoorschoonmaak op Maat",
+  title: "Kantoorschoonmaak door een vast team",
   description:
-    "Professionele kantoorschoonmaak voor het bedrijfsleven. Een vast schoonmaakteam, heldere afspraken en directe prijsindicatie zonder wurgcontracten.",
+    "Kantoorschoonmaak voor werkplekken, sanitair, pantry en vergaderruimtes. Vast team, afspraken vooraf, schoonmaak buiten werktijd en offerte op maat.",
   path: "/kantoorschoonmaak",
 });
 
 export default function KantoorSchoonmaakPage() {
-  const regioSlugs = Object.keys(regioData);
+  // Kerngebied rond Barneveld; de volledige lijst staat op /werkgebied.
+  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei");
 
   return (
     <div className="min-h-screen bg-[#F5F3EE]">
@@ -26,17 +27,17 @@ export default function KantoorSchoonmaakPage() {
               <Briefcase className="h-3.5 w-3.5" /> Zakelijke Kantoorschoonmaak
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6 leading-tight">
-              Een schoon kantoor dat <span className="text-[#E6D3AC]">prettig werkt.</span>
+              Kantoorschoonmaak door een <span className="text-[#E6D3AC]">vast team.</span>
             </h1>
             <p className="text-lg md:text-xl text-white/85 mb-10 leading-relaxed max-w-2xl">
-              Met een vaste schoonmaakaanpak blijven werkplekken, sanitair, ontvangstruimtes en vergaderzalen dagelijks of wekelijks verzorgd. Wij stemmen onze werktijden en schoonmaakroutine volledig af op uw bedrijfsvoering.
+              Een kantoor waar het aan het eind van de werkdag weer netjes is, zonder dat u het zelf hoeft te regelen. Puurix maakt werkplekken, sanitair, pantry, vergaderruimtes en entree schoon, op tijden die bij uw werkdag passen.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/zakelijke-tarieven"
                 className="bg-[#F5F3EE] text-accent font-bold py-4 px-8 hover:bg-[#E6D3AC] transition-colors flex items-center justify-center gap-2"
               >
-                Bereken Direct Uw Prijs <ArrowRight size={20} />
+                Bereken een indicatie <ArrowRight size={20} />
               </Link>
               <Link
                 href="/#contact"
@@ -62,45 +63,44 @@ export default function KantoorSchoonmaakPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
-              <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
-                <TrendingUp className="text-accent h-7 w-7" />
+            {[
+              {
+                icon: Users,
+                title: "Een vast team in uw pand",
+                body: "Dezelfde schoonmakers kennen uw kantoor, uw sleutelafspraken en uw wensen. U heeft één aanspreekpunt voor vragen en wijzigingen.",
+              },
+              {
+                icon: ClipboardList,
+                title: "Afspraken vooraf op papier",
+                body: "Taken per ruimte, frequentie en prijs staan in de offerte. Zo weet u precies wat er wanneer gebeurt.",
+              },
+              {
+                icon: Clock,
+                title: "Buiten uw werktijd",
+                body: "We plannen de schoonmaak vóór of na kantoortijd, zodat medewerkers en bezoekers er geen last van hebben.",
+              },
+            ].map(({ icon: Icon, title, body }) => (
+              <div key={title} className="bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
+                <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
+                  <Icon className="text-accent h-7 w-7" />
+                </div>
+                <h3 className="text-xl font-semibold text-primary mb-4">{title}</h3>
+                <p className="text-stone-600 leading-relaxed text-sm">{body}</p>
               </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">Tot 46% minder verzuim gerapporteerd</h3>
-              <p className="text-stone-600 leading-relaxed text-sm">
-                Een ISSA-whitepaper beschrijft tot 46% minder verzuim bij het Healthy Workplace Project. Dat programma combineerde gedragsverandering met hand- en oppervlakthygiëne; het is geen garantie voor elk kantoor of schoonmaakcontract.{" "}
-                <a href="https://www.aics.com/wp-content/uploads/ISSA-Value-of-Clean-White-Paper.pdf" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-                  Lees de ISSA-whitepaper
-                </a>.
-              </p>
-            </div>
-
-            <div className="bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
-              <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
-                <ShieldCheck className="text-accent h-7 w-7" />
-              </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">101% hogere testscores in Green+ omstandigheden</h3>
-              <p className="text-stone-600 leading-relaxed text-sm">
-                Een gecontroleerde studie met 24 deelnemers vond hogere cognitieve testscores bij meer ventilatie en lagere VOC-niveaus dan in de conventionele kantoorconditie. Dit meet binnenmilieu, niet schoonmaak alleen.{" "}
-                <a href="https://dash.harvard.edu/entities/publication/73120379-1584-6bd4-e053-0100007fdf3b" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-                  Bekijk de Harvard-studie
-                </a>.
-              </p>
-            </div>
-
-            <div className="bg-[#F5F3EE] p-8 border border-[#DDD9CC]">
-              <div className="bg-white w-14 h-14 border border-[#DDD9CC] flex items-center justify-center mb-6">
-                <HeartHandshake className="text-accent h-7 w-7" />
-              </div>
-              <h3 className="text-xl font-semibold text-primary mb-4">Meer dan 1 op 3 noemt hygiëne als vertrekfactor</h3>
-              <p className="text-stone-600 leading-relaxed text-sm">
-                In een Ambius-enquête onder 3.000 Noord-Amerikaanse volwassenen noemde meer dan een derde slechte hygiëne en netheid als mogelijke reden om een baan te verlaten.{" "}
-                <a href="https://pub-int.ambius.com/resources/insights/smarter-healthier-spaces-study" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-                  Bekijk de enquêteresultaten
-                </a>.
-              </p>
-            </div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* FREQUENTIE EN PRIJS */}
+      <section className="py-20 bg-white border-t border-[#DDD9CC]">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl font-medium text-primary sm:text-4xl mb-6">Zo bepalen we frequentie en prijs</h2>
+          <p className="text-lg text-stone-600 leading-relaxed">
+            De prijs hangt af van de oppervlakte, het aantal werkplekken, hoe intensief vergaderruimtes worden gebruikt en uw wensen rond sanitair en pantry. Met de{" "}
+            <Link href="/zakelijke-tarieven" className="font-semibold text-accent underline">rekentool</Link>{" "}
+            ziet u direct een indicatie. Na een kennismaking op locatie ontvangt u een offerte; die is leidend.
+          </p>
         </div>
       </section>
 
@@ -123,7 +123,7 @@ export default function KantoorSchoonmaakPage() {
                   "Stofvrij houden van vergaderruimtes, entrees en ontvangsthallen",
                   "Vloeronderhoud (stofzuigen, wissen, dweilen en vlekverwijdering)",
                   "Legen van prullenbakken en gescheiden afvalverwerking",
-                  "Vaste, herkenbare schoonmakers en heldere afspraken zonder wurgcontracten",
+                  "Vaste, herkenbare schoonmakers en heldere afspraken vooraf",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="text-accent shrink-0 mt-1" size={20} />
@@ -136,7 +136,7 @@ export default function KantoorSchoonmaakPage() {
             <div className="lg:w-1/2 bg-white p-8 md:p-12 border border-[#DDD9CC]">
               <h3 className="text-2xl font-semibold text-primary mb-4">Wat kost onze B2B kantoorschoonmaak?</h3>
               <p className="text-stone-600 mb-8 leading-relaxed">
-                Geen vage offertetrajecten of verborgen kosten. Gebruik onze online rekentool en zie direct een richtprijs voor uw kantooroppervlakte en gewenste schoonmaakfrequentie.
+                Gebruik de online rekentool voor een richtprijs op basis van uw kantooroppervlakte en gewenste schoonmaakfrequentie. De offerte na de kennismaking is leidend.
               </p>
               <Link
                 href="/zakelijke-tarieven"
@@ -153,10 +153,10 @@ export default function KantoorSchoonmaakPage() {
       <section className="py-20 bg-white border-t border-[#DDD9CC]">
         <div className="container mx-auto px-6 max-w-7xl">
           <h2 className="text-3xl font-medium text-primary mb-3">
-            Kantoorschoonmaak per stad &amp; regio
+            Kantoorschoonmaak in en rond Barneveld
           </h2>
           <p className="text-stone-600 mb-8 max-w-2xl">
-            Kies uw vestigingsplaats voor informatie over onze kantoorschoonmaak op lokale bedrijventerreinen:
+            Kies uw vestigingsplaats voor informatie over kantoorschoonmaak op lokale bedrijventerreinen. Alle plaatsen staan op de <Link href="/werkgebied" className="font-semibold text-accent underline">werkgebiedpagina</Link>.
           </p>
           <div className="flex flex-wrap gap-2.5">
             {regioSlugs.map((slug) => (

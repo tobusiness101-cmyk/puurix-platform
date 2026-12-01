@@ -11,9 +11,9 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "Schoonmaakbedrijf voor bedrijven en particulieren",
+  title: { absolute: "Zakelijk schoonmaakbedrijf Barneveld | Puurix" },
   description:
-    "Puurix verzorgt zakelijke en particuliere schoonmaak. Een vast team, heldere afspraken en een offerte op maat.",
+    "Zakelijke schoonmaak voor kantoren, hotels, recreatieparken, horeca en scholen rond Barneveld. Vast team, kennismaking op locatie en offerte op maat.",
 };
 
 export default function Home() {

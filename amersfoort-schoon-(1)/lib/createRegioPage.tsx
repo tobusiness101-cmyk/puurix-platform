@@ -66,6 +66,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
     const serviceData = getService(SERVICE_SLUG_MAP[basePath] ?? basePath);
     const nearbyClusterSlugs = getClusterCities(info.cluster, safeRegio).slice(0, 6);
     const override = getRegioOverride(basePath, safeRegio);
+    const b2bFocus = override?.b2bFocus ?? info.b2bFocus;
 
     const localizedFaqs = [
       ...(serviceData?.faq ?? []),
@@ -100,7 +101,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
             ...info.omgeving.map((place) => ({ "@type": "Place", name: place })),
           ],
           url: `https://puurix.nl/${basePath}/${safeRegio}`,
-          description: `Professionele ${serviceName.toLowerCase()} in ${city} voor ${info.b2bFocus}.`,
+          description: `Professionele ${serviceName.toLowerCase()} in ${city} voor ${b2bFocus}.`,
         },
         {
           "@type": "FAQPage",
@@ -182,7 +183,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
                 </h2>
                 <p className="mt-4 text-base leading-7 text-stone-600">
                   {serviceData?.intro}{" "}
-                  In {city} richten wij ons specifiek op {info.b2bFocus}. Of uw pand nu gevestigd is op{" "}
+                  In {city} richten wij ons specifiek op {b2bFocus}. Of uw pand nu gevestigd is op{" "}
                   <strong>{info.bedrijventerreinen}</strong> of in het centrum van {city}: wij stemmen de
                   schoonmaakfrequentie en werktijden volledig af op uw bedrijfsvoering.
                 </p>
@@ -229,7 +230,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
                     Voor wie in {city}?
                   </p>
                   <p className="mt-1 text-sm text-stone-600">
-                    {serviceData?.audience ?? info.b2bFocus}
+                    {serviceData?.audience ?? b2bFocus}
                   </p>
                   <Link
                     href={`/schoonmaakbedrijf/${safeRegio}`}

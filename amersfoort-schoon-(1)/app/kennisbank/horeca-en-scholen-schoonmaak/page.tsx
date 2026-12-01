@@ -127,7 +127,7 @@ export default function KennisbankArtikelPage() {
                 <tr className="bg-white">
                   <td className="p-4 border border-[#DDD9CC] font-medium text-ink">Protocollen</td>
                   <td className="p-4 border border-[#DDD9CC]">Weinig focus op HACCP of GGD.</td>
-                  <td className="p-4 border border-[#DDD9CC] font-semibold text-accent">100% ingericht op HACCP, GGD &amp; WIP.</td>
+                  <td className="p-4 border border-[#DDD9CC] font-semibold text-accent">Werkwijze afgestemd op uw HACCP-plan en de hygiënerichtlijnen voor scholen.</td>
                 </tr>
                 <tr className="bg-[#F5F3EE]">
                   <td className="p-4 border border-[#DDD9CC] font-medium text-ink">Personeel</td>

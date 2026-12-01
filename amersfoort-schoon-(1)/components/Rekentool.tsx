@@ -88,10 +88,10 @@ export const Rekentool = () => {
             <Calculator className="h-4 w-4" /> Slimme Online Rekentool
           </span>
           <h2 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
-            Scherp geprijsd, <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-slate-500">altijd onder de concurrentie.</span>
+            Direct een <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-slate-500">prijsindicatie.</span>
           </h2>
           <p className="mt-4 text-primary/70 text-lg">
-            Bekijk direct een prijsindicatie op basis van het type ruimte, de oppervlakte en de gewenste frequentie.
+            Bekijk een indicatie op basis van het type ruimte, de oppervlakte en de gewenste frequentie. De offerte na de kennismaking op locatie is leidend.
           </p>
         </div>
 
@@ -226,7 +226,7 @@ export const Rekentool = () => {
 
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2 relative z-10">
                   <span className="text-sm font-bold text-primary/70 uppercase tracking-widest">
-                    {priceIndication.period === "eenmalig" ? "Indicatie eenmalig" : "Scherpe indicatie"}
+                    {priceIndication.period === "eenmalig" ? "Indicatie eenmalig" : "Indicatie per maand"}
                   </span>
                 </div>
                 
@@ -308,7 +308,7 @@ export const Rekentool = () => {
               Vraag een offerte aan
             </h3>
             <p className="text-white/70 text-sm leading-relaxed mb-8">
-              Leg vandaag nog de scherpe prijs van <span className="font-bold text-white">€{priceIndication.amount} {priceIndication.period === "eenmalig" ? "" : "per maand"}</span> vast in een vrijblijvende offerte.
+              Vraag een offerte aan op basis van de indicatie van <span className="font-bold text-white">€{priceIndication.amount} {priceIndication.period === "eenmalig" ? "" : "per maand"}</span> vast in een vrijblijvende offerte.
             </p>
 
             <a

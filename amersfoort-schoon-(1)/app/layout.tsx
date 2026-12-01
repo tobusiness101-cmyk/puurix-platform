@@ -8,11 +8,11 @@ import { formatCityName, regioData } from "@/lib/regios";
 export const metadata: Metadata = {
   metadataBase: new URL("https://puurix.nl"),
   title: {
-    default: "Puurix Schoonmaakbedrijf | Zakelijke & Particuliere Schoonmaak",
+    default: "Puurix | Zakelijk schoonmaakbedrijf Barneveld",
     template: "%s | Puurix",
   },
   description:
-    "Professionele schoonmaak voor kantoren, praktijken, hotels en bouwopleveringen in Amersfoort, Barneveld, Dordrecht, Breda en omgeving. Vraag direct een offerte aan.",
+    "Zakelijke schoonmaak voor kantoren, hotels, recreatieparken, horeca en scholen in Barneveld en de Gelderse Vallei. Vast team en offerte op maat.",
   robots: {
     index: true,
     follow: true,
@@ -75,9 +75,10 @@ export default function RootLayout({
           "Thursday",
           "Friday",
           "Saturday",
+          "Sunday",
         ],
         opens: "07:00",
-        closes: "21:00",
+        closes: "19:00",
       },
     ],
     areaServed: Object.keys(regioData).map((slug) => ({

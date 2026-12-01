@@ -10,6 +10,7 @@ export const features = {
   quoteCalculator: true,
   faq: true,
   leadMagnet: true,
+  testimonials: true,
   footer: true,
   stickyContact: true,
   promoBanner: false,

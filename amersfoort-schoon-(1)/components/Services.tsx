@@ -9,10 +9,10 @@ const services = [
     href: "/kantoorschoonmaak",
   },
   {
-    title: "Horeca & hotels",
-    description: "Een verzorgde lobby, keuken en gastenkamer, afgestemd op uw planning.",
+    title: "Hotels & B&B's",
+    description: "Kamers, lobby, ontbijtruimte en sanitair, afgestemd op check-out en check-in.",
     icon: Coffee,
-    href: "/short-stay",
+    href: "/short-stay#hotels",
   },
   {
     title: "Zorg & praktijken",
@@ -27,16 +27,16 @@ const services = [
     href: "/opleveringsschoonmaak",
   },
   {
-    title: "Short-stay & recreatie",
-    description: "Frisse accommodaties en een betrouwbare wisselschoonmaak voor elke nieuwe gast.",
+    title: "Vakantieparken & wisselschoonmaak",
+    description: "Wisselschoonmaak van bungalows en groepsaccommodaties op uw wisseldagen.",
     icon: Tent,
-    href: "/short-stay",
+    href: "/short-stay#vakantieparken",
   },
   {
-    title: "Bedrijfspanden & entree",
-    description: "Schone algemene ruimtes die prettig zijn voor medewerkers, bezoekers en bewoners.",
+    title: "Horeca & scholen",
+    description: "Zaal, sanitair en lokalen buiten openingstijd of lestijd schoongemaakt.",
     icon: Building2,
-    href: "/#contact",
+    href: "/kennisbank/horeca-en-scholen-schoonmaak",
   },
 ];
 

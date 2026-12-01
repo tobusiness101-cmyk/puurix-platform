@@ -5,6 +5,13 @@ import { Footer } from "@/components/Footer";
 import { formatCityName, regioData } from "@/lib/regios";
 import { constructMetadata } from "@/lib/seo";
 
+export const metadata: Metadata = constructMetadata({
+  title: "Werkgebied",
+  description:
+    "Puurix verzorgt zakelijke schoonmaak vanuit Barneveld. Bekijk in welke plaatsen we werken en vraag een kennismaking op locatie aan.",
+  path: "/werkgebied",
+});
+
 
 
 export default function WerkgebiedPage() {

@@ -6,7 +6,7 @@ export const company = {
   email: "info@puurix.nl",
   registrationNumber: "42149299",
   address: {
-    streetAddress: "Oldenbarnevelderweg",
+    streetAddress: "Oldenbarnevelderweg 131",
     postalCode: "3772 GD",
     addressLocality: "Barneveld",
     addressRegion: "Gelderland",
