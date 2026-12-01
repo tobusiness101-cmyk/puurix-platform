@@ -390,6 +390,16 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             body: "Nieuwbouw of verbouwing stofvrij en klaar voor gebruik opgeleverd.",
             href: "/opleveringsschoonmaak/ede",
           },
+          {
+            title: "Glazenwassen",
+            body: "Uw glazenwasser in Ede: ramen, glazen entrees en etalages van kantoren en winkels, op een vaste frequentie.",
+            href: "/glazenwassen",
+          },
+          {
+            title: "Gevelreiniging",
+            body: "Groene aanslag en vuil van de gevel van uw bedrijfspand, na een inspectie op locatie.",
+            href: "/gevelreiniging",
+          },
         ],
       },
       {
@@ -424,9 +434,14 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
       {
         question: "Voor welke bedrijven werkt Puurix in Ede?",
         answer:
-          "Voor kantoren en bedrijfspanden, zorg- en praktijkruimtes, hotels en groepsaccommodaties, en bouw- en opleveringsschoonmaak.",
+          "Voor kantoren en bedrijfspanden, zorg- en praktijkruimtes, hotels en groepsaccommodaties, en bouw- en opleveringsschoonmaak. Daarnaast verzorgen we glazenwassen en gevelreiniging.",
       },
       kostenFaq("Ede"),
+      {
+        question: "Hebben jullie ook een glazenwasser voor bedrijven in Ede?",
+        answer:
+          "Ja. We wassen ramen, glazen entrees en etalages van kantoren, winkels en bedrijfspanden in Ede, Lunteren en Bennekom, los of samen met de schoonmaak.",
+      },
       {
         question: "Werken jullie ook in Lunteren en Bennekom?",
         answer: "Ja. Naast Ede zelf werken we in Lunteren, Bennekom, Ederveen, Wekerom en Otterlo.",

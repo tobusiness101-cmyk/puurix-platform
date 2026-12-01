@@ -17,8 +17,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Klaar (1 dec 2026) |
 | 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Klaar (1 dec 2026) |
 | 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Klaar (1 dec 2026) |
-| 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Volgende |
-| 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Gepland |
+| 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Klaar (1 dec 2026) |
+| 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Volgende |
 | 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Gepland |
 | 11 | /medische-schoonmaak | schoonmaak praktijk | Gepland |
 | 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Gepland |
@@ -89,6 +89,23 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 8 – /schoonmaakbedrijf/ede (1 dec 2026)
+
+Zoekvolume: schoonmaakbedrijf ede 140 + schoonmaak ede 90; glazenwasser ede 140 (KD 0); gevelreiniging ede 20.
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | In orde: title (45), description (152), H1, kruimelpad, Service-, BreadcrumbList- en FAQPage-schema, 854 woorden eigen inhoud. |
+| Tekst | Goede lokale dekking (Frankeneng, Heestereng, De Vallei, Kievitsmeent, Lunteren, Bennekom). Glazenwassen en gevelreiniging alleen in de algemene dienstlinks. |
+| Tracking | In orde (sjabloon). |
+
+### Gewijzigd
+- Sectorkaarten Glazenwassen ("Uw glazenwasser in Ede…") en Gevelreiniging.
+- FAQ "Hebben jullie ook een glazenwasser voor bedrijven in Ede?"; sectorantwoord noemt nu ook glazenwassen en gevelreiniging.
 
 ---
 
