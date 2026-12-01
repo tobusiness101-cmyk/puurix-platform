@@ -13,8 +13,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 1 | /kantoorschoonmaak/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak kantoor | Klaar (1 dec 2026) |
 | 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Klaar (1 dec 2026) |
 | 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Klaar (1 dec 2026) |
-| 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Volgende |
-| 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Gepland |
+| 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Klaar (1 dec 2026) |
+| 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Volgende |
 | 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Gepland |
 | 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Gepland |
 | 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Gepland |
@@ -89,6 +89,30 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 4 – /kantoorschoonmaak (1 dec 2026)
+
+Doelwoorden: kantoor schoonmaken / schoonmaak kantoor (720), schoonmaakbedrijf kantoren (110), kantoorschoonmaak (90), bedrijfsschoonmaak (50), schoonmaak kantoorpand (40).
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Geen eigen Service-, FAQ- of BreadcrumbList-schema. Geen kruimelpad. Geen formulier op de pagina: alle offerteknoppen stuurden naar de homepage (/#contact). |
+| Tekst | "kantoor schoonmaken" (720/mnd), "schoonmaakbedrijf" en "kantoorpand" kwamen niet voor. Kop "Uw kantoor, vlekkeloos en representatief. Elke week weer." is een belofte zonder inhoud. "B2B" in een kop is jargon. Geen FAQ. Geen verwijzing naar glazenwassen. |
+| Tracking | Geen enkele knop gemeten. |
+
+### Gewijzigd
+- **Schema:** Service, BreadcrumbList en FAQPage toegevoegd.
+- **Kruimelpad:** Home / Kantoorschoonmaak.
+- **Formulier op de pagina** met "Kantoor" al ingevuld; de offerteknop in de hero blijft op de pagina (#contact).
+- **Tekst:** kop "Een verzorgde werkplek maakt verschil" → "Kantoor schoonmaken zonder omkijken", met een alinea over Puurix als schoonmaakbedrijf voor kantoren en bedrijfspanden (kantoorverdieping of heel kantoorpand). Kop "Uw kantoor, vlekkeloos en representatief…" → "Wat we schoonmaken in uw kantoor". "Wat kost onze B2B kantoorschoonmaak?" → "Wat kost kantoorschoonmaak?". Verwijzing naar glazenwassen onder de takenlijst.
+- **FAQ (5):** hoe vaak, buiten werktijd, kosten, ramen en dieptereiniging, regio.
+- **Tracking:** `cta_click` op `kantoor_hero_rekentool`, `kantoor_hero_offerte` en `kantoor_rekentool`.
+
+### Te bevestigen
+- FAQ "Kleine kantoren kiezen vaak voor één of twee keer per week, drukke kantoren voor dagelijks": klopt dit met wat jullie in de praktijk zien?
 
 ---
 
