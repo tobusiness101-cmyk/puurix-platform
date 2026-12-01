@@ -8,10 +8,10 @@ export const ADS_ID = "AW-18359048213";
 export const ADS_CONVERSION_LABELS = {
   /** "Offerteaanvraag website" — telt op /bedankt na een verzonden offerteformulier. */
   lead: "W3HuCPbL1MIdEJWwo7JE",
-  /** Nog niet aangemaakt in Google Ads. Vul het label in zodra de conversie "Klik telefoon" bestaat. */
-  phone: "",
-  /** Nog niet aangemaakt in Google Ads. Vul het label in zodra de conversie "Klik WhatsApp" bestaat. */
-  whatsapp: "",
+  /** "Klik telefoon" — telt bij een klik op een tel:-link, waar dan ook op de site. */
+  phone: "JQS1CLma1cIdEJWwo7JE",
+  /** "Klik WhatsApp" — telt bij een klik op een wa.me-/WhatsApp-link, waar dan ook op de site. */
+  whatsapp: "Z6gdCLzo1MIdEJWwo7JE",
 } as const;
 
 export const CLARITY_ID = "yicfm7kwkq";
