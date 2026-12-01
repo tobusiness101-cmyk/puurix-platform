@@ -16,8 +16,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Klaar (1 dec 2026) |
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Klaar (1 dec 2026) |
 | 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Klaar (1 dec 2026) |
-| 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Volgende |
-| 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Gepland |
+| 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Klaar (1 dec 2026) |
+| 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Volgende |
 | 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Gepland |
 | 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Gepland |
 | 11 | /medische-schoonmaak | schoonmaak praktijk | Gepland |
@@ -89,6 +89,26 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 7 – /schoonmaakbedrijf/veenendaal (1 dec 2026)
+
+Zoekvolume: schoonmaakbedrijf veenendaal 260 + schoonmaak veenendaal 90 (hoogste plaatsvolume binnen 25 km); glazenwasser veenendaal 140 (KD 0); gevelreiniging veenendaal 20.
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | In orde: title (52), description (146), H1, kruimelpad, Service-, BreadcrumbList- en FAQPage-schema, eigen inhoud (764 woorden). |
+| Tekst | Glazenwassen en gevelreiniging alleen in de algemene dienstlinks, geen eigen kaart of vraag. Grootste kans op deze pagina: "glazenwasser veenendaal" heeft 140 zoekopdrachten per maand en geen concurrentie (KD 0). |
+| Tracking | In orde (sjabloon sinds ronde 3). |
+
+### Gewijzigd
+- Sectorkaarten Glazenwassen ("Uw glazenwasser in Veenendaal…") en Gevelreiniging.
+- FAQ "Hebben jullie ook een glazenwasser voor bedrijven in Veenendaal?" (ook in het FAQ-schema).
+
+### Volgende kans
+- Een eigen pagina "Glazenwasser Veenendaal" (en Amersfoort, Ede: elk 140/mnd) zodra de werkwijze voor glazenwassen bevestigd is. Zie ronde 0, "Nog te bevestigen".
 
 ---
 

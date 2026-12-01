@@ -577,6 +577,16 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             body: "Nieuwbouw of verbouwing stofvrij en klaar voor gebruik opgeleverd.",
             href: "/opleveringsschoonmaak/veenendaal",
           },
+          {
+            title: "Glazenwassen",
+            body: "Uw glazenwasser in Veenendaal: ramen, glazen entrees en etalages van kantoren en winkels, op een vaste frequentie.",
+            href: "/glazenwassen",
+          },
+          {
+            title: "Gevelreiniging",
+            body: "Groene aanslag en vuil van de gevel van uw bedrijfspand, na een inspectie op locatie.",
+            href: "/gevelreiniging",
+          },
         ],
       },
       {
@@ -606,6 +616,11 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           "Voor kantoren en zakelijke dienstverleners, bedrijfsverzamelgebouwen, medische centra en praktijken, en bouw- en opleveringsschoonmaak.",
       },
       kostenFaq("Veenendaal"),
+      {
+        question: "Hebben jullie ook een glazenwasser voor bedrijven in Veenendaal?",
+        answer:
+          "Ja. We wassen ramen, glazen entrees en etalages van kantoren, winkels en bedrijfspanden in Veenendaal, los of samen met de schoonmaak. Ook gevelreiniging is mogelijk.",
+      },
       {
         question: "Werken jullie ook buiten Veenendaal?",
         answer: "Ja, onder meer in Renswoude, Ederveen, Scherpenzeel en Ede.",
