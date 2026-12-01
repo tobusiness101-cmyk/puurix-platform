@@ -19,8 +19,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Klaar (1 dec 2026) |
 | 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Klaar (1 dec 2026) |
 | 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Klaar (1 dec 2026) |
-| 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Volgende |
-| 11 | /medische-schoonmaak | schoonmaak praktijk | Gepland |
+| 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Klaar (1 dec 2026) |
+| 11 | /medische-schoonmaak | schoonmaak praktijk | Volgende |
 | 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Gepland |
 | 13 | /werkgebied | – | Gepland |
 | 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Gepland |
@@ -89,6 +89,31 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 10 – /short-stay (hotels en vakantieparken) (1 dec 2026)
+
+Zoekvolume: schoonmaak vakantiepark 40 (KD 47, zoekresultaten vol vacatures), hotelschoonmaak 10, bungalow schoonmaak 10. De pagina moet daarom duidelijk over *uitbesteden* gaan.
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Geen eigen Service-, FAQ- of BreadcrumbList-schema, geen kruimelpad, geen formulier (3 knoppen naar de homepage). Lijst van 40 links "Hotel & Short-stay [plaats]", inclusief Dordrecht, Breda, Tilburg en Gorinchem: veel herhaalde ankertekst ("hotel" stond 65 keer op de pagina) en grotendeels buiten het werkgebied. |
+| Tekst | Engelse termen in koppen ("hospitality", "turnover-service"). "Veluwe" kwam niet voor, terwijl de vakantieparken rond Voorthuizen, Garderen, Putten en Ermelo op de Veluwe-rand liggen. Geen FAQ. |
+| Tracking | Geen knoppen gemeten. |
+
+### Gewijzigd
+- Schema: Service, BreadcrumbList en FAQPage; zichtbaar kruimelpad.
+- Koppen: "Hotelschoonmaak en wisselschoonmaak uitbesteden" en "Housekeeping en wisselschoonmaak voor beheerders".
+- Plaatsenlijst: alleen het kerngebied (14 plaatsen), met kop "Hotels en vakantieparken op de Veluwe-rand en in de Gelderse Vallei", een introtekst en link naar /werkgebied. Ankertekst is nu alleen de plaatsnaam. "Hotel" staat nu 34 keer op de pagina in plaats van 65.
+- FAQ (4): wisseldagen, kosten, groepsaccommodaties (met Het Bosgoed als referentie), regio.
+- Offerteformulier op de pagina; hero-knop blijft op de pagina.
+- Tracking: `cta_click` op `shortstay_hero_rekentool`, `shortstay_hero_offerte`, `shortstay_rekentool`.
+
+### Te bevestigen
+- "Flexibele capaciteit tijdens piekperiodes, weekenden en vakantieseizoenen" (bestaande tekst): klopt dit?
+- Leveren jullie ook linnen, of alleen de linnenwissel met het linnen van de klant? Nu staat er alleen "linnenwissel en het opmaken van bedden".
 
 ---
 
