@@ -14,8 +14,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Klaar (1 dec 2026) |
 | 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Klaar (1 dec 2026) |
 | 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Klaar (1 dec 2026) |
-| 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Volgende |
-| 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Gepland |
+| 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Klaar (1 dec 2026) |
+| 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Volgende |
 | 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Gepland |
 | 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Gepland |
 | 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Gepland |
@@ -89,6 +89,22 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 5 – /schoonmaakbedrijf/barneveld (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | In orde na ronde 0–3: title (51), description (148), H1, kruimelpad, Service-, BreadcrumbList- en FAQPage-schema, geen dubbele blokken. |
+| Tekst | Twee sectorkaarten ("Restaurants & horeca" en "Scholen") linkten naar hetzelfde kennisbankartikel. Glazenwassen en gevelreiniging ontbraken bij de sectoren ("glazenwasser barneveld" 70/mnd). Het vestigingsadres stond alleen in de footer, niet in de tekst van de eigen vestigingsplaats. "Harselaar" komt 14 keer voor: genoeg, niet verder verhogen. |
+| Tracking | In orde (hub-knoppen sinds ronde 3). |
+
+### Gewijzigd
+- Kaarten "Restaurants & horeca" en "Scholen" samengevoegd tot "Horeca & scholen" (één link naar het artikel).
+- Sectorkaarten Glazenwassen en Gevelreiniging toegevoegd.
+- FAQ "Waar is Puurix gevestigd?" met het adres (Oldenbarnevelderweg 131); antwoord over sectoren noemt nu ook glazenwassen en gevelreiniging.
 
 ---
 

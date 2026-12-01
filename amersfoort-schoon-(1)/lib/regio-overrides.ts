@@ -106,14 +106,19 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             href: "/short-stay#vakantieparken",
           },
           {
-            title: "Restaurants & horeca",
-            body: "Gastruimtes, sanitair en entree schoon voordat de eerste gasten binnenkomen.",
+            title: "Horeca & scholen",
+            body: "Gastruimtes en sanitair schoon voordat de eerste gasten binnenkomen; lokalen en gangen na schooltijd.",
             href: "/kennisbank/horeca-en-scholen-schoonmaak",
           },
           {
-            title: "Scholen",
-            body: "Lokalen, gangen en sanitair na schooltijd schoongemaakt, met vaste afspraken door het schooljaar heen.",
-            href: "/kennisbank/horeca-en-scholen-schoonmaak",
+            title: "Glazenwassen",
+            body: "Ramen, glazen entrees en etalages van bedrijfspanden in Barneveld, op een vaste frequentie.",
+            href: "/glazenwassen",
+          },
+          {
+            title: "Gevelreiniging",
+            body: "Groene aanslag en vuil van de gevel van uw bedrijfspand, na een inspectie op locatie.",
+            href: "/gevelreiniging",
           },
         ],
       },
@@ -150,7 +155,12 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
       {
         question: "Voor welke soorten bedrijven werkt Puurix in Barneveld?",
         answer:
-          "Voor kantoren en bedrijfspanden, hotels en B&B's, vakantieparken en groepsaccommodaties, horeca en scholen.",
+          "Voor kantoren en bedrijfspanden, hotels en B&B's, vakantieparken en groepsaccommodaties, horeca en scholen. Daarnaast verzorgen we glazenwassen en gevelreiniging.",
+      },
+      {
+        question: "Waar is Puurix gevestigd?",
+        answer:
+          "Aan de Oldenbarnevelderweg 131 in Barneveld. Vanuit hier werken we in de hele gemeente Barneveld en in de plaatsen eromheen.",
       },
       {
         question: "Wat kost zakelijke schoonmaak in Barneveld?",
