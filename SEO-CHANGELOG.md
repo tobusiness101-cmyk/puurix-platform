@@ -12,8 +12,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 0 | Nieuwe diensten /glazenwassen en /gevelreiniging | glasbewassing, gevelreiniging | Klaar (1 dec 2026) |
 | 1 | /kantoorschoonmaak/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak kantoor | Klaar (1 dec 2026) |
 | 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Klaar (1 dec 2026) |
-| 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Volgende |
-| 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Gepland |
+| 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Klaar (1 dec 2026) |
+| 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Volgende |
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Gepland |
 | 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Gepland |
 | 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Gepland |
@@ -89,6 +89,32 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 3 – /schoonmaakbedrijf/amersfoort (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Geen kruimelpad of BreadcrumbList op de plaatsoverzichten (dienstpagina's hadden het sinds ronde 1 wel). |
+| Tekst | Dubbele inhoud: de werkwijze stond er twee keer (eigen 4 stappen én het algemene blok "Van kennismaking tot vast ritme") en de diensten ook (algemene dienstkaarten én "Zakelijke schoonmaakdiensten in Amersfoort"). Glazenwassen en gevelreiniging ontbraken in de sectorkaarten, terwijl "glazenwasser amersfoort" 140 en "gevelreiniging amersfoort" 30 zoekopdrachten per maand hebben. |
+| Tracking | Knoppen "Vrijblijvende offerte aanvragen", "Kantoorschoonmaak in Amersfoort" en "Plan een kennismaking" niet gemeten. |
+
+### Gewijzigd
+**Deze pagina**
+- Sectorkaarten Glazenwassen en Gevelreiniging toegevoegd (links naar de dienstpagina's).
+- FAQ "Doen jullie ook glazenwassen en gevelreiniging in Amersfoort?" toegevoegd (ook in het FAQ-schema).
+
+**Sjabloon voor alle plaatsoverzichten (/schoonmaakbedrijf/[plaats])**
+- Zichtbaar kruimelpad (Home / Werkgebied / Plaats) en BreadcrumbList-schema.
+- Op pagina's met eigen inhoud (Barneveld, Amersfoort, Ede, Lunteren, Veenendaal, Nijkerk, Putten, Ermelo, Wageningen) worden het algemene werkwijzeblok en de algemene dienstkaarten niet meer getoond, want die inhoud staat er al. Minder dubbele tekst; de pagina's zijn korter en specifieker. Sjabloonpagina's zonder eigen inhoud houden beide blokken.
+
+**Tracking**
+- `cta_click` op `hub_hero_offerte`, `hub_hero_kantoorschoonmaak` en `hub_kennismaking`.
+
+### Niet gewijzigd
+- De bewegende tekstband "Ontdek de topkwaliteit van Puurix." staat 12 keer in de HTML. Het is een ontwerpkeuze, maar het is wel herhaalde opvultekst zonder inhoud. Advies: vervangen door iets concreets (bijv. "Vast team · Kennismaking op locatie · Offerte op maat") of weglaten. Jouw keuze.
 
 ---
 

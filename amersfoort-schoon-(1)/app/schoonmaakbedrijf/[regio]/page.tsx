@@ -72,6 +72,14 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
           ...info.omgeving.map((place) => ({ "@type": "Place", name: place })),
         ],
       },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://puurix.nl/" },
+          { "@type": "ListItem", position: 2, name: "Werkgebied", item: "https://puurix.nl/werkgebied" },
+          { "@type": "ListItem", position: 3, name: `Schoonmaakbedrijf ${city}`, item: `https://puurix.nl/schoonmaakbedrijf/${safeRegio}` },
+        ],
+      },
       ...(faqs.length > 0
         ? [
             {
@@ -97,6 +105,19 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
       />
       <section className="relative bg-[#0B2E27] pt-40 pb-24 text-center">
         <div className="container relative z-10 mx-auto max-w-4xl px-6">
+          <nav aria-label="Kruimelpad" className="mb-6 text-xs text-white/60">
+            <ol className="flex flex-wrap items-center justify-center gap-1.5">
+              <li>
+                <Link href="/" className="transition-colors hover:text-white">Home</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/werkgebied" className="transition-colors hover:text-white">Werkgebied</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-white/85">{city}</li>
+            </ol>
+          </nav>
           <span className="mb-6 inline-flex items-center gap-2 border border-white/25 bg-white/10 px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-[#E6D3AC]">
             <MapPin className="h-3.5 w-3.5" /> Werkzaam in {city} &amp; omgeving
           </span>
@@ -112,6 +133,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
               <Link
                 href="#contact"
+                data-track="hub_hero_offerte"
                 className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#F5F3EE] px-7 text-sm font-bold text-accent transition-colors hover:bg-[#E6D3AC]"
               >
                 Vrijblijvende offerte aanvragen
@@ -119,6 +141,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
               </Link>
               <Link
                 href={serviceHref("kantoorschoonmaak")}
+                data-track="hub_hero_kantoorschoonmaak"
                 className="inline-flex min-h-14 items-center justify-center border border-[#F5F3EE]/70 px-7 text-sm font-bold text-[#F5F3EE] transition-colors hover:bg-[#F5F3EE] hover:text-accent"
               >
                 {withServicePages ? `Kantoorschoonmaak in ${city}` : "Kantoorschoonmaak"}
@@ -167,6 +190,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
               </p>
               <Link
                 href="#contact"
+                data-track="hub_kennismaking"
                 className="inline-flex items-center gap-2 bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
               >
                 Plan een kennismaking in {city} <ArrowRight className="h-4 w-4" />
@@ -176,8 +200,9 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
         </div>
       </section>
 
-      <HowItWorks />
-      <Services />
+      {/* Pagina's met eigen inhoud hebben al een werkwijze en sectorkaarten; dan niet dubbel tonen. */}
+      {!override && <HowItWorks />}
+      {!override && <Services />}
 
       {/* SPECIFIEKE DIENSTEN IN DEZE STAD + OMLIGGENDE GEMEENTEN */}
       <section className="bg-[#F5F3EE] py-16 border-t border-[#DDD9CC]">

@@ -247,6 +247,16 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             body: "Kamers, sanitair en algemene ruimtes op tijd klaar voor de volgende gasten.",
             href: "/short-stay/amersfoort",
           },
+          {
+            title: "Glazenwassen",
+            body: "Ramen, glazen entrees en etalages van kantoren en winkels in Amersfoort, op een vaste frequentie.",
+            href: "/glazenwassen",
+          },
+          {
+            title: "Gevelreiniging",
+            body: "Groene aanslag en vuil van de gevel van uw bedrijfspand, na een inspectie op locatie.",
+            href: "/gevelreiniging",
+          },
         ],
       },
       werkwijze("Amersfoort"),
@@ -262,6 +272,11 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
         question: "Op welke bedrijventerreinen in Amersfoort werken jullie?",
         answer:
           "Onder meer op De Hoef, Calveen, Isselt en De Wieken-Vinkenhoef en in het centrum. Ook in Hoogland, Vathorst, Leusden, Soest en Hoevelaken.",
+      },
+      {
+        question: "Doen jullie ook glazenwassen en gevelreiniging in Amersfoort?",
+        answer:
+          "Ja. Glazenwassen en gevelreiniging kunnen los of samen met de schoonmaak van uw pand. Zo heeft u één aanspreekpunt.",
       },
       buitenWerktijdFaq,
     ],
