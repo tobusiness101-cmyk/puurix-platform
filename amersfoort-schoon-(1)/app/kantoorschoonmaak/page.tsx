@@ -23,6 +23,10 @@ const faqs: FaqItem[] = [
       "Dat hangt af van het aantal medewerkers, het gebruik van sanitair en pantry en de uitstraling die u wilt. Kleine kantoren kiezen vaak voor één of twee keer per week, drukke kantoren voor dagelijks. We bepalen de frequentie samen met u.",
   },
   {
+    question: "Wat gebeurt er als de vaste schoonmaker ziek is?",
+    answer: "Dan vangen we dat op binnen ons team, met zoveel mogelijk bekende gezichten. Uw kantoor wordt gewoon schoongemaakt.",
+  },
+  {
     question: "Kan de kantoorschoonmaak buiten werktijd?",
     answer: "Ja. We plannen de schoonmaak vóór of na kantoortijd, afgestemd op uw openingstijden en toegang tot het pand.",
   },

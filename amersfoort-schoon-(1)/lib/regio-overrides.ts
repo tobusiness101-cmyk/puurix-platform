@@ -29,11 +29,11 @@ export type RegioPageOverride = {
   extraFaqs?: Array<{ question: string; answer: string }>;
 };
 
-// Alleen beloftes die Puurix kan waarmaken. Geen reactietermijn zonder bevestiging.
+// Alleen beloftes die Puurix kan waarmaken (24 uur en achtervang bevestigd door Puurix, 1 dec 2026).
 const trustPoints = [
-  "Vaste schoonmaakploeg",
+  "Vast team, ook bij ziekte",
   "Schoonmaak buiten werktijd",
-  "Kennismaking op locatie",
+  "Reactie binnen 24 uur",
   "Offerte op maat",
 ];
 
@@ -532,6 +532,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           {
             title: "“Een betrouwbare partner voor hotelschoonmaak en housekeeping”",
             body: "“Heel tevreden over de service, kwaliteit en de fijne mensen. Ze hebben onze groepsaccommodatie in Lunteren weer tot in de puntjes verzorgd.” Carin Smand, Allegoeds groepshotel Het Bosgoed",
+            href: "/projecten/groepshotel-het-bosgoed-lunteren",
           },
         ],
       },

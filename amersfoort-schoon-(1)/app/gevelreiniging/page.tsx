@@ -25,6 +25,11 @@ const faqs = [
       "Dat verschilt per pand. Gevels op het noorden of onder bomen worden sneller groen dan gevels in de zon. Bij de inspectie adviseren we wanneer reinigen zinvol is.",
   },
   {
+    question: "Tot welke hoogte reinigen jullie gevels?",
+    answer:
+      "We reinigen vooral gevels van laagbouw: winkels, kantoren en bedrijfspanden tot ongeveer twee verdiepingen. Bij een hoger pand bekijken we tijdens de inspectie wat mogelijk is.",
+  },
+  {
     question: "Kan gevelreiniging samen met glazenwassen?",
     answer:
       "Ja. We stemmen beide werkzaamheden op elkaar af, zodat de ramen na de gevelreiniging direct weer schoon zijn.",

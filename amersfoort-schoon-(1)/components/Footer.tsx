@@ -100,6 +100,7 @@ export const Footer = () => (
         <p>&copy; {new Date().getFullYear()} Puurix. Alle rechten voorbehouden.</p>
         <div className="flex gap-5">
           <Link className="transition-colors hover:text-white" href="/werkgebied">Werkgebied</Link>
+          <Link className="transition-colors hover:text-white" href="/projecten">Projecten</Link>
           <Link className="transition-colors hover:text-white" href="/algemene-voorwaarden">Algemene voorwaarden</Link>
           <Link className="transition-colors hover:text-white" href="/privacybeleid">Privacybeleid</Link>
         </div>

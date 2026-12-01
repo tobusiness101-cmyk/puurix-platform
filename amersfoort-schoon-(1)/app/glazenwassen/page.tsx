@@ -26,6 +26,11 @@ const faqs = [
       "Veel kantoren kiezen voor eens per maand of eens per kwartaal. Winkels en entrees met veel bezoekers vaak vaker. We adviseren een frequentie die past bij de ligging en het gebruik van uw pand.",
   },
   {
+    question: "Tot welke hoogte wassen jullie ramen?",
+    answer:
+      "We wassen vooral ramen van laagbouw: winkels, kantoren en bedrijfspanden tot ongeveer twee verdiepingen. Is uw pand hoger of slecht bereikbaar? Dan bekijken we bij de kennismaking wat mogelijk is.",
+  },
+  {
     question: "Wassen jullie ook de binnenkant van de ramen?",
     answer:
       "Ja. We wassen ramen aan de buitenkant en, als u dat wilt, ook aan de binnenkant, net als glazen deuren en tussenwanden.",

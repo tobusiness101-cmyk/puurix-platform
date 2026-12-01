@@ -31,7 +31,7 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 19 | Artikel: Hoe vaak moet een kantoor schoongemaakt worden? | schoon kantoor (720, cluster) | Gepland |
 | 20 | Artikel: Gevel impregneren, wanneer is het zinvol? | gevel impregneren (1.000) | Alleen als Puurix impregneert |
 | 21 | Artikel: Softwash gevelreiniging | softwash gevelreiniging (140) | Alleen als Puurix softwash gebruikt |
-| 22 | Projectpagina's met eigen foto's (o.a. hotel Lunteren, Amersfoort) | lokale bewijsvoering | Wacht op foto's en toestemming |
+| 22 | Projectpagina's met eigen foto's | lokale bewijsvoering | Pagina's klaar (1 dec 2026); foto's uploadt Puurix zelf |
 
 ---
 
@@ -89,6 +89,34 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Antwoorden van Puurix verwerkt + projectpagina's (1 dec 2026)
+
+### Antwoorden
+| Vraag | Antwoord | Gevolg op de site |
+|---|---|---|
+| Methode en hoogte glazenwassen/gevelreiniging | Methode nog onbekend; "standaard niet heel hoog" | FAQ "Tot welke hoogte…?" op beide pagina's: laagbouw tot ongeveer twee verdiepingen, hoger in overleg. Geen methode en geen impregneren genoemd. |
+| VOG, VCA, SRI-scholing, kleurcodering | Niet beantwoord | Blijft weg van de site. "Kleurgecodeerde microvezelsystemen" (praktijkpagina) en "kleurcodering per zone" (kennisbank) staan er nog; graag bevestigen of schrappen. |
+| Achtervang bij ziekte | Ja: groot team en vaste gezichten | Tekstband, trust-punten "Vast team, ook bij ziekte", FAQ op homepage en /kantoorschoonmaak, Kwaliteit-blok, vergelijkingstabel in de kennisbank. |
+| Particuliere pagina | Niet op focussen, zo laten | Ongewijzigd (alleen een verwijzing naar het woningproject). |
+| "Binnen 24 uur contact", ook in het weekend | Klopt | Trust-punt "Reactie binnen 24 uur" terug op de plaatspagina's; formulier: "U hoort binnen 24 uur van ons, ook in het weekend." |
+| Tekstband "Ontdek de topkwaliteit van Puurix." | Vervangen, kijk naar concurrentie | Zie hieronder. |
+
+### Tekstband
+Concurrenten profileren zich vooral met certificaten ("VCA-gecertificeerd familiebedrijf", AMNext), jaren in bedrijf ("meer dan 60 jaar", Drost & Zonen; "30+ jaar", Voorneveld) en reviewscores ("9,1 uit 20 reviews", De Schoonmaak). Dat kan Puurix (nog) niet claimen. De band toont nu wat Puurix wél concreet waarmaakt: "Vast team, ook bij ziekte · Reactie binnen 24 uur · Kennismaking op locatie · Gevestigd in Barneveld · Schoonmaak buiten werktijd · Glazenwassen en gevelreiniging in één hand".
+
+### Projectpagina's
+- Nieuw systeem: `lib/projecten.ts` (teksten) en `lib/projectFotos.ts` (foto's). Overzichtspagina `/projecten` (link in de footer) en per project een pagina met kruimelpad, Article- en BreadcrumbList-schema, werkzaamheden, review en offerteformulier.
+- Nieuwe projecten:
+  - `/projecten/groepshotel-het-bosgoed-lunteren`: schoonmaak en housekeeping groepshotel Het Bosgoed, met de review van Carin Smand. Gelinkt vanaf de Lunteren-pagina.
+  - `/projecten/dieptereiniging-woning-barneveld`: dieptereiniging van een woning. Plaats Barneveld, zoals in de echte review ("Particulierhuis in Barneveld"). Gelinkt vanaf /particuliere-schoonmaak.
+- Bestaande projecten (Oosterhout, Breda) overgezet. De voor-en-na-slider met stockfoto's van Unsplash is van de projectpagina's gehaald: dat waren geen foto's van het project zelf.
+- **Foto's uploaden:** zet ze in `amersfoort-schoon-(1)/public/projecten/<slug>/` (de mappen voor Het Bosgoed en de woning staan klaar). Gebruik .jpg, .png of .webp. Begin de bestandsnaam met een nummer voor de volgorde en beschrijf de foto in de naam: `01-kamer-na-schoonmaak.jpg` wordt de alt-tekst en het bijschrift "Kamer na schoonmaak". Na het uploaden bouwt Vercel de site opnieuw; de foto's verschijnen vanzelf (ook in het overzicht, het schema en als deelafbeelding) en worden automatisch verkleind. Getest met een tijdelijke testfoto.
+
+### Te controleren door Puurix
+- De werkzaamheden per project in `lib/projecten.ts` heb ik afgeleid uit de reviews en het soort project. Pas ze aan als het anders ging.
 
 ---
 

@@ -40,6 +40,11 @@ const homeFaqs: FaqItem[] = [
       "Op basis van de oppervlakte, het soort ruimte, de frequentie en de werkzaamheden. De rekentool geeft een eerste indicatie; de offerte na de kennismaking is leidend.",
   },
   {
+    question: "Wat gebeurt er als mijn vaste schoonmaker ziek is?",
+    answer:
+      "Dan vangen we dat op binnen ons team, met zoveel mogelijk bekende gezichten. De schoonmaak gaat gewoon door.",
+  },
+  {
     question: "Kunnen jullie buiten kantooruren schoonmaken?",
     answer: "Ja. We stemmen het tijdstip af op de openingstijden van uw bedrijf, bijvoorbeeld vóór of na kantoortijd.",
   },

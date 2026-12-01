@@ -86,6 +86,13 @@ export default function ParticuliereSchoonmaakPage() {
               <p className="text-center text-sm text-stone-500 mt-4">
                 Wekelijkse of tweewekelijkse schoonmaak? Vraag naar onze vaste maandprijs.
               </p>
+              <p className="text-center text-sm text-stone-500 mt-2">
+                Voorbeeld:{" "}
+                <Link href="/projecten/dieptereiniging-woning-barneveld" className="font-semibold text-accent underline">
+                  dieptereiniging van een woning in Barneveld
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </div>

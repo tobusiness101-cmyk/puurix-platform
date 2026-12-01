@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getServiceRegioSlugs, regioData } from "@/lib/regios";
+import { projecten as projectData } from "@/lib/projecten";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://puurix.nl";
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const vasteUrls: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/werkgebied`, lastModified, priority: 0.9 },
     { url: `${baseUrl}/glazenwassen`, lastModified, priority: 0.9 },
+    { url: `${baseUrl}/projecten`, lastModified, priority: 0.7 },
     { url: `${baseUrl}/gevelreiniging`, lastModified, priority: 0.9 },
     { url: `${baseUrl}/zakelijke-tarieven`, lastModified, priority: 0.8 },
     { url: `${baseUrl}/kennisbank/horeca-en-scholen-schoonmaak`, lastModified, priority: 0.7 },
@@ -30,11 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/privacybeleid`, lastModified, priority: 0.3 },
   ];
 
-  // Actieve projecten / case studies
-  const projecten = [
-    "bouwoplevering-breda",
-    "kantoor-dieptereiniging-oosterhout",
-  ];
+  // Projecten / referenties (lib/projecten.ts)
+  const projecten = projectData.map((p) => p.slug);
 
   // 1. Hoofdpagina's per dienst (/[dienst])
   const dienstUrls: MetadataRoute.Sitemap = dienstPaginas.map((slug) => ({

@@ -185,7 +185,7 @@ export const QuoteCalculator = ({ defaultType = "" }: { defaultType?: string } =
           {/* Rechterpaneel: Het Gestripte Offerteformulier */}
           <div className="border border-border bg-white p-6 sm:p-9 lg:p-10">
             <h3 className="mb-2 text-3xl font-medium text-primary sm:text-4xl">Of vraag direct een offerte aan</h3>
-            <p className="mb-8 text-sm leading-6 text-stone-600 sm:text-base">Vul uw wensen in en ontvang snel een vrijblijvend voorstel op maat.</p>
+            <p className="mb-8 text-sm leading-6 text-stone-600 sm:text-base">Vul uw wensen in. U hoort binnen 24 uur van ons, ook in het weekend.</p>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               

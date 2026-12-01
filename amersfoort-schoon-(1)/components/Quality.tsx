@@ -5,7 +5,7 @@ const promises = [
   },
   {
     title: "Betrouwbaar op afspraak",
-    description: "Vaste tijden en een vast team. U hoeft er niet achteraan; wij houden de afspraken bij.",
+    description: "Vaste tijden en een vast team, ook bij ziekte: dan vangen we het op binnen ons team. U hoeft er niet achteraan.",
   },
   {
     title: "Transparant in prijs",

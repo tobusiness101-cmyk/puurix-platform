@@ -184,7 +184,7 @@ export default function KennisbankArtikelPage() {
                 <tr className="bg-[#F5F3EE]">
                   <td className="p-4 border border-[#DDD9CC] font-medium text-ink">Personeel</td>
                   <td className="p-4 border border-[#DDD9CC]">Hoog verloop of kwetsbaar bij ziekte.</td>
-                  <td className="p-4 border border-[#DDD9CC] font-semibold text-accent">Vast, ingewerkt team.</td>
+                  <td className="p-4 border border-[#DDD9CC] font-semibold text-accent">Vast, ingewerkt team met achtervang bij ziekte.</td>
                 </tr>
                 <tr className="bg-white">
                   <td className="p-4 border border-[#DDD9CC] font-medium text-ink">Werktijden</td>
