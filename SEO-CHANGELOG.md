@@ -11,8 +11,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 |---|---|---|---|
 | 0 | Nieuwe diensten /glazenwassen en /gevelreiniging | glasbewassing, gevelreiniging | Klaar (1 dec 2026) |
 | 1 | /kantoorschoonmaak/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak kantoor | Klaar (1 dec 2026) |
-| 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Volgende |
-| 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Gepland |
+| 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Klaar (1 dec 2026) |
+| 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Volgende |
 | 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Gepland |
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Gepland |
 | 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Gepland |
@@ -89,6 +89,29 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 2 – Homepage / (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Achtergrondvideo van 2,5 MB met `preload="auto"` en zonder voorbeeldbeeld (het bestand `hero-background-poster.jpg` stond er wel, maar werd niet gebruikt). Geen FAQ-schema. `llms.txt` (voor AI-zoekmachines) verouderd: typfouten ("Lunetern"), Brabant-plaatsen, geen glazenwassen/gevelreiniging, geen adres. |
+| Tekst | 531 woorden: dun voor de belangrijkste pagina. Geen reviews zichtbaar zonder cookietoestemming (Trustoo/Trustpilot laden pas na "Accepteren"). Geen veelgestelde vragen. Stap 3 van de werkwijze beloofde "controle op kwaliteit" zonder uitleg. Glazenwassen en gevelreiniging niet in de intro. |
+| Tracking | Geen enkele knop gelabeld; niet te zien of bezoekers op "Vraag een offerte aan" of op een dienstkaart klikken. |
+
+### Gewijzigd
+- **Snelheid:** video laadt nu met `preload="metadata"` en toont eerst het voorbeeldbeeld (`poster`). Bezoekers op mobiel laden de 2,5 MB pas als de video echt afspeelt.
+- **Reviews:** de klantreviews (Het Bosgoed e.a.) staan nu op de homepage. Die werken zonder cookies.
+- **FAQ:** vijf vragen (welke bedrijven, regio, eerste afspraak, prijs, buiten kantooruren) met FAQPage-schema. Nieuw component `FaqSection`: antwoorden staan in de HTML (leesbaar voor Google), openen zonder JavaScript.
+- **Tekst:** intro noemt nu ook glazenwassen en gevelreiniging; dienstenblok heeft een introzin met Barneveld, Amersfoort en Ede; werkwijzestap 3 zegt nu "periodieke evaluatie van de afspraken". De pagina heeft nu ruim 1.200 woorden.
+- **llms.txt:** herschreven met Barneveld als vestiging, alle diensten, de kernplaatsen, adres en KvK.
+- **Tracking:** `cta_click` op `home_hero_offerte`, `home_hero_diensten` en op elke dienstkaart (`dienstkaart_…`, ook op de plaatspagina's).
+
+### Niet gewijzigd
+- Het oude FAQ-component (`components/Faq.tsx`) wordt nergens gebruikt en bevat onbevestigde beweringen (Breda/Tilburg als werkgebied, "zonder verborgen toeslagen", "eco-vriendelijke middelen inbegrepen"). Laten staan; kan weg.
+- `hero-background.mp4` in de projectmap (3 MB) is een andere, ongebruikte versie van de video; wordt niet geserveerd.
 
 ---
 

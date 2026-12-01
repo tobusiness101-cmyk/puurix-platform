@@ -28,7 +28,8 @@ export const Hero = () => {
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
+        poster="/hero-background-poster.jpg"
         aria-hidden="true"
       >
         <source src="/videos/hero-background.mp4" type="video/mp4" />
@@ -54,12 +55,13 @@ export const Hero = () => {
           </p>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-[#E9EEEA] sm:text-lg">
-            Puurix verzorgt schoonmaak voor bedrijven: kantoren, hotels, vakantieparken, horecazaken en scholen. U krijgt een vast team, afspraken die vooraf op papier staan en één aanspreekpunt.
+            Puurix verzorgt schoonmaak voor bedrijven: kantoren, hotels, vakantieparken, horecazaken en scholen, plus glazenwassen en gevelreiniging. U krijgt een vast team, afspraken die vooraf op papier staan en één aanspreekpunt.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Link
               href="/#contact"
+              data-track="home_hero_offerte"
               onClick={() => trackMetaEvent("Contact", { customData: { content_name: "Hero Offerte Aanvragen" } })}
               className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#F5F3EE] px-7 text-sm font-bold text-accent transition-colors hover:bg-[#E6D3AC] sm:text-base"
             >
@@ -68,6 +70,7 @@ export const Hero = () => {
             </Link>
             <Link
               href="/#diensten"
+              data-track="home_hero_diensten"
               className="inline-flex min-h-14 items-center justify-center border border-[#F5F3EE]/80 px-7 text-sm font-bold text-[#F5F3EE] transition-colors hover:bg-[#F5F3EE] hover:text-accent sm:text-base"
             >
               Bekijk onze diensten

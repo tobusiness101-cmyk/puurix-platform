@@ -1,40 +1,39 @@
-# Puurix Schoonmaakbedrijf
+# Puurix
 
-> Professionele schoonmaakdiensten voor zakelijke en particuliere klanten  Gelderland, amersfoort, Lunetern en omliggende regio's.
+> Zakelijk schoonmaakbedrijf uit Barneveld (Gelderland). Kantoorschoonmaak, glazenwassen, gevelreiniging, hotel- en wisselschoonmaak, schoonmaak van zorg- en praktijkruimtes en opleveringsschoonmaak voor bedrijven in Barneveld, Amersfoort, Ede, Veenendaal en de plaatsen tot ongeveer 25 km daaromheen. Werkwijze: kennismaking op locatie, offerte op maat en een vast team.
 
-## Hoofdpagina's & Diensten
+## Diensten
 
-- [Homepage](https://puurix.nl/)
-- [Kantoorschoonmaak](https://puurix.nl/kantoorschoonmaak)
-- [Medische Schoonmaak](https://puurix.nl/medische-schoonmaak)
-- [Opleveringsschoonmaak](https://puurix.nl/opleveringsschoonmaak)
-- [Short-stay Schoonmaak](https://puurix.nl/short-stay)
-- [Particuliere Schoonmaak](https://puurix.nl/particuliere-schoonmaak)
-- [Zakelijke Tarieven](https://puurix.nl/zakelijke-tarieven)
-- [Project: Bouwoplevering Breda](https://puurix.nl/projecten/bouwoplevering-breda)
-- [Project: Kantoor Dieptereiniging Oosterhout](https://puurix.nl/projecten/kantoor-dieptereiniging-oosterhout)
+- [Kantoorschoonmaak](https://puurix.nl/kantoorschoonmaak): werkplekken, vergaderruimtes, pantry en sanitair, ook buiten kantoortijd
+- [Glazenwassen](https://puurix.nl/glazenwassen): glasbewassing voor kantoren, winkels en bedrijfspanden
+- [Gevelreiniging](https://puurix.nl/gevelreiniging): gevelreiniging voor bedrijfspanden, na inspectie op locatie
+- [Hotel- en wisselschoonmaak](https://puurix.nl/short-stay): hotels, B&B's, vakantieparken en groepsaccommodaties
+- [Zorg en praktijken](https://puurix.nl/medische-schoonmaak): behandelkamers, wachtkamers en sanitair
+- [Opleveringsschoonmaak](https://puurix.nl/opleveringsschoonmaak): nieuwbouw en verbouwing
+- [Zakelijke rekentool](https://puurix.nl/zakelijke-tarieven): prijsindicatie voor kantoorschoonmaak
 
-## Regionale Schoonmaakdiensten
+## Werkgebied
 
-- [Schoonmaakbedrijf Oosterhout](https://puurix.nl/schoonmaakbedrijf/oosterhout)
-- [Schoonmaakbedrijf Breda](https://puurix.nl/schoonmaakbedrijf/breda)
-- [Schoonmaakbedrijf Tilburg](https://puurix.nl/schoonmaakbedrijf/tilburg)
-- [Schoonmaakbedrijf Etten-Leur](https://puurix.nl/schoonmaakbedrijf/etten-leur)
-- [Schoonmaakbedrijf Teteringen](https://puurix.nl/schoonmaakbedrijf/teteringen)
-- [Schoonmaakbedrijf Waalwijk](https://puurix.nl/schoonmaakbedrijf/waalwijk)
-- [Schoonmaakbedrijf Kaatsheuvel](https://puurix.nl/schoonmaakbedrijf/kaatsheuvel)
+- [Schoonmaakbedrijf Barneveld](https://puurix.nl/schoonmaakbedrijf/barneveld), inclusief bedrijventerrein De Harselaar, Voorthuizen, Kootwijkerbroek en Garderen
 - [Schoonmaakbedrijf Amersfoort](https://puurix.nl/schoonmaakbedrijf/amersfoort)
-- [Schoonmaakbedrijf Barneveld](https://puurix.nl/schoonmaakbedrijf/barneveld)
 - [Schoonmaakbedrijf Ede](https://puurix.nl/schoonmaakbedrijf/ede)
-- [Schoonmaakbedrijf Nijkerk](https://puurix.nl/schoonmaakbedrijf/nijkerk)
+- [Schoonmaakbedrijf Lunteren](https://puurix.nl/schoonmaakbedrijf/lunteren)
 - [Schoonmaakbedrijf Veenendaal](https://puurix.nl/schoonmaakbedrijf/veenendaal)
-- [Schoonmaakbedrijf Leusden](https://puurix.nl/schoonmaakbedrijf/leusden)
-- [Schoonmaakbedrijf Dongen](https://puurix.nl/schoonmaakbedrijf/dongen)
-- [Schoonmaakbedrijf Geertruidenberg](https://puurix.nl/schoonmaakbedrijf/geertruidenberg)
+- [Schoonmaakbedrijf Nijkerk](https://puurix.nl/schoonmaakbedrijf/nijkerk)
+- [Schoonmaakbedrijf Putten](https://puurix.nl/schoonmaakbedrijf/putten)
+- [Schoonmaakbedrijf Ermelo](https://puurix.nl/schoonmaakbedrijf/ermelo)
+- [Schoonmaakbedrijf Wageningen](https://puurix.nl/schoonmaakbedrijf/wageningen)
+- [Alle plaatsen](https://puurix.nl/werkgebied)
+
+## Kennisbank
+
+- [Schoonmaak voor horeca en scholen](https://puurix.nl/kennisbank/horeca-en-scholen-schoonmaak)
 
 ## Contact
 
 - Bedrijfsnaam: Puurix
+- Adres: Oldenbarnevelderweg 131, 3772 GD Barneveld
 - Telefoon: +31 6 24 47 31 02
 - E-mail: info@puurix.nl
+- KvK: 42149299
 - Website: https://puurix.nl

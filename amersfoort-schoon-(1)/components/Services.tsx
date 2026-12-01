@@ -52,7 +52,8 @@ const services = [
   },
 ];
 
-export const Services = () => (
+/** intro: optionele zin onder de kop (bijv. alleen op de homepage). */
+export const Services = ({ intro }: { intro?: string } = {}) => (
   <section id="diensten" className="border-y border-[#DDD9CC] bg-white">
     <div className="container mx-auto flex max-w-[1300px] flex-col gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:px-10">
       <div className="max-w-3xl">
@@ -60,6 +61,7 @@ export const Services = () => (
         <h2 className="mt-4 text-4xl font-medium leading-[1.04] text-ink sm:text-5xl lg:text-[3.75rem]">
           Schoonmaak voor plekken waar het ertoe doet.
         </h2>
+        {intro && <p className="mt-5 max-w-2xl text-base leading-7 text-stone-600 sm:text-lg">{intro}</p>}
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -69,6 +71,7 @@ export const Services = () => (
             <Link
               key={service.title}
               href={service.href}
+              data-track={`dienstkaart_${service.href.replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "")}`}
               className="group flex min-h-[285px] flex-col gap-5 border-t-2 border-accent bg-[#F5F3EE] p-7 transition-transform duration-200 hover:-translate-y-1 sm:p-8"
             >
               <Icon aria-hidden="true" className="h-9 w-9 text-accent" strokeWidth={1.6} />

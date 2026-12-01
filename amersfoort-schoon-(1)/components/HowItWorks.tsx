@@ -12,7 +12,7 @@ const steps = [
   {
     number: "03",
     title: "Vast team aan de slag",
-    desc: "Vaste gezichten met controle op kwaliteit en een vast aanspreekpunt.",
+    desc: "Vaste gezichten, een vast aanspreekpunt en periodieke evaluatie van de afspraken.",
   },
 ];
 
