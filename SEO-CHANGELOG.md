@@ -102,7 +102,7 @@ Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekide
 | Tracking | Geen knoppen gemeten. |
 
 ### Gewijzigd
-- H1: "Schoonmaak voor praktijken en zorglocaties." Description zonder WIP-claim (152 tekens).
+- H1: "Schoonmaak voor praktijken en zorglocaties." Description zonder WIP-claim (155 tekens).
 - Hero: "met een vast team en vaste werkinstructies per ruimte, buiten de spreekuren" in plaats van de WIP-claim.
 - Lijst: "gescreend" en "logboekregistratie en periodieke kwaliteitscontrole" vervangen door "vast en herkenbaar team" en "afspraken per ruimte vastgelegd en periodiek met u geëvalueerd". Kop "Onze medische schoonmaakprotocollen…" → "Zo maken we uw praktijk schoon".
 - Schema (Service, BreadcrumbList, FAQPage) en kruimelpad; FAQ (4): welke praktijken, verschil met kantoorschoonmaak, buiten spreekuren, kosten.
