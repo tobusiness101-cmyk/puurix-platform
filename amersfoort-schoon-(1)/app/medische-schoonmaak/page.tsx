@@ -12,7 +12,7 @@ import { company } from "@/lib/company";
 export const metadata = constructMetadata({
   title: "Medische schoonmaak & praktijkschoonmaak",
   description:
-    "Schoonmaak voor tandartspraktijken, huisartsen, fysiotherapeuten en gezondheidscentra: vaste werkinstructies per ruimte en buiten spreekuren, offerte op maat.",
+    "Schoonmaak voor tandarts-, huisarts- en fysiotherapiepraktijken en gezondheidscentra. Vaste werkinstructies per ruimte, buiten spreekuren, offerte op maat.",
   path: "/medische-schoonmaak",
 });
 
