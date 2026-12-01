@@ -268,11 +268,13 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
   },
 
   "kantoorschoonmaak:amersfoort": {
-    title: "Kantoorschoonmaak Amersfoort | Vaste ploeg",
+    title: "Kantoorschoonmaak Amersfoort | Vast team",
     description:
-      "Kantoorschoonmaak in Amersfoort voor werkplekken, sanitair, pantry en vergaderruimtes. Vast team, planning buiten werktijd en een offerte op maat.",
+      "Kantoorschoonmaak in Amersfoort op De Hoef, Calveen, Isselt en De Wieken: werkplekken, sanitair, pantry en vergaderruimtes. Vast team, offerte op maat.",
     intro:
-      "Voor kantoren en bedrijfspanden in Amersfoort: een vast schoonmaakteam dat werkplekken, vergaderruimtes, pantry en sanitair schoonhoudt, op tijden die passen bij uw werkdag.",
+      "Puurix maakt kantoren en bedrijfspanden in Amersfoort schoon met een vast team: werkplekken, vergaderruimtes, pantry en sanitair, op tijden die passen bij uw werkdag. Van kantoren op De Hoef en Calveen tot bedrijfspanden op Isselt en De Wieken-Vinkenhoef.",
+    b2bFocus:
+      "kantoorpanden en zakelijke dienstverleners op De Hoef, Calveen, Isselt en De Wieken-Vinkenhoef en in het centrum",
     trustPoints,
     cardSections: [
       {
@@ -293,6 +295,11 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             title: "Bedrijfsverzamelgebouwen",
             body: "Algemene ruimtes, entree en sanitair van verzamelgebouwen, eventueel in combinatie met de schoonmaak van afzonderlijke huurders.",
           },
+          {
+            title: "Glazenwassen erbij",
+            body: "Laat ook de ramen wassen, buiten en desgewenst binnen, in hetzelfde schema als de kantoorschoonmaak. Eén aanspreekpunt voor uw pand.",
+            href: "/glazenwassen",
+          },
         ],
       },
       werkwijze("Amersfoort"),
@@ -304,9 +311,9 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           "Dat hangt af van de oppervlakte, het aantal werkplekken en hoe vaak er wordt schoongemaakt. Met de rekentool op deze pagina krijgt u direct een indicatie; na een kennismaking op locatie ontvangt u een offerte op maat.",
       },
       {
-        question: "Komen jullie ook naar Leusden, Soest en Hoevelaken?",
+        question: "Kunnen jullie ook de ramen van ons kantoor in Amersfoort wassen?",
         answer:
-          "Ja. Naast Amersfoort zijn we ook actief in onder meer Hoogland, Vathorst, Leusden, Soest en Hoevelaken.",
+          "Ja. Glazenwassen kan in hetzelfde schema als de kantoorschoonmaak, zodat u één aanspreekpunt heeft. Meer informatie staat op onze pagina over glazenwassen.",
       },
     ],
   },

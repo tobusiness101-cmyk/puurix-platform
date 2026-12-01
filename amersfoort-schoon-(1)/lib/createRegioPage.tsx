@@ -106,6 +106,14 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
           description: `Professionele ${serviceName.toLowerCase()} in ${city} voor ${b2bFocus}.`,
         },
         {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://puurix.nl/" },
+            { "@type": "ListItem", position: 2, name: serviceName, item: `https://puurix.nl/${basePath}` },
+            { "@type": "ListItem", position: 3, name: `${serviceName} ${city}`, item: `https://puurix.nl/${basePath}/${safeRegio}` },
+          ],
+        },
+        {
           "@type": "FAQPage",
           mainEntity: localizedFaqs.map((item) => ({
             "@type": "Question",
@@ -131,6 +139,19 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
         {/* HERO */}
         <section className="bg-[#0B2E27] pt-36 pb-20 text-white">
           <div className="container mx-auto max-w-[1150px] px-6 sm:px-8">
+            <nav aria-label="Kruimelpad" className="mb-6 text-xs text-white/60">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <Link href="/" className="transition-colors hover:text-white">Home</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href={`/${basePath}`} className="transition-colors hover:text-white">{serviceName}</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-white/85">{city}</li>
+              </ol>
+            </nav>
             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E6D3AC]">
               <MapPin className="h-4 w-4" />
               <span>Zakelijke schoonmaak • {city} &amp; omgeving</span>
@@ -157,6 +178,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
                 href="#rekentool"
+                data-track="hero_rekentool"
                 className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#F5F3EE] px-7 text-sm font-bold text-accent transition-colors hover:bg-[#E6D3AC]"
               >
                 Bereken direct uw tarief in {city}
@@ -164,6 +186,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
               </Link>
               <Link
                 href="#contact"
+                data-track="hero_offerte"
                 className="inline-flex min-h-14 items-center justify-center border border-[#F5F3EE]/70 px-7 text-sm font-bold text-[#F5F3EE] transition-colors hover:bg-[#F5F3EE] hover:text-accent"
               >
                 Vrijblijvende offerte aanvragen
@@ -330,7 +353,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
           </div>
         </section>
 
-        <Rekentool />
+        <Rekentool contactHref="#contact" />
         <QuoteCalculator />
         <Footer />
         <StickyContact />

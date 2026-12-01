@@ -12,6 +12,16 @@ function useContactClickTracking() {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!link) return;
+      // Knoppen met data-track="naam" tellen als "cta_click" in GA4 (bijv. offerteknoppen).
+      const cta = link.getAttribute("data-track");
+      if (cta) {
+        trackConversion("cta_click", {
+          action: "click",
+          category: "CTA",
+          label: cta,
+          customData: { cta_name: cta, page_path: window.location.pathname },
+        });
+      }
       const href = link.getAttribute("href") ?? "";
       const method = href.startsWith("tel:") ? "phone" : /wa\.me|whatsapp\.com/i.test(href) ? "whatsapp" : null;
       if (!method) return;

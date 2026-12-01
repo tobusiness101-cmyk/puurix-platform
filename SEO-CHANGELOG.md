@@ -10,8 +10,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | # | Pagina | Hoofdzoekwoord | Status |
 |---|---|---|---|
 | 0 | Nieuwe diensten /glazenwassen en /gevelreiniging | glasbewassing, gevelreiniging | Klaar (1 dec 2026) |
-| 1 | /kantoorschoonmaak/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak kantoor | Volgende |
-| 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Gepland |
+| 1 | /kantoorschoonmaak/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak kantoor | Klaar (1 dec 2026) |
+| 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Volgende |
 | 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Gepland |
 | 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Gepland |
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Gepland |
@@ -31,6 +31,7 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 19 | Artikel: Hoe vaak moet een kantoor schoongemaakt worden? | schoon kantoor (720, cluster) | Gepland |
 | 20 | Artikel: Gevel impregneren, wanneer is het zinvol? | gevel impregneren (1.000) | Alleen als Puurix impregneert |
 | 21 | Artikel: Softwash gevelreiniging | softwash gevelreiniging (140) | Alleen als Puurix softwash gebruikt |
+| 22 | Projectpagina's met eigen foto's (o.a. hotel Lunteren, Amersfoort) | lokale bewijsvoering | Wacht op foto's en toestemming |
 
 ---
 
@@ -88,6 +89,40 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 1 – /kantoorschoonmaak/amersfoort (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Title, description, canonical, één H1, Service- en FAQ-schema in orde. Geen kruimelpad. Geen afbeeldingen op de pagina. |
+| Tekst | Doelgroepzin noemde "zorgpraktijken en bouwopleveringen" (hoort niet op een kantoorpagina). Twee FAQ's overlapten (werkgebied). Titel zei "Vaste ploeg", de rest van de site "Vast team". Geen verwijzing naar glazenwassen, terwijl "glazenwasser amersfoort" 140 zoekopdrachten per maand heeft. |
+| Rekentool (op alle plaatspagina's) | Kapotte zin uit ronde 0 ("…per maand vast in een vrijblijvende offerte"). Een knop binnen een link (ongeldige HTML). Link "offerte per mail" sprong naar de homepage terwijl het formulier op dezelfde pagina staat. Kop-volgorde h4 vóór h3. |
+| Tracking | Offerteknoppen en rekentoolgebruik werden niet gemeten in GA4. |
+
+### Gewijzigd
+**Deze pagina**
+- Title: "Kantoorschoonmaak Amersfoort | Vast team | Puurix". Description noemt nu De Hoef, Calveen, Isselt en De Wieken (151 tekens).
+- Nieuwe intro met de bedrijventerreinen; doelgroepzin alleen nog over kantoren en zakelijke dienstverleners.
+- Kaart "Glazenwassen erbij" (link naar /glazenwassen) en FAQ "Kunnen jullie ook de ramen van ons kantoor in Amersfoort wassen?" in plaats van de dubbele werkgebied-vraag.
+
+**Sjabloon voor alle dienst- en plaatspagina's (156 pagina's)**
+- Zichtbaar kruimelpad (Home / Dienst / Plaats) plus BreadcrumbList-schema.
+- Rekentool: zin hersteld, knop-in-link opgelost, kop-volgorde gecorrigeerd, formulierlink blijft op dezelfde pagina.
+
+**Tracking (sitebreed)**
+- Nieuw GA4-event `cta_click` met `cta_name` en `page_path` voor knoppen met een `data-track`-label. Nu actief op: `hero_offerte`, `hero_rekentool`, `rekentool_offerte_formulier`.
+- Nieuw GA4-event `calculator_use`: één keer per bezoek als iemand de rekentool echt gebruikt, met het gekozen type ruimte.
+- Actie voor jou in GA4: markeer `calculator_use` eventueel als key event (micro-conversie).
+
+**Overig**
+- Reviewfoto van "Minerva" verwees naar `/huis.jpg`, het bestand heet `huis.JPG`. Op Vercel laadt die foto daardoor niet. Verwijzing gecorrigeerd.
+
+### Nog te doen / te bevestigen
+- Eigen foto's van kantoren in Amersfoort toevoegen (met beschrijvende bestandsnaam en alt-tekst). Er staan nu geen afbeeldingen op de pagina.
+- De bestaande projectpagina's (/projecten/…) gebruiken een algemene voor-en-na-slider, geen foto's van het project zelf.
 
 ---
 

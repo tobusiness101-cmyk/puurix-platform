@@ -1,17 +1,37 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { trackConversion } from "@/lib/analytics";
 import { Calculator, Phone, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 
-export const Rekentool = () => {
+/** contactHref: waar "offerte via het formulier" heen gaat; "#contact" als het formulier op dezelfde pagina staat. */
+export const Rekentool = ({ contactHref = "/#contact" }: { contactHref?: string } = {}) => {
   const [spaceType, setSpaceType] = useState<string>("Kantoor");
   const [sqm, setSqm] = useState<number>(250);
   
   // Frequency states
   const [frequency, setFrequency] = useState<string>("Wekelijks");
   const [weeklyDays, setWeeklyDays] = useState<number>(1);
+
+  // Meting: één "calculator_use" per paginabezoek, zodra iemand de rekentool echt gebruikt.
+  const isFirstRender = useRef(true);
+  const hasTrackedUse = useRef(false);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (hasTrackedUse.current) return;
+    hasTrackedUse.current = true;
+    trackConversion("calculator_use", {
+      action: "change",
+      category: "Rekentool",
+      label: spaceType,
+      customData: { page_path: window.location.pathname, space_type: spaceType },
+    });
+  }, [spaceType, sqm, frequency, weeklyDays]);
 
   // State voor de uitklapbare transparante prijsopbouw
   const [showBreakdown, setShowBreakdown] = useState(false);
@@ -301,31 +321,31 @@ export const Rekentool = () => {
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10 text-amber-400 mb-6">
               <Phone className="h-7 w-7" />
             </div>
-            <h4 className="text-[11px] font-extrabold text-white/50 uppercase tracking-[0.2em] mb-4">
+            <p className="text-[11px] font-extrabold text-white/50 uppercase tracking-[0.2em] mb-4">
               Direct actie
-            </h4>
+            </p>
             <h3 className="text-2xl font-bold font-serif mb-3 leading-tight tracking-tight">
               Vraag een offerte aan
             </h3>
             <p className="text-white/70 text-sm leading-relaxed mb-8">
-              Vraag een offerte aan op basis van de indicatie van <span className="font-bold text-white">€{priceIndication.amount} {priceIndication.period === "eenmalig" ? "" : "per maand"}</span> vast in een vrijblijvende offerte.
+              Gebruik de indicatie van <span className="font-bold text-white">€{priceIndication.amount} {priceIndication.period === "eenmalig" ? "eenmalig" : "per maand"}</span> als uitgangspunt voor een vrijblijvende offerte.
             </p>
 
             <a
               href="tel:+31624473102"
-              className="w-full"
+              className="group w-full flex items-center justify-center gap-3 rounded-xl bg-amber-500 px-6 py-4 text-sm font-bold uppercase tracking-widest text-primary shadow-md transition-all hover:bg-amber-400"
               onClick={() => trackMetaEvent("Contact", { customData: { content_name: "Rekentool Bel Direct" } })}
             >
-              <button
-                className="group w-full flex items-center justify-center gap-3 rounded-xl bg-amber-500 px-6 py-4 text-sm font-bold uppercase tracking-widest text-primary shadow-md transition-all hover:bg-amber-400"
-              >
-                <Phone className="h-4 w-4" />
-                Bel Direct: 06 24 47 31 02
-              </button>
+              <Phone className="h-4 w-4" />
+              Bel Direct: 06 24 47 31 02
             </a>
 
-            <a href="/#contact" className="mt-4 text-sm font-medium text-white/60 hover:text-white transition-colors flex items-center gap-1.5">
-              Liever offerte aanvragen per mail? <ArrowRight className="h-3.5 w-3.5" />
+            <a
+              href={contactHref}
+              data-track="rekentool_offerte_formulier"
+              className="mt-4 text-sm font-medium text-white/60 hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              Liever een offerte via het formulier? <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
 

@@ -14,7 +14,7 @@ export const testimonials: Array<{ text: string; image?: string; name: string; r
   },
   {
     text: "Heldere communicatie en de dieptereiniging supergoed gegaan.",
-    image: "/huis.jpg",
+    image: "/huis.JPG",
     name: "Minerva",
     role: "Particulierhuis in Barneveld",
   },
