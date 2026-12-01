@@ -104,7 +104,7 @@ export const regioData: Record<string, RegioInfo> = {
   },
   ermelo: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
-    omgeving: ["Putten", "Harderwijk", "Horst", "Speuld"],
+    omgeving: ["Putten", "Horst", "Speuld"],
     bedrijventerreinen: "Veldzicht (Noord en Zuid)",
     b2bFocus: "recreatieparken, hotels, zorginstellingen en MKB-kantoren",
     highlight:
@@ -144,15 +144,6 @@ export const regioData: Record<string, RegioInfo> = {
     highlight:
       "Lunteren ligt in de gemeente Ede, op een paar kilometer van onze vestiging in Barneveld. Hier verzorgen we onder meer de schoonmaak van groepsaccommodaties en bedrijfspanden.",
   },
-  harderwijk: {
-    cluster: "Amersfoort, Barneveld & Gelderse Vallei",
-    hubOnly: true,
-    omgeving: ["Hierden", "Ermelo"],
-    bedrijventerreinen: "Lorentz (Lorentz I, II, III en Lorentz Haven)",
-    b2bFocus: "bedrijfspanden en kantoren op Lorentz, zakelijke dienstverleners in het centrum en recreatiebedrijven aan het Veluwemeer",
-    highlight:
-      "Van bedrijfspanden en kantoren op Lorentz aan de oostkant van Harderwijk tot zakelijke dienstverleners in het centrum.",
-  },
   wageningen: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
     hubOnly: true,
@@ -161,15 +152,6 @@ export const regioData: Record<string, RegioInfo> = {
     b2bFocus: "kantoren van kennisbedrijven, bedrijfspanden op Nudepark en Kortenoord en praktijken",
     highlight:
       "Van kantoren op het Business & Science Park tot bedrijfspanden op Nudepark en Kortenoord: schoonmaak op vaste tijden, afgestemd op uw werkdag.",
-  },
-  zeist: {
-    cluster: "Amersfoort, Barneveld & Gelderse Vallei",
-    hubOnly: true,
-    omgeving: ["Den Dolder", "Huis ter Heide", "Austerlitz", "Bosch en Duin"],
-    bedrijventerreinen: "Dijnselburg (Handelscentrum Dijnselburg)",
-    b2bFocus: "kantoren, zakelijke dienstverleners en zorg- en praktijklocaties",
-    highlight:
-      "Van kantoren en bedrijfsunits op Dijnselburg aan de noordkant van Zeist tot kantoorpanden en praktijken in het centrum.",
   },
 
   // ============================================================================
@@ -460,9 +442,7 @@ const COORDS: Record<string, [number, number]> = {
   renswoude: [52.075, 5.54],
   woudenberg: [52.08, 5.4167],
   lunteren: [52.085, 5.62],
-  harderwijk: [52.3417, 5.6208],
   wageningen: [51.9692, 5.6653],
-  zeist: [52.0906, 5.2331],
 };
 
 function distanceKm(a: [number, number], b: [number, number]): number {

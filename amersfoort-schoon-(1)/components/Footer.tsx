@@ -22,8 +22,8 @@ const priorityCities = [
   { label: "Schoonmaakbedrijf Nijkerk", href: "/schoonmaakbedrijf/nijkerk" },
   { label: "Schoonmaakbedrijf Putten", href: "/schoonmaakbedrijf/putten" },
   { label: "Schoonmaakbedrijf Ermelo", href: "/schoonmaakbedrijf/ermelo" },
-  { label: "Schoonmaakbedrijf Harderwijk", href: "/schoonmaakbedrijf/harderwijk" },
   { label: "Schoonmaakbedrijf Wageningen", href: "/schoonmaakbedrijf/wageningen" },
+  { label: "Schoonmaakbedrijf Leusden", href: "/schoonmaakbedrijf/leusden" },
 ];
 
 export const Footer = () => (

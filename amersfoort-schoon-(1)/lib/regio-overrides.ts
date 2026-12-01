@@ -740,11 +740,6 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             body: "Kamers, bungalows en algemene ruimtes, gepland rond uw wisseldagen.",
             href: "/short-stay/ermelo",
           },
-          {
-            title: "Harderwijk",
-            body: "Ook in buurgemeente Harderwijk, onder meer op bedrijventerrein Lorentz.",
-            href: "/schoonmaakbedrijf/harderwijk",
-          },
         ],
       },
       werkwijze("Ermelo"),
@@ -758,63 +753,8 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
       },
       {
         question: "Werken jullie ook buiten Ermelo?",
-        answer: "Ja, onder meer in Putten, Harderwijk, Horst en Speuld.",
+        answer: "Ja, onder meer in Putten, Horst, Speuld en Garderen.",
       },
-    ],
-  },
-
-  // ==========================================================================
-  // HARDERWIJK (alleen overzichtspagina)
-  // ==========================================================================
-  "schoonmaakbedrijf:harderwijk": {
-    title: "Schoonmaakbedrijf Harderwijk voor bedrijven",
-    description:
-      "Schoonmaakbedrijf in Harderwijk voor kantoren en bedrijfspanden op Lorentz en in het centrum. Vast team, schoonmaak buiten werktijd en offerte op maat.",
-    h1Prefix: "Zakelijk schoonmaakbedrijf in",
-    intro:
-      "Puurix verzorgt schoonmaak voor bedrijven in Harderwijk en Hierden: kantoren en bedrijfspanden op Lorentz aan de oostkant van de stad, zakelijke dienstverleners in het centrum en recreatiebedrijven aan het Veluwemeer.",
-    trustPoints,
-    cardSections: [
-      {
-        eyebrow: "Voor wie",
-        heading: "Schoonmaak voor bedrijven in Harderwijk",
-        cards: [
-          {
-            title: "Bedrijventerrein Lorentz",
-            body: "Lorentz I, II en III en Lorentz Haven: kantoren, kantines, kleedruimtes en sanitair bij bedrijfspanden.",
-            href: "/kantoorschoonmaak",
-          },
-          {
-            title: "Kantoren in het centrum",
-            body: "Werkplekken, vergaderruimtes, pantry en sanitair, vóór of na kantoortijd.",
-            href: "/kantoorschoonmaak",
-          },
-          {
-            title: "Recreatie aan het Veluwemeer",
-            body: "Verblijven en algemene ruimtes, gepland rond aankomst en vertrek van uw gasten.",
-            href: "/short-stay",
-          },
-          {
-            title: "Zorg & praktijken",
-            body: "Behandelkamers, wachtkamers en sanitair met vaste werkinstructies.",
-            href: "/medische-schoonmaak",
-          },
-        ],
-      },
-      werkwijze("Harderwijk"),
-    ],
-    extraFaqs: [
-      kostenFaq("Harderwijk"),
-      {
-        question: "Werken jullie op bedrijventerrein Lorentz?",
-        answer:
-          "Ja. Voor bedrijfspanden op Lorentz verzorgen we de schoonmaak van kantoren, kantines, kleedruimtes en sanitair, op tijden die passen bij uw werkdag.",
-      },
-      {
-        question: "Werken jullie ook in Hierden en Ermelo?",
-        answer: "Ja. Ook in Hierden en in buurgemeente Ermelo.",
-      },
-      buitenWerktijdFaq,
     ],
   },
 
@@ -863,50 +803,6 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
     ],
   },
 
-  // ==========================================================================
-  // ZEIST (alleen overzichtspagina)
-  // ==========================================================================
-  "schoonmaakbedrijf:zeist": {
-    title: "Schoonmaakbedrijf Zeist voor bedrijven",
-    description:
-      "Schoonmaakbedrijf in Zeist voor kantoren, praktijken en bedrijfsunits op Dijnselburg en in het centrum. Vast team, buiten werktijd en offerte op maat.",
-    h1Prefix: "Zakelijk schoonmaakbedrijf in",
-    intro:
-      "Puurix verzorgt schoonmaak voor kantoren, praktijken en bedrijfsruimtes in Zeist: van kantoren en bedrijfsunits op Dijnselburg aan de noordkant tot kantoorpanden in het centrum. Ook in Den Dolder, Huis ter Heide en Austerlitz.",
-    trustPoints,
-    cardSections: [
-      {
-        eyebrow: "Voor wie",
-        heading: "Schoonmaak voor bedrijven in Zeist",
-        cards: [
-          {
-            title: "Kantoren & zakelijke dienstverleners",
-            body: "Werkplekken, vergaderruimtes, pantry en sanitair, vóór of na kantoortijd.",
-            href: "/kantoorschoonmaak",
-          },
-          {
-            title: "Dijnselburg",
-            body: "Kantoren en bedrijfsunits op Handelscentrum Dijnselburg, met een vast schema per ruimte.",
-            href: "/kantoorschoonmaak",
-          },
-          {
-            title: "Zorg & praktijken",
-            body: "Behandelkamers, wachtkamers en sanitair met vaste werkinstructies en een planning rond uw spreekuren.",
-            href: "/medische-schoonmaak",
-          },
-        ],
-      },
-      werkwijze("Zeist"),
-    ],
-    extraFaqs: [
-      kostenFaq("Zeist"),
-      {
-        question: "Werken jullie ook in Den Dolder en Huis ter Heide?",
-        answer: "Ja. Ook in Den Dolder, Huis ter Heide, Austerlitz en Bosch en Duin.",
-      },
-      buitenWerktijdFaq,
-    ],
-  },
 };
 
 export function getRegioOverride(basePath: string, regio: string): RegioPageOverride | undefined {

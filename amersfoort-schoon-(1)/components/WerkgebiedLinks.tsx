@@ -9,8 +9,6 @@ const plaatsen = [
   { naam: "Veenendaal", slug: "veenendaal" },
   { naam: "Ede", slug: "ede" },
   { naam: "Lunteren", slug: "lunteren" },
-  { naam: "Harderwijk", slug: "harderwijk" },
-  { naam: "Zeist", slug: "zeist" },
   { naam: "Nijkerk", slug: "nijkerk", note: "en Hoevelaken" },
   { naam: "Wageningen", slug: "wageningen" },
   { naam: "Ermelo", slug: "ermelo" },
