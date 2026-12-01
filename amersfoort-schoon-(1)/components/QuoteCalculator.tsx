@@ -9,7 +9,8 @@ import { trackMetaEvent } from "@/lib/meta-pixel";
 import { trackConversion } from "@/lib/analytics";
 import { company } from "@/lib/company";
 
-export const QuoteCalculator = () => {
+/** defaultType: vooraf gekozen dienst in het formulier, bijv. "Glazenwassen" op /glazenwassen. */
+export const QuoteCalculator = ({ defaultType = "" }: { defaultType?: string } = {}) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasCookieConsent, setHasCookieConsent] = useState(false);
   const router = useRouter();
@@ -30,6 +31,9 @@ export const QuoteCalculator = () => {
     
     const form = e.currentTarget as HTMLFormElement;
     const formData = new FormData(form);
+    // Voor de meting: welke dienst en vanaf welke pagina (geen persoonsgegevens).
+    const serviceType = String(formData.get("Type_Ruimte") ?? "onbekend");
+    const pagePath = window.location.pathname;
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -42,10 +46,11 @@ export const QuoteCalculator = () => {
           trackConversion("generate_lead", {
             action: "submit",
             category: "Form",
-            customData: { form_name: "Offerte aanvragen" },
+            label: serviceType,
+            customData: { form_name: "Offerte aanvragen", service_type: serviceType, page_path: pagePath },
           });
           // 2. Fire Meta Pixel & CAPI
-          trackMetaEvent("Lead", { customData: { content_name: "Offerte Aanvragen formulier" } });
+          trackMetaEvent("Lead", { customData: { content_name: "Offerte Aanvragen formulier", content_category: serviceType } });
           
           // 3. Save state and redirect
           sessionStorage.setItem("puurix_lead_submitted", "true");
@@ -198,7 +203,7 @@ export const QuoteCalculator = () => {
 
               <div className="space-y-2">
                 <label htmlFor="type-ruimte" className="text-sm font-medium text-primary/80">Type Ruimte *</label>
-                <select id="type-ruimte" required name="Type_Ruimte" className="w-full bg-background border border-border rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all appearance-none">
+                <select id="type-ruimte" required name="Type_Ruimte" defaultValue={defaultType} className="w-full bg-background border border-border rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all appearance-none">
                   <option value="">Selecteer type...</option>
                   <option value="Kantoor">Kantoor</option>
                   <option value="Hotel / B&B">Hotel / B&amp;B</option>
@@ -208,6 +213,8 @@ export const QuoteCalculator = () => {
                   <option value="Praktijk / Zorginstelling">Praktijk / Zorginstelling</option>
                   <option value="Short-stay / Airbnb">Short-stay / Airbnb</option>
                   <option value="Opleveringsschoonmaak">Opleveringsschoonmaak (Bouw)</option>
+                  <option value="Glazenwassen">Glazenwassen</option>
+                  <option value="Gevelreiniging">Gevelreiniging</option>
                   <option value="Anders">Anders</option>
                 </select>
               </div>

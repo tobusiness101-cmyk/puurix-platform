@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Vaste landingspagina's met gerichte prioriteit
   const vasteUrls: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/werkgebied`, lastModified, priority: 0.9 },
+    { url: `${baseUrl}/glazenwassen`, lastModified, priority: 0.9 },
+    { url: `${baseUrl}/gevelreiniging`, lastModified, priority: 0.9 },
     { url: `${baseUrl}/zakelijke-tarieven`, lastModified, priority: 0.8 },
     { url: `${baseUrl}/kennisbank/horeca-en-scholen-schoonmaak`, lastModified, priority: 0.7 },
     { url: `${baseUrl}/particuliere-schoonmaak`, lastModified, priority: 0.8 },

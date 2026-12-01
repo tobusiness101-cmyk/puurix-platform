@@ -5,7 +5,6 @@ import { Quality } from "@/components/Quality";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
-import { WerkgebiedLinks } from "@/components/WerkgebiedLinks";
 
 import { features } from "@/lib/features";
 import type { Metadata } from "next";
@@ -24,7 +23,6 @@ export default function Home() {
       {features.services && <Services />}
       <HowItWorks />
       <Quality />
-      <WerkgebiedLinks />
       {features.quoteCalculator && <QuoteCalculator />}
       {features.footer && <Footer />}
       {features.stickyContact && <StickyContact />}

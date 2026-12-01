@@ -287,6 +287,18 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
                     </Link>
                   ))}
                   <Link
+                    href="/glazenwassen"
+                    className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Glazenwassen
+                  </Link>
+                  <Link
+                    href="/gevelreiniging"
+                    className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Gevelreiniging
+                  </Link>
+                  <Link
                     href={`/schoonmaakbedrijf/${safeRegio}`}
                     className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:border-accent"
                   >

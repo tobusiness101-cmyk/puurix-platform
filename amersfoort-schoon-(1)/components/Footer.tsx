@@ -6,24 +6,19 @@ import { regioData } from "@/lib/regios";
 const services = [
   { label: "Kantoorschoonmaak", href: "/kantoorschoonmaak" },
   { label: "Zorg & praktijken", href: "/medische-schoonmaak" },
+  { label: "Glazenwassen", href: "/glazenwassen" },
+  { label: "Gevelreiniging", href: "/gevelreiniging" },
   { label: "Opleveringsschoonmaak", href: "/opleveringsschoonmaak" },
   { label: "Hotels, recreatie & short-stay", href: "/short-stay" },
   { label: "Zakelijke rekentool", href: "/zakelijke-tarieven" },
   { label: "Particuliere schoonmaak", href: "/particuliere-schoonmaak" },
 ];
 
-// Kerngebied rond Barneveld, op volgorde van zoekvolume en afstand. Alle plaatsen staan op /werkgebied.
-const priorityCities = [
-  { label: "Schoonmaakbedrijf Barneveld", href: "/schoonmaakbedrijf/barneveld" },
-  { label: "Schoonmaakbedrijf Amersfoort", href: "/schoonmaakbedrijf/amersfoort" },
-  { label: "Schoonmaakbedrijf Ede", href: "/schoonmaakbedrijf/ede" },
-  { label: "Schoonmaakbedrijf Veenendaal", href: "/schoonmaakbedrijf/veenendaal" },
-  { label: "Schoonmaakbedrijf Lunteren", href: "/schoonmaakbedrijf/lunteren" },
-  { label: "Schoonmaakbedrijf Nijkerk", href: "/schoonmaakbedrijf/nijkerk" },
-  { label: "Schoonmaakbedrijf Putten", href: "/schoonmaakbedrijf/putten" },
-  { label: "Schoonmaakbedrijf Ermelo", href: "/schoonmaakbedrijf/ermelo" },
-  { label: "Schoonmaakbedrijf Wageningen", href: "/schoonmaakbedrijf/wageningen" },
-  { label: "Schoonmaakbedrijf Leusden", href: "/schoonmaakbedrijf/leusden" },
+// Drie voorbeelden; alle plaatsen staan op /werkgebied.
+const werkgebieden = [
+  { label: "Barneveld", href: "/schoonmaakbedrijf/barneveld" },
+  { label: "Amersfoort", href: "/schoonmaakbedrijf/amersfoort" },
+  { label: "Ede", href: "/schoonmaakbedrijf/ede" },
 ];
 
 export const Footer = () => (
@@ -44,7 +39,6 @@ export const Footer = () => (
             {company.address.postalCode} {company.address.addressLocality}
           </address>
         </div>
-        <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">Werkgebied: {company.regionsSummary}.</p>
       </div>
 
       <div>
@@ -61,9 +55,9 @@ export const Footer = () => (
       </div>
 
       <div>
-        <h2 className="text-base font-semibold text-white">Kernregio&apos;s</h2>
+        <h2 className="text-base font-semibold text-white">Werkgebieden</h2>
         <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm text-white/70">
-          {priorityCities.map((city) => (
+          {werkgebieden.map((city) => (
             <li key={city.href}>
               <Link href={city.href} className="transition-colors hover:text-[#E6D3AC]">
                 {city.label}

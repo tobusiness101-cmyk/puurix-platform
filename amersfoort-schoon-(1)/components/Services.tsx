@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, Building2, Coffee, Sparkles, Tent, Briefcase } from "lucide-react";
+import { Activity, AppWindow, ArrowRight, Building, Building2, Coffee, Sparkles, Tent, Briefcase } from "lucide-react";
 import Link from "next/link";
 
 const services = [
@@ -13,6 +13,18 @@ const services = [
     description: "Kamers, lobby, ontbijtruimte en sanitair, afgestemd op check-out en check-in.",
     icon: Coffee,
     href: "/short-stay#hotels",
+  },
+  {
+    title: "Glazenwassen",
+    description: "Ramen, glazen entrees en etalages van kantoren, winkels en bedrijfspanden, op een vaste frequentie.",
+    icon: AppWindow,
+    href: "/glazenwassen",
+  },
+  {
+    title: "Gevelreiniging",
+    description: "Groene aanslag en vuil van uw gevel, na een inspectie op locatie en met een aanpak die bij het materiaal past.",
+    icon: Building,
+    href: "/gevelreiniging",
   },
   {
     title: "Zorg & praktijken",

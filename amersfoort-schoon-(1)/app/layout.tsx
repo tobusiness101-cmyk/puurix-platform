@@ -81,6 +81,21 @@ export default function RootLayout({
         closes: "19:00",
       },
     ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Schoonmaakdiensten",
+      itemListElement: [
+        ["Kantoorschoonmaak", "/kantoorschoonmaak"],
+        ["Glazenwassen", "/glazenwassen"],
+        ["Gevelreiniging", "/gevelreiniging"],
+        ["Hotel- en wisselschoonmaak", "/short-stay"],
+        ["Schoonmaak zorg en praktijken", "/medische-schoonmaak"],
+        ["Opleveringsschoonmaak", "/opleveringsschoonmaak"],
+      ].map(([name, path]) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, url: `https://puurix.nl${path}` },
+      })),
+    },
     // Kerngebied: Barneveld en ongeveer 25 km rondom.
     areaServed: [
       {

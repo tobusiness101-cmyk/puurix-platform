@@ -191,12 +191,14 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               [withServicePages ? `Kantoorschoonmaak ${city}` : "Kantoorschoonmaak", serviceHref("kantoorschoonmaak")],
               [withServicePages ? `Medische schoonmaak ${city}` : "Medische schoonmaak", serviceHref("medische-schoonmaak")],
               [withServicePages ? `Opleveringsschoonmaak ${city}` : "Opleveringsschoonmaak", serviceHref("opleveringsschoonmaak")],
               [withServicePages ? `Hotels & Short-stay ${city}` : "Hotels & Short-stay", serviceHref("short-stay")],
+              ["Glazenwassen", "/glazenwassen"],
+              ["Gevelreiniging", "/gevelreiniging"],
             ].map(([label, href]) => (
               <Link
                 key={href}
