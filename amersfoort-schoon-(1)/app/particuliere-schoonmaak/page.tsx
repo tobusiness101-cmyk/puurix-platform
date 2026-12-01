@@ -5,8 +5,9 @@ import { ParticulierCalculator } from "@/components/ParticulierCalculator";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata = constructMetadata({
-  title: "Prijzen Particuliere Schoonmaak",
-  description: "Bereken direct uw eigen prijs voor particuliere schoonmaak in Oosterhout, Breda en Tilburg. Vaste prijzen per onderdeel, geen uurtarief, geen verrassingen.",
+  title: "Particuliere schoonmaak: bereken uw prijs",
+  description:
+    "Bereken direct de prijs voor particuliere schoonmaak in Barneveld en omgeving. Vaste prijzen per onderdeel in plaats van een uurtarief.",
   path: "/particuliere-schoonmaak",
 });
 
@@ -17,21 +18,43 @@ const included = [
   "Professionele schoonmaakmiddelen",
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://puurix.nl/" },
+    { "@type": "ListItem", position: 2, name: "Particuliere schoonmaak", item: "https://puurix.nl/particuliere-schoonmaak" },
+  ],
+};
+
 export default function ParticuliereSchoonmaakPage() {
   return (
     <div className="min-h-screen bg-stone-50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* HERO */}
       <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20 bg-primary text-white">
         <div className="container mx-auto px-6 max-w-4xl text-center">
+          <nav aria-label="Kruimelpad" className="mb-6 text-xs text-white/60">
+            <ol className="flex flex-wrap items-center justify-center gap-1.5">
+              <li>
+                <Link href="/" className="transition-colors hover:text-white">Home</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-white/85">Particuliere schoonmaak</li>
+            </ol>
+          </nav>
           <span className="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent text-sm font-bold tracking-wider uppercase mb-6 border border-accent/30">
             Particuliere Schoonmaak
           </span>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight">
-            Duidelijke prijzen, <span className="text-accent">geen verrassingen</span>
+            Particuliere schoonmaak met <span className="text-accent">een vaste prijs</span>
           </h1>
           <p className="text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
-            Geen uurtarief waarbij u nooit weet wat de rekening wordt. Stel hieronder samen wat uw woning
-            nodig heeft en zie meteen de vaste prijs.
+            Geen uurtarief waarbij u nooit weet wat de rekening wordt. Stel hieronder samen wat uw woning in
+            Barneveld of omgeving nodig heeft en zie meteen de vaste prijs.
           </p>
         </div>
       </section>
@@ -42,7 +65,7 @@ export default function ParticuliereSchoonmaakPage() {
           <ParticulierCalculator />
 
           <div className="bg-white rounded-2xl shadow-premium p-6 md:p-10 mt-8">
-            <h3 className="font-bold text-ink mb-4">Altijd inbegrepen</h3>
+            <h2 className="font-bold text-ink mb-4">Altijd inbegrepen</h2>
             <ul className="space-y-3">
               {included.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-stone-600">
@@ -55,6 +78,7 @@ export default function ParticuliereSchoonmaakPage() {
             <div className="mt-8">
               <Link
                 href="/#contact"
+                data-track="particulier_contact"
                 className="w-full bg-accent hover:bg-accent-hover text-white font-bold py-4 px-8 rounded-full transition-colors flex items-center justify-center gap-2"
               >
                 Contact opnemen <ArrowRight size={20} />

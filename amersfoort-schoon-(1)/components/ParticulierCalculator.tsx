@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackConversion } from "@/lib/analytics";
 import { Minus, Plus, Home, Sparkles, Phone, ArrowRight } from "lucide-react";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 
@@ -79,6 +80,24 @@ const initialQuantities: Quantities = {
 
 export const ParticulierCalculator = () => {
   const [quantities, setQuantities] = useState<Quantities>(initialQuantities);
+
+  // Meting: één "calculator_use" per bezoek, zodra iemand de calculator echt gebruikt.
+  const isFirstRender = useRef(true);
+  const hasTrackedUse = useRef(false);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (hasTrackedUse.current) return;
+    hasTrackedUse.current = true;
+    trackConversion("calculator_use", {
+      action: "change",
+      category: "Rekentool",
+      label: "Particulier",
+      customData: { page_path: window.location.pathname, space_type: "Particulier" },
+    });
+  }, [quantities]);
 
   const updateQty = (key: ItemKey, delta: number) => {
     setQuantities((prev) => ({

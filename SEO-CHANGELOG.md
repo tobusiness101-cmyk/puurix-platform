@@ -24,8 +24,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Klaar (1 dec 2026) |
 | 13 | /werkgebied | – | Klaar (1 dec 2026) |
 | 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Klaar (1 dec 2026) |
-| 15 | /particuliere-schoonmaak | – | Volgende |
-| 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Gepland |
+| 15 | /particuliere-schoonmaak | – | Klaar (1 dec 2026) |
+| 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Volgende |
 | 17 | Artikel: Wat kost gevelreiniging? | gevelreiniging kosten (390), wat kost gevelreiniging (140) | Gepland |
 | 18 | Artikel: Wat kost een glazenwasser voor een bedrijfspand? | glazenwasser kosten (210) | Gepland |
 | 19 | Artikel: Hoe vaak moet een kantoor schoongemaakt worden? | schoon kantoor (720, cluster) | Gepland |
@@ -89,6 +89,27 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 15 – /particuliere-schoonmaak (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Canonical in orde. Geen kruimelpad of BreadcrumbList. Kop "Altijd inbegrepen" was een h3 zonder h2 erboven. |
+| Tekst | Description richtte zich op "Oosterhout, Breda en Tilburg", terwijl het werkgebied Barneveld en omgeving is (en de echte particuliere review uit Barneveld komt). H1 "Duidelijke prijzen, geen verrassingen" bevat geen zoekwoord. Dunne pagina (223 woorden). |
+| Tracking | Particuliere calculator: alleen Meta-events op bel/WhatsApp, geen GA4-meting van gebruik. Contactknop niet gemeten. |
+
+### Gewijzigd
+- Title "Particuliere schoonmaak: bereken uw prijs | Puurix" (50); description gericht op Barneveld en omgeving (135).
+- H1 "Particuliere schoonmaak met een vaste prijs"; intro noemt Barneveld en omgeving.
+- Kruimelpad met BreadcrumbList; "Altijd inbegrepen" is nu een h2.
+- Tracking: `calculator_use` (label Particulier) in de particuliere calculator; `cta_click` op `particulier_contact`.
+
+### Beslissing voor jou
+- Particuliere schoonmaak staat niet meer in de homepagetitel (B2B-focus), maar de pagina blijft bestaan. Wil je hem uitbreiden (eigen formulier, FAQ, meer tekst), zo laten, of uit de footer halen?
+- De contactknop gaat naar het zakelijke offerteformulier op de homepage ("Naam / Bedrijfsnaam"). Een eigen, kort formulier voor particulieren zou beter converteren.
 
 ---
 
