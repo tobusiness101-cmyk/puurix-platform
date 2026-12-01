@@ -325,7 +325,7 @@ export const Rekentool = ({ contactHref = "/#contact" }: { contactHref?: string 
               Direct actie
             </p>
             <h3 className="text-2xl font-bold font-serif mb-3 leading-tight tracking-tight">
-              Vraag een offerte aan
+              Offerte op basis van deze indicatie
             </h3>
             <p className="text-white/70 text-sm leading-relaxed mb-8">
               Gebruik de indicatie van <span className="font-bold text-white">€{priceIndication.amount} {priceIndication.period === "eenmalig" ? "eenmalig" : "per maand"}</span> als uitgangspunt voor een vrijblijvende offerte.

@@ -15,8 +15,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Klaar (1 dec 2026) |
 | 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Klaar (1 dec 2026) |
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Klaar (1 dec 2026) |
-| 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Volgende |
-| 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Gepland |
+| 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Klaar (1 dec 2026) |
+| 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Volgende |
 | 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Gepland |
 | 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Gepland |
 | 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Gepland |
@@ -89,6 +89,22 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 6 – /kantoorschoonmaak/barneveld (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | In orde: title (48), description (147), H1, kruimelpad, Service-, BreadcrumbList- en FAQPage-schema. Prijsindicatie toont de invoer en "excl. BTW" (het punt uit het contentvoorstel over "€190 / mnd" zonder uitleg is daarmee opgelost). |
+| Tekst | Geen verwijzing naar glazenwassen (wel op de Amersfoort-variant sinds ronde 1). "MKB" in hoofdletters, waar de Nederlandse schrijfwijze "mkb" is. Kop "Vraag een offerte aan" stond twee keer op de pagina (rekentool en formulier). |
+| Tracking | In orde (sjabloon sinds ronde 1). |
+
+### Gewijzigd
+- Kaart "Glazenwassen erbij" en FAQ "Kunnen jullie ook de ramen van ons kantoor in Barneveld wassen?".
+- "MKB" → "mkb" (Barneveld en Amersfoort).
+- Rekentool (alle plaatspagina's en /zakelijke-tarieven): kop "Vraag een offerte aan" → "Offerte op basis van deze indicatie", zodat er geen twee dezelfde koppen op één pagina staan.
 
 ---
 

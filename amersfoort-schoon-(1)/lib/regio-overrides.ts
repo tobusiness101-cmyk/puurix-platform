@@ -195,7 +195,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           "Of uw kantoor nu op De Harselaar (Oost of Zuid), De Briellaerd, aan de Valkseweg of in het centrum van Barneveld zit: we stemmen het schoonmaakplan af op de grootte van uw pand, het aantal medewerkers en uw openingstijden.",
         cards: [
           {
-            title: "Kleine kantoren en MKB",
+            title: "Kleine kantoren en mkb",
             body: "Ook voor een kantoor met een handvol werkplekken maken we een vast schema, bijvoorbeeld één of twee keer per week.",
           },
           {
@@ -206,11 +206,21 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             title: "Bedrijfsverzamelgebouwen",
             body: "Algemene ruimtes, entree en sanitair van verzamelgebouwen, eventueel in combinatie met de schoonmaak van afzonderlijke huurders.",
           },
+          {
+            title: "Glazenwassen erbij",
+            body: "Laat ook de ramen wassen, buiten en desgewenst binnen, in hetzelfde schema als de kantoorschoonmaak. Eén aanspreekpunt voor uw pand.",
+            href: "/glazenwassen",
+          },
         ],
       },
       werkwijze("Barneveld"),
     ],
     extraFaqs: [
+      {
+        question: "Kunnen jullie ook de ramen van ons kantoor in Barneveld wassen?",
+        answer:
+          "Ja. Glazenwassen kan in hetzelfde schema als de kantoorschoonmaak, zodat u één aanspreekpunt heeft. Meer informatie staat op onze pagina over glazenwassen.",
+      },
       {
         question: "Wat kost kantoorschoonmaak in Barneveld?",
         answer:
@@ -309,7 +319,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           "Of uw kantoor nu op De Hoef, Calveen, Isselt, De Wieken-Vinkenhoef of in het centrum van Amersfoort zit: we stemmen het schoonmaakplan af op de grootte van uw pand, het aantal medewerkers en uw openingstijden.",
         cards: [
           {
-            title: "Kleine kantoren en MKB",
+            title: "Kleine kantoren en mkb",
             body: "Ook voor een kantoor met een handvol werkplekken maken we een vast schema, bijvoorbeeld één of twee keer per week.",
           },
           {
