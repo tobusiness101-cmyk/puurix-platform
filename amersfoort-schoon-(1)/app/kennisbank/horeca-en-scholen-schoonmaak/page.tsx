@@ -6,32 +6,75 @@ import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { StickyContact } from "@/components/StickyContact";
 import { constructMetadata } from "@/lib/seo";
 import { company } from "@/lib/company";
+import { FaqSection, type FaqItem } from "@/components/FaqSection";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Horeca Schoonmaak & Scholen | Regio Barneveld & Amersfoort",
+  title: "Schoonmaak voor horeca, scholen en kinderopvang",
   description:
-    "Ontdek waarom HACCP horeca-schoonmaak en GGD-proof schoonmaak voor scholen in regio Barneveld en Amersfoort vraagt om een gespecialiseerde aanpak.",
+    "Waarom horecakeukens, scholen en kinderopvang om een andere schoonmaakaanpak vragen dan een kantoor. Met voorbeelden uit regio Barneveld en Amersfoort.",
   path: "/kennisbank/horeca-en-scholen-schoonmaak",
 });
+
+const faqs: FaqItem[] = [
+  {
+    question: "Vervangt Puurix ons HACCP-plan?",
+    answer:
+      "Nee. Het HACCP-plan blijft van u. Wij stemmen onze werkwijze in keuken en zaal af op de afspraken in uw plan.",
+  },
+  {
+    question: "Wanneer maken jullie schoon op scholen en in de kinderopvang?",
+    answer:
+      "Voor of na schooltijd, op tijden dat er geen kinderen zijn. Periodieke dieptereiniging plannen we in de schoolvakanties.",
+  },
+  {
+    question: "Werken jullie ook voor kinderdagverblijven en BSO's?",
+    answer: "Ja. Ook voor kinderdagverblijven en buitenschoolse opvang, met een vast schema per groepsruimte.",
+  },
+  {
+    question: "Wat kost schoonmaak voor horeca of scholen?",
+    answer:
+      "Dat hangt af van de oppervlakte, het soort ruimtes, de frequentie en de werkzaamheden. Na een kennismaking op locatie ontvangt u een offerte op maat.",
+  },
+];
 
 export default function KennisbankArtikelPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline:
-      "Horeca Schoonmaak en Schoonmaak voor Scholen & Kinderopvang in Regio Barneveld en Amersfoort",
-    author: {
-      "@type": "Organization",
-      name: "Puurix",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: company.name,
-      logo: {
-        "@type": "ImageObject",
-        url: "https://puurix.nl/logo.jpg",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: "Schoonmaak voor horeca, scholen en kinderopvang",
+        mainEntityOfPage: "https://puurix.nl/kennisbank/horeca-en-scholen-schoonmaak",
+        dateModified: "2026-12-01",
+        inLanguage: "nl-NL",
+        author: { "@type": "Organization", name: company.name, url: company.url },
+        publisher: {
+          "@type": "Organization",
+          name: company.name,
+          logo: { "@type": "ImageObject", url: "https://puurix.nl/logo.jpg" },
+        },
       },
-    },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://puurix.nl/" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Schoonmaak voor horeca, scholen en kinderopvang",
+            item: "https://puurix.nl/kennisbank/horeca-en-scholen-schoonmaak",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
   };
 
   return (
@@ -44,17 +87,26 @@ export default function KennisbankArtikelPage() {
       {/* HERO SECTION */}
       <section className="bg-[#0B2E27] pt-36 pb-20 text-white">
         <div className="container mx-auto px-6 max-w-[1000px] sm:px-8">
+          <nav aria-label="Kruimelpad" className="mb-6 text-xs text-white/60">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link href="/" className="transition-colors hover:text-white">Home</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-white/85">Kennisbank: horeca, scholen en kinderopvang</li>
+            </ol>
+          </nav>
           <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E6D3AC]">
             <MapPin className="h-4 w-4" />
-            <span>Kennisbank • B2B Schoonmaak</span>
+            <span>Kennisbank • Zakelijke schoonmaak</span>
           </div>
 
           <h1 className="max-w-4xl font-display text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
-            Waarom "ogenschijnlijk schoon" een risico is voor uw <span className="text-[#E6D3AC]">reputatie.</span>
+            Schoonmaak voor horeca, scholen en kinderopvang: <span className="text-[#E6D3AC]">waarom zichtbaar schoon niet genoeg is.</span>
           </h1>
 
           <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85">
-            Een diepgaande blik op gespecialiseerde HACCP-schoonmaak voor de horeca en GGD-proof schoonmaak voor scholen en kinderopvang in de Gelderse Vallei en regio Amersfoort.
+            Wat horecakeukens, scholen en kinderopvang van hun schoonmaak vragen, en hoe we dat aanpakken in de Gelderse Vallei en regio Amersfoort.
           </p>
         </div>
       </section>
@@ -63,14 +115,14 @@ export default function KennisbankArtikelPage() {
       <article className="container mx-auto px-6 py-16 sm:px-8 sm:py-24 max-w-[1000px]">
         <div className="prose prose-lg max-w-none text-stone-600 prose-headings:font-display prose-headings:font-medium prose-headings:text-ink prose-a:text-accent prose-a:font-semibold">
           <p className="lead text-xl text-ink font-medium">
-            Het is dinsdagochtend 06:15 uur in de bossen rondom Lunteren. Terwijl de nevel nog boven de Veluwe hangt en de eerste forenzen de A30 en A1 opdraaien richting Barneveld en Amersfoort, brandt het licht al in de grootkeuken van een conferentiehotel. De avond ervoor hebben honderdveertig zakelijke gasten hier gedineerd.
+            Stel: het is dinsdagochtend 06:15 uur bij een conferentiehotel in de bossen rond Lunteren. Terwijl de eerste forenzen de A30 en A1 opdraaien richting Barneveld en Amersfoort, brandt het licht al in de grootkeuken. De avond ervoor heeft hier een groot gezelschap gedineerd.
           </p>
 
           <p>
             Als de chef-kok om 07:00 uur binnenstapt om de voorbereidingen voor het ontbijt en de lunch te treffen, mag er geen spoortje vet meer te voelen zijn op de RVS-werkbanken. Geen aangekoekte randen bij de afzuiginstallatie. Geen muffe geur bij de afvoerputjes.
           </p>
           <p>
-            Twee kilometer verderop, in een kinderdagverblijf en basisschool in Barneveld, speelt zich exact hetzelfde spannende moment af. Om 08:00 uur kruipen peuters over de PVC-vloer en raken honderden kinderhandjes dezelfde deurklinken, kranen en tafels aan.
+            Op hetzelfde moment, in een kinderdagverblijf of basisschool in Barneveld, speelt zich iets vergelijkbaars af. Om 08:00 uur kruipen peuters over de PVC-vloer en raken honderden kinderhandjes dezelfde deurklinken, kranen en tafels aan.
           </p>
 
           <h2 className="text-3xl mt-12 mb-6">De aanpak: Van zichtbaar vuil naar microbiologische veiligheid</h2>
@@ -83,7 +135,7 @@ export default function KennisbankArtikelPage() {
             <ul className="space-y-3 m-0 p-0 list-none">
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
-                <span><strong>Protocollaire zekerheid:</strong> Naleving van de HACCP-richtlijnen in keukens en horeca, en de GGD-hygiëne-eisen in het onderwijs.</span>
+                <span><strong>Afgestemd op uw protocollen:</strong> een werkwijze die aansluit op het HACCP-plan van uw keuken en op de hygiënerichtlijnen (LCHV) voor scholen en kinderopvang.</span>
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
@@ -101,7 +153,7 @@ export default function KennisbankArtikelPage() {
             De horeca in de Gelderse Vallei en regio Amersfoort draait op volle toeren. In de horeca wordt uw zaak op twee plekken tegelijk beoordeeld: voor de schermen door uw gasten, en achter de schermen door de Nederlandse Voedsel- en Warenautoriteit (NVWA).
           </p>
           <p>
-            In een grootkeuken hecht zwevend bakvet zich als een onzichtbare film aan tegels en vloeren. Zonder de juiste alkalische ontvetters en schrobzuigkracht ontstaat er een <em>biofilm</em> — een beschermlaagje waaronder bacteriën zoals Salmonella en E. coli zich vermenigvuldigen. Onze teams voor horeca schoonmaak in Amersfoort, Barneveld, Lunteren en Ede werken buiten uw openingstijden om dit proces professioneel te doorbreken.
+            In een grootkeuken hecht zwevend bakvet zich als een onzichtbare film aan tegels en vloeren. Zonder grondig ontvetten kan er een <em>biofilm</em> ontstaan: een laagje waarin bacteriën zich makkelijker kunnen vermenigvuldigen. Onze teams voor horeca schoonmaak in Amersfoort, Barneveld, Lunteren en Ede werken buiten uw openingstijden om dit proces professioneel te doorbreken.
           </p>
 
           <h2 className="text-3xl mt-12 mb-6">Schoonmaak voor Scholen &amp; Kinderopvang (GGD)</h2>
@@ -132,7 +184,7 @@ export default function KennisbankArtikelPage() {
                 <tr className="bg-[#F5F3EE]">
                   <td className="p-4 border border-[#DDD9CC] font-medium text-ink">Personeel</td>
                   <td className="p-4 border border-[#DDD9CC]">Hoog verloop of kwetsbaar bij ziekte.</td>
-                  <td className="p-4 border border-[#DDD9CC] font-semibold text-accent">Vast, ingewerkt team + achtervang.</td>
+                  <td className="p-4 border border-[#DDD9CC] font-semibold text-accent">Vast, ingewerkt team.</td>
                 </tr>
                 <tr className="bg-white">
                   <td className="p-4 border border-[#DDD9CC] font-medium text-ink">Werktijden</td>
@@ -151,12 +203,14 @@ export default function KennisbankArtikelPage() {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/zakelijke-tarieven"
+              data-track="kennisbank_rekentool"
               className="inline-flex items-center justify-center gap-2 bg-accent px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-accent-hover no-underline"
             >
               Bereken uw zakelijke tarief <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/#contact"
+              href="#contact"
+              data-track="kennisbank_kennismaking"
               className="inline-flex items-center justify-center border border-[#DDD9CC] bg-white px-7 py-4 text-sm font-bold text-ink transition-colors hover:border-accent no-underline"
             >
               Kennismaking inplannen
@@ -186,6 +240,7 @@ export default function KennisbankArtikelPage() {
         </div>
       </section>
 
+      <FaqSection heading="Veelgestelde vragen over horeca- en schoolschoonmaak" faqs={faqs} />
       <QuoteCalculator />
       <Footer />
       <StickyContact />

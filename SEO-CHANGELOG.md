@@ -23,8 +23,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 11 | /medische-schoonmaak | schoonmaak praktijk | Klaar (1 dec 2026) |
 | 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Klaar (1 dec 2026) |
 | 13 | /werkgebied | – | Klaar (1 dec 2026) |
-| 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Volgende |
-| 15 | /particuliere-schoonmaak | – | Gepland |
+| 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Klaar (1 dec 2026) |
+| 15 | /particuliere-schoonmaak | – | Volgende |
 | 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Gepland |
 | 17 | Artikel: Wat kost gevelreiniging? | gevelreiniging kosten (390), wat kost gevelreiniging (140) | Gepland |
 | 18 | Artikel: Wat kost een glazenwasser voor een bedrijfspand? | glazenwasser kosten (210) | Gepland |
@@ -89,6 +89,38 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 14 – /kennisbank/horeca-en-scholen-schoonmaak (1 dec 2026)
+
+Zoekvolume: schoonmaak scholen 110 (informatief), schoonmaak basisschool 70, horeca schoonmaak 40 (CPC $18).
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Title 67 tekens (te lang). Article-schema zonder datum en zonder `mainEntityOfPage`. Geen kruimelpad of FAQ-schema. Offerteknop "Kennismaking inplannen" ging naar de homepage, terwijl het formulier op de pagina staat. |
+| Tekst | H1 zonder zoekwoord ("Waarom 'ogenschijnlijk schoon' een risico is…"). Nalevingsclaims: "Naleving van de HACCP-richtlijnen … en de GGD-hygiëne-eisen", "GGD-proof", "+ achtervang". Angstclaim met Salmonella en E. coli bij naam. Het openingsverhaal (hotel met "honderdveertig zakelijke gasten", "twee kilometer verderop" een school in Barneveld) leest als een echte klant en de afstand klopt niet (Lunteren–Barneveld is circa 7 km). Geen FAQ. |
+| Tracking | Knoppen niet gemeten. |
+
+### Gewijzigd
+- Title "Schoonmaak voor horeca, scholen en kinderopvang | Puurix" (56); description zonder HACCP/GGD-claims (151).
+- H1 "Schoonmaak voor horeca, scholen en kinderopvang: waarom zichtbaar schoon niet genoeg is."
+- Introzin zonder "HACCP-schoonmaak" en "GGD-proof".
+- Openingsverhaal begint nu met "Stel:", zonder aantal gasten en zonder onjuiste afstand.
+- "Protocollaire zekerheid: naleving van…" → "Afgestemd op uw protocollen: een werkwijze die aansluit op het HACCP-plan van uw keuken en op de hygiënerichtlijnen (LCHV)…".
+- Biofilm-zin zonder Salmonella/E. coli; "+ achtervang" weg.
+- Article-schema met `mainEntityOfPage`, `dateModified` en `inLanguage`; BreadcrumbList en FAQPage toegevoegd; zichtbaar kruimelpad.
+- FAQ (4): vervangt Puurix het HACCP-plan (nee), wanneer op scholen, kinderopvang/BSO, kosten.
+- "Kennismaking inplannen" blijft op de pagina; tracking op `kennisbank_rekentool` en `kennisbank_kennismaking`.
+
+### Te bevestigen
+- Doen jullie "machinaal conserveren van vloeren" in schoolvakanties (staat in het artikel)?
+- Is er achtervang bij ziekte? Dan kan dat terug in de vergelijkingstabel, met uitleg hoe.
+- Wanneer is het artikel oorspronkelijk gepubliceerd? Dan voeg ik `datePublished` toe.
+
+### Opgemerkt
+- `lib/seo-services.ts` bevat nog teksten met "GGD-proof" en "NVWA-controle" voor horeca en scholen. Die worden op dit moment nergens op de site getoond.
 
 ---
 
