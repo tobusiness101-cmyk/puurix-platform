@@ -4,29 +4,110 @@ import { Testimonials } from "@/components/Testimonials";
 import { ClipboardCheck, Camera, Clock, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { formatCityName, getServiceRegioSlugs } from "@/lib/regios";
+import { formatCityName, getClusterCities, hasServicePages } from "@/lib/regios";
+import { QuoteCalculator } from "@/components/QuoteCalculator";
+import { FaqSection, type FaqItem } from "@/components/FaqSection";
+import { company } from "@/lib/company";
 
 export const metadata = constructMetadata({
   title: "Opleveringsschoonmaak & Bouwschoonmaak",
   description:
-    "Vlekkeloze opleveringsschoonmaak en eindschoonmaak na nieuwbouw, verbouw of renovatie voor aannemers, vastgoedbeheerders en bedrijven.",
+    "Opleveringsschoonmaak en bouwschoonmaak na nieuwbouw, verbouw of renovatie: bouwstof, cementsluier en glas. Voor aannemers en bedrijven rond Barneveld.",
   path: "/opleveringsschoonmaak",
 });
 
+const faqs: FaqItem[] = [
+  {
+    question: "Wat is het verschil tussen bouwschoonmaak en opleveringsschoonmaak?",
+    answer:
+      "Bouwschoonmaak gebeurt tijdens of direct na de bouw en richt zich op grof bouwstof en resten. Opleveringsschoonmaak is de laatste, fijne schoonmaak vlak voor de sleuteloverdracht, zodat het pand direct in gebruik kan.",
+  },
+  {
+    question: "Wat kost opleveringsschoonmaak?",
+    answer:
+      "Dat hangt af van de oppervlakte, de staat van het pand, de hoeveelheid glas en het type vloer. De rekentool geeft een eenmalige richtprijs; na een schouw op locatie ontvangt u een offerte.",
+  },
+  {
+    question: "Kunnen jullie meebewegen als de oplevering verschuift?",
+    answer:
+      "We stemmen de planning af met uw uitvoerder of projectleider. Schuift de oplevering op, dan plannen we de eindschoonmaak in overleg opnieuw in.",
+  },
+  {
+    question: "Verwijderen jullie ook cementsluier, kitresten en folie op glas?",
+    answer:
+      "Ja. Cementsluier op nieuw tegelwerk, kit- en verfresten en beschermfolie en stickers op kozijnen en glas horen bij de opleveringsschoonmaak.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Opleveringsschoonmaak en bouwschoonmaak",
+      serviceType: "Opleveringsschoonmaak",
+      url: "https://puurix.nl/opleveringsschoonmaak",
+      description:
+        "Opleveringsschoonmaak en bouwschoonmaak na nieuwbouw, verbouw of renovatie van kantoren, bedrijfspanden en woningen.",
+      provider: {
+        "@type": "ProfessionalService",
+        "@id": "https://puurix.nl/#business",
+        name: company.name,
+        telephone: company.telephone,
+        url: company.url,
+      },
+      areaServed: {
+        "@type": "GeoCircle",
+        geoMidpoint: { "@type": "GeoCoordinates", latitude: 52.1403, longitude: 5.5847 },
+        geoRadius: 25000,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://puurix.nl/" },
+        { "@type": "ListItem", position: 2, name: "Opleveringsschoonmaak", item: "https://puurix.nl/opleveringsschoonmaak" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+
 export default function OpleveringsschoonmaakPage() {
-  const regioSlugs = getServiceRegioSlugs();
+  // Alleen het kerngebied rond Barneveld; alle plaatsen staan op /werkgebied.
+  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").filter(hasServicePages);
 
   return (
     <div className="min-h-screen bg-[#F5F3EE]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* HERO SECTION */}
       <section className="relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden bg-[#0B2E27] text-white">
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
           <div className="max-w-3xl">
+            <nav aria-label="Kruimelpad" className="mb-6 text-xs text-white/60">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <Link href="/" className="transition-colors hover:text-white">Home</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-white/85">Opleveringsschoonmaak</li>
+              </ol>
+            </nav>
             <span className="inline-flex items-center gap-2 py-1.5 px-4 bg-white/10 text-[#E6D3AC] text-xs font-bold tracking-wider uppercase mb-6 border border-white/20">
               <Sparkles className="h-3.5 w-3.5" /> Bouw- &amp; Opleveringsschoonmaak
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6 leading-tight">
-              Bouwproject afronden? Wij garanderen een <span className="text-[#E6D3AC]">vlekkeloze oplevering.</span>
+              Opleveringsschoonmaak <span className="text-[#E6D3AC]">na bouw of verbouwing.</span>
             </h1>
             <p className="text-lg md:text-xl text-white/85 mb-10 leading-relaxed max-w-2xl">
               Voor aannemers, projectontwikkelaars, vastgoedbeheerders en bedrijven die verhuizen is de opleverdatum heilig. Puurix verzorgt de complete bouwschoonmaak en eindschoonmaak zodat uw pand direct instapklaar is bij de sleuteloverdracht.
@@ -34,12 +115,14 @@ export default function OpleveringsschoonmaakPage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/zakelijke-tarieven"
+                data-track="oplevering_hero_rekentool"
                 className="bg-[#F5F3EE] text-accent font-bold py-4 px-8 hover:bg-[#E6D3AC] transition-colors flex items-center justify-center gap-2"
               >
-                Bereken Direct Uw Prijs <ArrowRight size={20} />
+                Bereken een richtprijs <ArrowRight size={20} />
               </Link>
               <Link
-                href="/#contact"
+                href="#contact"
+                data-track="oplevering_hero_offerte"
                 className="border border-white/50 text-white font-semibold py-4 px-8 hover:bg-white/10 transition-colors flex items-center justify-center"
               >
                 Project bespreken
@@ -68,7 +151,7 @@ export default function OpleveringsschoonmaakPage() {
               </div>
               <h3 className="text-xl font-semibold text-primary mb-4">Strakke planning rondom uw deadline</h3>
               <p className="text-stone-600 leading-relaxed text-sm">
-                Loopt de afbouw uit? Wij schakelen flexibel mee met uw uitvoerder of projectleider, zodat de eindschoonmaak altijd op tijd vóór de oplevering gereed is.
+                Loopt de afbouw uit? Wij schakelen flexibel mee met uw uitvoerder of projectleider, zodat de eindschoonmaak vóór de oplevering klaar is.
               </p>
             </div>
 
@@ -127,10 +210,11 @@ export default function OpleveringsschoonmaakPage() {
             <div className="lg:w-1/2 bg-white p-8 md:p-12 border border-[#DDD9CC]">
               <h3 className="text-2xl font-semibold text-primary mb-4">Wat kost een zakelijke opleveringsschoonmaak?</h3>
               <p className="text-stone-600 mb-8 leading-relaxed">
-                Geen verrassingen achteraf voor uw projectbegroting. Bereken direct een eenmalige richtprijs per m² in onze online rekentool of vraag een schouw op de bouwplaats aan.
+                Bereken een eenmalige richtprijs per m² in de online rekentool of vraag een schouw op de bouwplaats aan. De offerte na de schouw is leidend.
               </p>
               <Link
                 href="/zakelijke-tarieven"
+                data-track="oplevering_rekentool"
                 className="w-full block text-center bg-accent text-white font-bold py-4 hover:bg-accent-hover transition-colors"
               >
                 Start de Rekentool
@@ -144,10 +228,11 @@ export default function OpleveringsschoonmaakPage() {
       <section className="py-20 bg-white border-t border-[#DDD9CC]">
         <div className="container mx-auto px-6 max-w-7xl">
           <h2 className="text-3xl font-medium text-primary mb-3">
-            Opleveringsschoonmaak per stad &amp; regio
+            Opleveringsschoonmaak in en rond Barneveld
           </h2>
           <p className="text-stone-600 mb-8 max-w-2xl">
-            Bekijk onze lokale bouwschoonmaak en opleveringsservice in uw gemeente:
+            Kies uw plaats voor meer informatie, of bekijk het hele{" "}
+            <Link href="/werkgebied" className="font-semibold text-accent underline">werkgebied</Link>.
           </p>
           <div className="flex flex-wrap gap-2.5">
             {regioSlugs.map((slug) => (
@@ -156,14 +241,16 @@ export default function OpleveringsschoonmaakPage() {
                 href={`/opleveringsschoonmaak/${slug}`}
                 className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2 text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors"
               >
-                Opleveringsschoonmaak {formatCityName(slug)}
+                {formatCityName(slug)}
               </Link>
             ))}
           </div>
         </div>
       </section>
 
+      <FaqSection heading="Veelgestelde vragen over opleveringsschoonmaak" faqs={faqs} />
       <Testimonials />
+      <QuoteCalculator defaultType="Opleveringsschoonmaak" />
       <Footer />
       <StickyContact />
     </div>

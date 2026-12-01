@@ -21,8 +21,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Klaar (1 dec 2026) |
 | 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Klaar (1 dec 2026) |
 | 11 | /medische-schoonmaak | schoonmaak praktijk | Klaar (1 dec 2026) |
-| 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Volgende |
-| 13 | /werkgebied | – | Gepland |
+| 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Klaar (1 dec 2026) |
+| 13 | /werkgebied | – | Volgende |
 | 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Gepland |
 | 15 | /particuliere-schoonmaak | – | Gepland |
 | 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Gepland |
@@ -89,6 +89,28 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 12 – /opleveringsschoonmaak (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Geen eigen schema, geen kruimelpad, geen formulier (knoppen naar de homepage). Lijst van 40 links "Opleveringsschoonmaak [plaats]" inclusief Brabant en Zuid-Holland. |
+| Tekst | Garantieclaims: H1 "Wij garanderen een vlekkeloze oplevering", "altijd op tijd vóór de oplevering", "Geen verrassingen achteraf". H1 zonder het woord opleveringsschoonmaak. |
+| Tracking | Geen knoppen gemeten. |
+
+### Gewijzigd
+- H1: "Opleveringsschoonmaak na bouw of verbouwing." Description zonder "vlekkeloze", met bouwstof, cementsluier en glas en de regio (151 tekens).
+- "altijd op tijd" → "vóór de oplevering klaar"; "Geen verrassingen achteraf" weg; rekentooltekst zegt nu dat de offerte na de schouw leidend is.
+- Schema (Service, BreadcrumbList, FAQPage) en kruimelpad; FAQ (4): verschil bouw-/opleveringsschoonmaak, kosten, verschuivende oplevering, cementsluier en folie.
+- Plaatsenlijst: alleen kerngebied (14), plaatsnaam als ankertekst, link naar /werkgebied.
+- Formulier op de pagina met "Opleveringsschoonmaak" ingevuld; tracking op `oplevering_hero_rekentool`, `oplevering_hero_offerte`, `oplevering_rekentool`.
+
+### Te bevestigen
+- "Eindcontrole & fotorapportage": leggen jullie de opgeleverde staat echt vast met foto's? Zo ja, dan is een voorbeeld (geanonimiseerd) sterk bewijs op deze pagina.
+- De projectpagina "Bouwoplevering Breda" valt buiten het werkgebied rond Barneveld. Een project uit de regio met eigen foto's zou beter passen (zie wachtrij #22).
 
 ---
 
