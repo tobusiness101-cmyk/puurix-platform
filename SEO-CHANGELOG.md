@@ -92,6 +92,17 @@ Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekide
 
 ---
 
+## Contactsectie volgens ontwerp (1 dec 2026, op verzoek)
+
+Geldt voor elke pagina met het offerteformulier (homepage, dienst- en plaatspagina's).
+
+- Bovenaan zoals in het ontwerp: "Contact", kop "Benieuwd wat Puurix voor u kan doen?", tekst, knop "Vraag een offerte aan", en rechts een kaart met telefoon, e-mail en KvK.
+- Daaronder: "Of vraag direct een offerte aan" met het formulier (anker `#offerteformulier`). De knop bovenaan springt naar het formulier.
+- Reviewwidgets (Trustoo/Trustpilot, na toestemming) staan tussen beide delen.
+- Tracking: `cta_click` op `contact_naar_formulier`; de formuliermeting (`generate_lead`) is ongewijzigd.
+
+---
+
 ## Ronde 16 – /bedankt, /privacybeleid, /algemene-voorwaarden (1 dec 2026)
 
 ### Analyse

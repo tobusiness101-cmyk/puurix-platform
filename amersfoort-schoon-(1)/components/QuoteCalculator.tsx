@@ -79,105 +79,112 @@ export const QuoteCalculator = ({ defaultType = "" }: { defaultType?: string } =
       `}} />
 
       <div className="container mx-auto max-w-[1300px] px-6 sm:px-8 lg:px-10">
-        <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          
-          {/* Linkerpaneel: Contactgegevens */}
-          <div className="flex flex-col justify-between text-ink">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Contact</span>
-              <h2 className="mb-5 mt-4 text-4xl font-medium leading-[1.02] text-ink sm:text-5xl lg:text-[3.75rem]">Benieuwd wat Puurix voor u kan doen?</h2>
-              <p className="mb-8 max-w-lg text-base leading-7 text-stone-600 sm:text-lg">
-                Plan een vrijblijvende kennismaking. U ontvangt een offerte op maat, zonder verplichtingen.
-              </p>
-              
-              <ul className="space-y-8">
-                <li className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-white text-accent">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="mb-1 text-xs font-bold uppercase tracking-wider text-stone-600">Telefoon</div>
-                    <a href="tel:+31624473102" className="text-lg font-semibold text-ink transition-colors hover:text-accent">+31 6 24 47 31 02</a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-white text-accent">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="mb-1 text-xs font-bold uppercase tracking-wider text-stone-600">E-mail</div>
-                    <a href="mailto:info@puurix.nl" className="text-lg font-semibold text-ink transition-colors hover:text-accent">info@puurix.nl</a>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-          {/* Reviewwidgets worden pas na toestemming van derden geladen. */}
-          {hasCookieConsent && <>
-          {/* DIRECT INGEVOEGDE TRUST BADGES (Los, zonder box) */}
-            <div className="mt-12 flex flex-col items-center w-full">
-              <div className="mb-5 w-full text-xs font-bold uppercase tracking-wider text-stone-600">
-                Geverifieerd partner van
-              </div>
-              
-              <div className="flex flex-col items-center gap-6 w-full">
-                
-                {/* Trustoo Widget */}
-                <div className="w-full flex justify-center min-h-[80px]">
-                  <Script src="https://static.trustoo.nl/widget/widget_v2.js" strategy="lazyOnload" />
-                  <div
-                    className="trustoo-widget"
-                    data-id="fxc7qQ7p7huIxbbEJ5e8mAY6RXOSCkSaWwlalZyH5Gl6FA"
-                    data-language-code="nl"
-                    data-country-code="NL"
-                    data-badge="hidden"
-                    data-quote="default"
-                    data-size="small"
-                    data-type="landscape"
-                    data-border="hidden"
-                    data-theme="light"
-                    data-background="transparent"
-                    data-google="hidden"
-                  />
-                </div>
-
-                {/* Subtiel lijntje tussen de twee widgets */}
-                <div className="h-px w-12 bg-border"></div>
-
-                {/* Trustpilot Widget */}
-                <div className="w-full flex justify-center">
-                  <Script src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" strategy="lazyOnload" />
-                  <div
-                    className="trustpilot-widget flex justify-center"
-                    data-locale="nl-NL"
-                    data-template-id="56278e9abfbbba0bdcd568bc"
-                    data-businessunit-id="6a984787e44b78c093bf6c3f"
-                    data-style-height="80px"
-                    data-style-width="100%"
-                    data-token="20e3699f-69db-409f-a961-930e246b127c"
-                  >
-                    <a href="https://nl.trustpilot.com/review/puurix.nl" target="_blank" rel="noopener noreferrer">
-                      Trustpilot
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </>}
-
-            {/* KVK Gedeelte (Dit heeft al de grijze lijn aan de bovenkant) */}
-            <div className="mt-9 border-t border-[#C9C5B8] pt-6">
-              <div className="flex items-center gap-3 text-sm text-stone-600">
-                <Building className="h-4 w-4" />
-                KVK: {company.registrationNumber}
-              </div>
-            </div>
+        {/* Bovenkant: contact zoals in het ontwerp */}
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="text-ink">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Contact</span>
+            <h2 className="mb-5 mt-4 text-4xl font-medium leading-[1.02] text-ink sm:text-5xl lg:text-[3.75rem]">Benieuwd wat Puurix voor u kan doen?</h2>
+            <p className="mb-8 max-w-lg text-base leading-7 text-stone-600 sm:text-lg">
+              Plan een vrijblijvende kennismaking. U ontvangt een offerte op maat, zonder verplichtingen.
+            </p>
+            <a
+              href="#offerteformulier"
+              data-track="contact_naar_formulier"
+              className="inline-flex min-h-14 items-center justify-center gap-3 bg-accent px-8 text-sm font-bold text-white transition-colors hover:bg-accent-hover sm:text-base"
+            >
+              Vraag een offerte aan
+            </a>
           </div>
 
+          <div className="border border-[#DDD9CC] bg-white p-8 sm:p-10">
+            <ul className="divide-y divide-[#DDD9CC]">
+              <li className="flex items-start gap-4 pb-6">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-white text-accent">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="mb-1 text-xs font-bold uppercase tracking-wider text-stone-600">Telefoon</div>
+                  <a href="tel:+31624473102" className="text-xl font-semibold text-ink transition-colors hover:text-accent">+31 6 24 47 31 02</a>
+                </div>
+              </li>
+              <li className="flex items-start gap-4 py-6">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-white text-accent">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="mb-1 text-xs font-bold uppercase tracking-wider text-stone-600">E-mail</div>
+                  <a href="mailto:info@puurix.nl" className="text-xl font-semibold text-ink transition-colors hover:text-accent">info@puurix.nl</a>
+                </div>
+              </li>
+              <li className="flex items-center gap-3 pt-6 text-sm text-stone-600">
+                <Building className="h-4 w-4" />
+                KVK: {company.registrationNumber}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-7xl">
+            {/* Reviewwidgets worden pas na toestemming van derden geladen. */}
+            {hasCookieConsent && <>
+            {/* DIRECT INGEVOEGDE TRUST BADGES (Los, zonder box) */}
+              <div className="mt-12 flex flex-col items-center w-full">
+                <div className="mb-5 w-full text-xs font-bold uppercase tracking-wider text-stone-600">
+                  Geverifieerd partner van
+                </div>
+              
+                <div className="flex flex-col items-center gap-6 w-full">
+                
+                  {/* Trustoo Widget */}
+                  <div className="w-full flex justify-center min-h-[80px]">
+                    <Script src="https://static.trustoo.nl/widget/widget_v2.js" strategy="lazyOnload" />
+                    <div
+                      className="trustoo-widget"
+                      data-id="fxc7qQ7p7huIxbbEJ5e8mAY6RXOSCkSaWwlalZyH5Gl6FA"
+                      data-language-code="nl"
+                      data-country-code="NL"
+                      data-badge="hidden"
+                      data-quote="default"
+                      data-size="small"
+                      data-type="landscape"
+                      data-border="hidden"
+                      data-theme="light"
+                      data-background="transparent"
+                      data-google="hidden"
+                    />
+                  </div>
+
+                  {/* Subtiel lijntje tussen de twee widgets */}
+                  <div className="h-px w-12 bg-border"></div>
+
+                  {/* Trustpilot Widget */}
+                  <div className="w-full flex justify-center">
+                    <Script src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" strategy="lazyOnload" />
+                    <div
+                      className="trustpilot-widget flex justify-center"
+                      data-locale="nl-NL"
+                      data-template-id="56278e9abfbbba0bdcd568bc"
+                      data-businessunit-id="6a984787e44b78c093bf6c3f"
+                      data-style-height="80px"
+                      data-style-width="100%"
+                      data-token="20e3699f-69db-409f-a961-930e246b127c"
+                    >
+                      <a href="https://nl.trustpilot.com/review/puurix.nl" target="_blank" rel="noopener noreferrer">
+                        Trustpilot
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </>}
+        </div>
+
+        {/* Onderkant: offerteformulier */}
+        <div id="offerteformulier" className="mx-auto mt-16 max-w-3xl scroll-mt-28">
           {/* Rechterpaneel: Het Gestripte Offerteformulier */}
           <div className="border border-border bg-white p-6 sm:p-9 lg:p-10">
-            <h3 className="mb-2 text-3xl font-medium text-primary sm:text-4xl">Vraag een offerte aan</h3>
+            <h3 className="mb-2 text-3xl font-medium text-primary sm:text-4xl">Of vraag direct een offerte aan</h3>
             <p className="mb-8 text-sm leading-6 text-stone-600 sm:text-base">Vul uw wensen in en ontvang snel een vrijblijvend voorstel op maat.</p>
 
             <form onSubmit={handleSubmit} className="space-y-6">
