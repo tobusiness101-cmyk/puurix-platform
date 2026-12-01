@@ -18,8 +18,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 6 | /kantoorschoonmaak/barneveld | kantoorschoonmaak barneveld | Klaar (1 dec 2026) |
 | 7 | /schoonmaakbedrijf/veenendaal | schoonmaakbedrijf veenendaal | Klaar (1 dec 2026) |
 | 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Klaar (1 dec 2026) |
-| 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Volgende |
-| 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Gepland |
+| 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Klaar (1 dec 2026) |
+| 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Volgende |
 | 11 | /medische-schoonmaak | schoonmaak praktijk | Gepland |
 | 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Gepland |
 | 13 | /werkgebied | – | Gepland |
@@ -89,6 +89,24 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 9 – /zakelijke-tarieven (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Geen eigen schema, geen kruimelpad (wel een losse "Terug naar home"-link), geen `<main>`-element. Geen formulier op de pagina: "offerte via het formulier" ging naar de homepage. Geen belknop-balk (StickyContact) zoals op de andere pagina's. |
+| Tekst | 243 woorden: te dun. Intro "Geen lange offertetrajecten" botst met "de offerte is leidend". Geen uitleg waar de prijs van afhangt, geen antwoord op btw, indicatie versus offerte of de prijs van glazenwassen/gevelreiniging. |
+| Tracking | `calculator_use` en `rekentool_offerte_formulier` sinds ronde 1. Leads vanaf deze pagina kwamen niet binnen op deze pagina (geen formulier). |
+
+### Gewijzigd
+- Title: "Kosten zakelijke schoonmaak: bereken uw tarief | Puurix" (55); description over de kosten van kantoorschoonmaak (151).
+- Kruimelpad Home / Tarieven met BreadcrumbList-schema; pagina in een `<main>`-element.
+- Nieuwe intro zonder tegenstrijdigheid; sectie "Waar hangen de kosten van schoonmaak van af?" (5 factoren) met links naar kantoorschoonmaak, glazenwassen en gevelreiniging.
+- FAQ (4) met FAQPage-schema: indicatie vs. offerte, btw (exclusief, zoals de rekentool toont), kosten glazenwassen/gevelreiniging, kosten laag houden.
+- Offerteformulier en belknop-balk op de pagina; de rekentool-link "offerte via het formulier" blijft op de pagina. Pagina nu 485 woorden.
 
 ---
 
