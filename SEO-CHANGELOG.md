@@ -106,6 +106,22 @@ Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekide
 
 ### Te bevestigen
 - "Binnen 24 uur contact" op /bedankt: kunnen jullie dat altijd waarmaken, ook in het weekend? Zo niet, dan "binnen één werkdag".
+- Algemene voorwaarden, artikel over uitvoering: "conform de geldende veiligheids- en hygiënerichtlijnen (zoals WIP-richtlijnen…)". De WIP-richtlijnen zijn opgevolgd door de SRI-richtlijnen. Juridische tekst: laat dit nalopen, ik heb het niet aangepast.
+
+---
+
+## Eindcontrole na ronde 16 (1 dec 2026)
+
+| Controle | Resultaat |
+|---|---|
+| Pagina's | 218 |
+| Titels > 60 tekens | 1 (een sjabloonpagina buiten het kerngebied, 61 tekens) |
+| Descriptions > 155 tekens / ontbrekend | 0 / 0 |
+| Pagina's zonder of met meer dan één H1 | 0 / 0 |
+| Kapotte interne links | 0 |
+| Verwijderde claims nog aanwezig | Alleen "WIP-richtlijnen" in de algemene voorwaarden (zie hierboven) |
+
+Openstaand in de wachtrij (17–22): artikelen en projectpagina's. Die wachten op antwoorden en foto's van Puurix.
 
 ---
 
