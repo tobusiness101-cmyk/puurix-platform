@@ -5,6 +5,7 @@ import { Quality } from "@/components/Quality";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
+import { WerkgebiedLinks } from "@/components/WerkgebiedLinks";
 
 import { features } from "@/lib/features";
 import type { Metadata } from "next";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: { absolute: "Zakelijk schoonmaakbedrijf Barneveld | Puurix" },
   description:
-    "Zakelijke schoonmaak voor kantoren, hotels, recreatieparken, horeca en scholen rond Barneveld. Vast team, kennismaking op locatie en offerte op maat.",
+    "Zakelijke schoonmaak voor kantoren, hotels, vakantieparken, horeca en scholen in Barneveld, Amersfoort, Ede en omgeving. Vast team en offerte op maat.",
 };
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
       {features.services && <Services />}
       <HowItWorks />
       <Quality />
+      <WerkgebiedLinks />
       {features.quoteCalculator && <QuoteCalculator />}
       {features.footer && <Footer />}
       {features.stickyContact && <StickyContact />}

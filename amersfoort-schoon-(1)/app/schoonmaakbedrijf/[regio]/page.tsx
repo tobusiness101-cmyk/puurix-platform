@@ -8,8 +8,9 @@ import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
 import { TrustMarquee } from "@/components/TrustMarquee";
 import { HowItWorks } from "@/components/HowItWorks";
-import { formatCityName, getClusterCities, getRegioInfo, regioData } from "@/lib/regios";
-import { constructMetadata } from "@/lib/seo";
+import { formatCityName, getNearbyCities, getRegioInfo, hasServicePages, regioData } from "@/lib/regios";
+import { constructMetadata, fitDescription, fitTitle } from "@/lib/seo";
+import { company } from "@/lib/company";
 import { getRegioOverride } from "@/lib/regio-overrides";
 import { RegioCardSections, RegioTrustPoints } from "@/components/RegioCardSections";
 
@@ -26,10 +27,13 @@ export async function generateMetadata({ params }: { params: { regio: string } }
   const override = getRegioOverride("schoonmaakbedrijf", safeRegio);
 
   return constructMetadata({
-    title: override?.title ?? `Schoonmaakbedrijf ${city} | Kantoor, Praktijk & Oplevering`,
+    title: override?.title ?? fitTitle(`Schoonmaakbedrijf ${city} voor bedrijven`, `Schoonmaakbedrijf ${city}`),
     description:
       override?.description ??
-      `Zakelijk schoonmaakbedrijf in ${city} (${info.bedrijventerreinen}) en omgeving. Vaste schoonmaakploeg voor kantoren, praktijken, hotels en bouwoplevering.`,
+      fitDescription(
+        `Schoonmaakbedrijf in ${city} voor kantoren, praktijken en bedrijfspanden, onder meer op ${info.bedrijventerreinen}. Vast team en offerte op maat.`,
+        `Schoonmaakbedrijf in ${city} voor kantoren, praktijken, hotels en bedrijfspanden. Vast team, kennismaking op locatie en offerte op maat.`
+      ),
     path: `/schoonmaakbedrijf/${safeRegio}`,
   });
 }
@@ -40,33 +44,57 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
 
   const city = formatCityName(safeRegio);
   const info = getRegioInfo(safeRegio);
-  const nearbyClusterSlugs = getClusterCities(info.cluster, safeRegio).slice(0, 6);
+  const nearbyClusterSlugs = getNearbyCities(safeRegio).slice(0, 6);
   const override = getRegioOverride("schoonmaakbedrijf", safeRegio);
   const faqs = override?.extraFaqs ?? [];
+  const b2bFocus = override?.b2bFocus ?? info.b2bFocus;
+  const withServicePages = hasServicePages(safeRegio);
+  const serviceHref = (path: string) => (withServicePages ? `/${path}/${safeRegio}` : `/${path}`);
 
-  const faqJsonLd =
-    faqs.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: { "@type": "Answer", text: item.answer },
-          })),
-        }
-      : null;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: `Schoonmaakbedrijf ${city}`,
+        serviceType: "Zakelijke schoonmaak",
+        url: `https://puurix.nl/schoonmaakbedrijf/${safeRegio}`,
+        description: `Zakelijke schoonmaak in ${city} voor ${b2bFocus}.`,
+        provider: {
+          "@type": "ProfessionalService",
+          "@id": "https://puurix.nl/#business",
+          name: company.name,
+          telephone: company.telephone,
+          url: company.url,
+        },
+        areaServed: [
+          { "@type": "City", name: city },
+          ...info.omgeving.map((place) => ({ "@type": "Place", name: place })),
+        ],
+      },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <main className="relative w-full overflow-hidden">
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="relative bg-[#0B2E27] pt-40 pb-24 text-center">
         <div className="container relative z-10 mx-auto max-w-4xl px-6">
           <span className="mb-6 inline-flex items-center gap-2 border border-white/25 bg-white/10 px-5 py-2 text-xs font-extrabold uppercase tracking-widest text-[#E6D3AC]">
@@ -90,10 +118,10 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href={`/kantoorschoonmaak/${safeRegio}`}
+                href={serviceHref("kantoorschoonmaak")}
                 className="inline-flex min-h-14 items-center justify-center border border-[#F5F3EE]/70 px-7 text-sm font-bold text-[#F5F3EE] transition-colors hover:bg-[#F5F3EE] hover:text-accent"
               >
-                Kantoorschoonmaak in {city}
+                {withServicePages ? `Kantoorschoonmaak in ${city}` : "Kantoorschoonmaak"}
               </Link>
             </div>
           )}
@@ -117,7 +145,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
                 Waarom bedrijven in {city} kiezen voor Puurix
               </h2>
               <p className="mb-5 text-base leading-7 text-stone-600">
-                Een schone werkplek of accommodatie is het visitekaartje van uw organisatie. In {city} richten wij ons op {info.b2bFocus}. Wij koppelen een vast, ingewerkt schoonmaakteam aan uw pand en werken op tijden die uw bedrijfsvoering niet verstoren.
+                Een schone werkplek of accommodatie is het visitekaartje van uw organisatie. In {city} richten wij ons op {b2bFocus}. Wij koppelen een vast, ingewerkt schoonmaakteam aan uw pand en werken op tijden die uw bedrijfsvoering niet verstoren.
               </p>
               {info.omgeving.length > 0 && (
                 <p className="text-sm font-semibold text-stone-700">
@@ -135,7 +163,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
                 {info.bedrijventerreinen}
               </p>
               <p className="text-sm leading-6 text-stone-600 mb-6">
-                Gevestigd op een van deze werklocaties of elders in de gemeente {city}? Wij komen graag vrijblijvend langs voor een schouw op locatie en een helder schoonmaakplan.
+                Gevestigd op een van deze werklocaties of elders in de gemeente {info.gemeente ?? city}? Wij komen graag vrijblijvend langs voor een schouw op locatie en een helder schoonmaakplan.
               </p>
               <Link
                 href="#contact"
@@ -165,10 +193,10 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              [`Kantoorschoonmaak ${city}`, `/kantoorschoonmaak/${safeRegio}`],
-              [`Medische schoonmaak ${city}`, `/medische-schoonmaak/${safeRegio}`],
-              [`Opleveringsschoonmaak ${city}`, `/opleveringsschoonmaak/${safeRegio}`],
-              [`Hotels & Short-stay ${city}`, `/short-stay/${safeRegio}`],
+              [withServicePages ? `Kantoorschoonmaak ${city}` : "Kantoorschoonmaak", serviceHref("kantoorschoonmaak")],
+              [withServicePages ? `Medische schoonmaak ${city}` : "Medische schoonmaak", serviceHref("medische-schoonmaak")],
+              [withServicePages ? `Opleveringsschoonmaak ${city}` : "Opleveringsschoonmaak", serviceHref("opleveringsschoonmaak")],
+              [withServicePages ? `Hotels & Short-stay ${city}` : "Hotels & Short-stay", serviceHref("short-stay")],
             ].map(([label, href]) => (
               <Link
                 key={href}

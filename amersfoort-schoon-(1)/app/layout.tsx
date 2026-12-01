@@ -3,7 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { PrivacyConsent } from "@/components/PrivacyConsent";
 import { company } from "@/lib/company";
-import { formatCityName, regioData } from "@/lib/regios";
+import { formatCityName, getClusterCities } from "@/lib/regios";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://puurix.nl"),
@@ -81,10 +81,18 @@ export default function RootLayout({
         closes: "19:00",
       },
     ],
-    areaServed: Object.keys(regioData).map((slug) => ({
-      "@type": "City",
-      name: formatCityName(slug),
-    })),
+    // Kerngebied: Barneveld en ongeveer 25 km rondom.
+    areaServed: [
+      {
+        "@type": "GeoCircle",
+        geoMidpoint: { "@type": "GeoCoordinates", latitude: 52.1403, longitude: 5.5847 },
+        geoRadius: 25000,
+      },
+      ...getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").map((slug) => ({
+        "@type": "City",
+        name: formatCityName(slug),
+      })),
+    ],
   };
 
   return (

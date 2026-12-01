@@ -12,17 +12,18 @@ const services = [
   { label: "Particuliere schoonmaak", href: "/particuliere-schoonmaak" },
 ];
 
+// Kerngebied rond Barneveld, op volgorde van zoekvolume en afstand. Alle plaatsen staan op /werkgebied.
 const priorityCities = [
-  { label: "Schoonmaakbedrijf Amersfoort", href: "/schoonmaakbedrijf/amersfoort" },
   { label: "Schoonmaakbedrijf Barneveld", href: "/schoonmaakbedrijf/barneveld" },
+  { label: "Schoonmaakbedrijf Amersfoort", href: "/schoonmaakbedrijf/amersfoort" },
   { label: "Schoonmaakbedrijf Ede", href: "/schoonmaakbedrijf/ede" },
   { label: "Schoonmaakbedrijf Veenendaal", href: "/schoonmaakbedrijf/veenendaal" },
-  { label: "Schoonmaakbedrijf Dordrecht", href: "/schoonmaakbedrijf/dordrecht" },
-  { label: "Schoonmaakbedrijf Zwijndrecht", href: "/schoonmaakbedrijf/zwijndrecht" },
-  { label: "Schoonmaakbedrijf Gorinchem", href: "/schoonmaakbedrijf/gorinchem" },
-  { label: "Schoonmaakbedrijf Breda", href: "/schoonmaakbedrijf/breda" },
-  { label: "Schoonmaakbedrijf Oosterhout", href: "/schoonmaakbedrijf/oosterhout" },
-  { label: "Schoonmaakbedrijf Tilburg", href: "/schoonmaakbedrijf/tilburg" },
+  { label: "Schoonmaakbedrijf Lunteren", href: "/schoonmaakbedrijf/lunteren" },
+  { label: "Schoonmaakbedrijf Nijkerk", href: "/schoonmaakbedrijf/nijkerk" },
+  { label: "Schoonmaakbedrijf Putten", href: "/schoonmaakbedrijf/putten" },
+  { label: "Schoonmaakbedrijf Ermelo", href: "/schoonmaakbedrijf/ermelo" },
+  { label: "Schoonmaakbedrijf Harderwijk", href: "/schoonmaakbedrijf/harderwijk" },
+  { label: "Schoonmaakbedrijf Wageningen", href: "/schoonmaakbedrijf/wageningen" },
 ];
 
 export const Footer = () => (
@@ -37,8 +38,13 @@ export const Footer = () => (
         </p>
         <div className="mt-7 flex items-start gap-3 text-sm text-white/70">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E6D3AC]" />
-          <span>{company.regionsSummary}</span>
+          <address className="not-italic">
+            {company.address.streetAddress}
+            <br />
+            {company.address.postalCode} {company.address.addressLocality}
+          </address>
         </div>
+        <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">Werkgebied: {company.regionsSummary}.</p>
       </div>
 
       <div>

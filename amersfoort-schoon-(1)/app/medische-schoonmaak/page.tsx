@@ -4,7 +4,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { ShieldCheck, Stethoscope, CheckCircle2, ArrowRight, Activity } from "lucide-react";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { formatCityName, regioData } from "@/lib/regios";
+import { formatCityName, getServiceRegioSlugs } from "@/lib/regios";
 
 export const metadata = constructMetadata({
   title: "Medische schoonmaak & praktijkschoonmaak",
@@ -14,7 +14,7 @@ export const metadata = constructMetadata({
 });
 
 export default function MedischeSchoonmaakPage() {
-  const regioSlugs = Object.keys(regioData);
+  const regioSlugs = getServiceRegioSlugs();
 
   return (
     <div className="min-h-screen bg-[#F5F3EE]">

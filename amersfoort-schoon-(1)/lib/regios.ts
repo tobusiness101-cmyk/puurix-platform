@@ -9,6 +9,13 @@ export type RegioInfo = {
   bedrijventerreinen: string;
   b2bFocus: string;
   highlight: string;
+  /** Gemeente waartoe de plaats hoort, als die anders heet (bijv. Lunteren → Ede). */
+  gemeente?: string;
+  /**
+   * Alleen een overzichtspagina (/schoonmaakbedrijf/[plaats]), geen vier dienstvarianten.
+   * Voor plaatsen met eigen zoekvolume waar we geen extra sjabloonpagina's willen.
+   */
+  hubOnly?: boolean;
 };
 
 export const regioData: Record<string, RegioInfo> = {
@@ -25,24 +32,24 @@ export const regioData: Record<string, RegioInfo> = {
   },
   barneveld: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
-    omgeving: ["Voorthuizen", "Kootwijkerbroek", "Lunteren", "Terschuur", "Stroe", "Garderen"],
-    bedrijventerreinen: "De Harselaar, De Briellaerd en Valkseweg",
-    b2bFocus: "grootschalige bedrijfspanden op De Harselaar, MKB-kantoren, en hotels & recreatieparken rond Voorthuizen en de Veluwe",
+    omgeving: ["Voorthuizen", "Kootwijkerbroek", "Garderen", "Stroe", "Terschuur", "Zwartebroek", "Lunteren"],
+    bedrijventerreinen: "De Harselaar (Harselaar-Oost en Harselaar-Zuid), De Briellaerd en Valkseweg",
+    b2bFocus: "bedrijfspanden en kantoren op De Harselaar, mkb-kantoren in het centrum en hotels en vakantieparken rond Voorthuizen en Garderen",
     highlight:
-      "Het zakelijke hart van de Gelderse Vallei. Van bedrijfspanden en kantoren op De Harselaar en De Briellaerd tot hotels, B&B's en groepsaccommodaties rond Voorthuizen en Garderen.",
+      "Van bedrijfspanden en kantoren op De Harselaar en De Briellaerd tot hotels, B&B's en groepsaccommodaties rond Voorthuizen en Garderen.",
   },
   ede: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
-    omgeving: ["Bennekom", "Lunteren", "Ederveen", "Wekerom", "Otterlo"],
-    bedrijventerreinen: "Frankenstein, Kievitsmeent, Heestereng, Schuttersveld en De Vallei",
-    b2bFocus: "kennisintensieve kantoren in de Foodvalley, conferentiehotels in Lunteren en medische praktijken",
+    omgeving: ["Lunteren", "Bennekom", "Ederveen", "Wekerom", "Otterlo"],
+    bedrijventerreinen: "Frankeneng, Heestereng, De Vallei en Kievitsmeent",
+    b2bFocus: "kantoren en bedrijfspanden op Frankeneng, Heestereng en De Vallei, zakelijke dienstverleners in de Foodvalley, praktijken en hotels en groepsaccommodaties in Lunteren",
     highlight:
-      "Wij verzorgen de zakelijke schoonmaak voor zowel de kennisintensieve bedrijven rondom de Foodvalley als het MKB en de hotels & recreatielocaties in Ede, Lunteren en Bennekom.",
+      "Van bedrijfspanden op Frankeneng, Heestereng en De Vallei aan de westkant van Ede tot kantoren in Bennekom en groepsaccommodaties in Lunteren.",
   },
   nijkerk: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
     omgeving: ["Hoevelaken", "Nijkerkerveen", "Voorthuizen", "Putten"],
-    bedrijventerreinen: "Watergoor, Arkervaart, Spoorkamp en Horstbeek (Hoevelaken)",
+    bedrijventerreinen: "Watergoor, Arkervaart en Horstbeek (Hoevelaken)",
     b2bFocus: "kantoorpanden langs de A28, showrooms, logistieke kantoren en bouwopleveringen",
     highlight:
       "Gunstig gelegen aan de A28 bedienen wij met ons vaste team de bloeiende bedrijventerreinen Watergoor en Arkervaart in Nijkerk én Horstbeek in Hoevelaken.",
@@ -50,10 +57,10 @@ export const regioData: Record<string, RegioInfo> = {
   veenendaal: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
     omgeving: ["Renswoude", "Ederveen", "Overberg", "Elst"],
-    bedrijventerreinen: "De Faktorij, De Vendel, Het Ambacht en De Compagnie",
+    bedrijventerreinen: "De Faktorij, De Vendel, Compagnie, De Batterijen en Nijverkamp",
     b2bFocus: "ICT- en advieskantoren, bedrijfsverzamelgebouwen en medische centra langs de A12",
     highlight:
-      "Als belangrijk zakencentrum in de Vallei zijn wij sterk vertegenwoordigd met vaste schoonmaakteams op grote bedrijventerreinen zoals De Faktorij, De Vendel en Het Ambacht.",
+      "Van kantoren en bedrijfspanden op De Faktorij en De Vendel aan de A12 tot Compagnie, De Batterijen en Nijverkamp: een vast schoonmaakteam voor bedrijven in heel Veenendaal.",
   },
   leusden: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
@@ -98,7 +105,7 @@ export const regioData: Record<string, RegioInfo> = {
   ermelo: {
     cluster: "Amersfoort, Barneveld & Gelderse Vallei",
     omgeving: ["Putten", "Harderwijk", "Horst", "Speuld"],
-    bedrijventerreinen: "Veldzicht en Kerkdennen",
+    bedrijventerreinen: "Veldzicht (Noord en Zuid)",
     b2bFocus: "recreatieparken, hotels, zorginstellingen en MKB-kantoren",
     highlight:
       "Van zakelijke kantoorpanden op bedrijventerrein Veldzicht tot hotels, B&B's en vakantieparken in de bosrijke omgeving van Ermelo: wij werken met een vaste ploeg en duidelijke afspraken.",
@@ -126,6 +133,43 @@ export const regioData: Record<string, RegioInfo> = {
     b2bFocus: "MKB-kantoren, logistieke dienstverleners en praktijken",
     highlight:
       "Centraal gelegen tussen Amersfoort en de Utrechtse Heuvelrug zorgen wij voor een strakke en representatieve uitstraling van uw kantoor of praktijk in Woudenberg.",
+  },
+  lunteren: {
+    cluster: "Amersfoort, Barneveld & Gelderse Vallei",
+    gemeente: "Ede",
+    hubOnly: true,
+    omgeving: ["Ede", "Barneveld", "Wekerom", "Ederveen"],
+    bedrijventerreinen: "bedrijventerrein De Stroet",
+    b2bFocus: "groepsaccommodaties, hotels en conferentielocaties, mkb-bedrijven op De Stroet en praktijken",
+    highlight:
+      "Lunteren ligt in de gemeente Ede, op een paar kilometer van onze vestiging in Barneveld. Hier verzorgen we onder meer de schoonmaak van groepsaccommodaties en bedrijfspanden.",
+  },
+  harderwijk: {
+    cluster: "Amersfoort, Barneveld & Gelderse Vallei",
+    hubOnly: true,
+    omgeving: ["Hierden", "Ermelo"],
+    bedrijventerreinen: "Lorentz (Lorentz I, II, III en Lorentz Haven)",
+    b2bFocus: "bedrijfspanden en kantoren op Lorentz, zakelijke dienstverleners in het centrum en recreatiebedrijven aan het Veluwemeer",
+    highlight:
+      "Van bedrijfspanden en kantoren op Lorentz aan de oostkant van Harderwijk tot zakelijke dienstverleners in het centrum.",
+  },
+  wageningen: {
+    cluster: "Amersfoort, Barneveld & Gelderse Vallei",
+    hubOnly: true,
+    omgeving: ["Bennekom", "Renkum", "Ede"],
+    bedrijventerreinen: "Business & Science Park Wageningen, Nudepark en Kortenoord",
+    b2bFocus: "kantoren van kennisbedrijven, bedrijfspanden op Nudepark en Kortenoord en praktijken",
+    highlight:
+      "Van kantoren op het Business & Science Park tot bedrijfspanden op Nudepark en Kortenoord: schoonmaak op vaste tijden, afgestemd op uw werkdag.",
+  },
+  zeist: {
+    cluster: "Amersfoort, Barneveld & Gelderse Vallei",
+    hubOnly: true,
+    omgeving: ["Den Dolder", "Huis ter Heide", "Austerlitz", "Bosch en Duin"],
+    bedrijventerreinen: "Dijnselburg (Handelscentrum Dijnselburg)",
+    b2bFocus: "kantoren, zakelijke dienstverleners en zorg- en praktijklocaties",
+    highlight:
+      "Van kantoren en bedrijfsunits op Dijnselburg aan de noordkant van Zeist tot kantoorpanden en praktijken in het centrum.",
   },
 
   // ============================================================================
@@ -388,4 +432,60 @@ export function getClusterCities(cluster: RegioCluster, excludeSlug?: string): s
   return Object.entries(regioData)
     .filter(([slug, info]) => info.cluster === cluster && slug !== excludeSlug)
     .map(([slug]) => slug);
+}
+
+/** Plaatsen die ook de vier dienstpagina's hebben (/kantoorschoonmaak/[plaats] enz.). */
+export function hasServicePages(slug: string): boolean {
+  return Boolean(regioData[slug]) && !regioData[slug].hubOnly;
+}
+
+export function getServiceRegioSlugs(): string[] {
+  return Object.keys(regioData).filter(hasServicePages);
+}
+
+// Ongeveer het centrum van elke plaats in het kerngebied, voor "omliggende plaatsen".
+const COORDS: Record<string, [number, number]> = {
+  amersfoort: [52.1561, 5.3878],
+  barneveld: [52.1403, 5.5847],
+  ede: [52.0402, 5.6649],
+  nijkerk: [52.22, 5.4867],
+  veenendaal: [52.0286, 5.5589],
+  leusden: [52.1325, 5.4297],
+  soest: [52.1733, 5.2917],
+  bunschoten: [52.2433, 5.3767],
+  baarn: [52.2117, 5.2875],
+  putten: [52.2592, 5.6083],
+  ermelo: [52.2983, 5.6219],
+  scherpenzeel: [52.08, 5.49],
+  renswoude: [52.075, 5.54],
+  woudenberg: [52.08, 5.4167],
+  lunteren: [52.085, 5.62],
+  harderwijk: [52.3417, 5.6208],
+  wageningen: [51.9692, 5.6653],
+  zeist: [52.0906, 5.2331],
+};
+
+function distanceKm(a: [number, number], b: [number, number]): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(b[0] - a[0]);
+  const dLon = toRad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * Plaatsen in hetzelfde cluster, dichtstbijzijnde eerst (als er coördinaten zijn).
+ * Met serviceOnly alleen plaatsen die ook dienstpagina's hebben.
+ */
+export function getNearbyCities(slug: string, { serviceOnly = false }: { serviceOnly?: boolean } = {}): string[] {
+  const info = regioData[slug];
+  if (!info) return [];
+  const candidates = getClusterCities(info.cluster, slug).filter((s) => !serviceOnly || hasServicePages(s));
+  const origin = COORDS[slug];
+  if (!origin) return candidates;
+  return [...candidates].sort((a, b) => {
+    const da = COORDS[a] ? distanceKm(origin, COORDS[a]) : Number.POSITIVE_INFINITY;
+    const db = COORDS[b] ? distanceKm(origin, COORDS[b]) : Number.POSITIVE_INFINITY;
+    return da - db;
+  });
 }

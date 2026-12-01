@@ -4,7 +4,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { Clock, ClipboardList, Users, CheckCircle2, ArrowRight, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { formatCityName, getClusterCities } from "@/lib/regios";
+import { formatCityName, getClusterCities, hasServicePages } from "@/lib/regios";
 
 export const metadata = constructMetadata({
   title: "Kantoorschoonmaak door een vast team",
@@ -15,7 +15,7 @@ export const metadata = constructMetadata({
 
 export default function KantoorSchoonmaakPage() {
   // Kerngebied rond Barneveld; de volledige lijst staat op /werkgebied.
-  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei");
+  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").filter(hasServicePages);
 
   return (
     <div className="min-h-screen bg-[#F5F3EE]">

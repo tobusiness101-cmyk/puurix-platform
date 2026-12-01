@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, MapPin, Building2 } from "lucide-react";
-import { formatCityName, getClusterCities, getRegioInfo, regioData } from "@/lib/regios";
+import { formatCityName, getNearbyCities, getRegioInfo, getServiceRegioSlugs, hasServicePages } from "@/lib/regios";
 import { getService } from "@/lib/seo-services";
-import { constructMetadata } from "@/lib/seo";
+import { constructMetadata, fitDescription, fitTitle } from "@/lib/seo";
 import { company } from "@/lib/company";
 import { Footer } from "@/components/Footer";
 import { Rekentool } from "@/components/Rekentool";
@@ -34,24 +34,26 @@ const ALL_SERVICES = [
 
 export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
   function generateStaticParams() {
-    return Object.keys(regioData).map((regio) => ({ regio }));
+    return getServiceRegioSlugs().map((regio) => ({ regio }));
   }
 
   function generateMetadata({ params }: { params: { regio: string } }): Metadata {
     const safeRegio = decodeURIComponent(params.regio).trim().toLowerCase();
-    if (!regioData[safeRegio]) return {};
+    if (!hasServicePages(safeRegio)) return {};
 
     const city = formatCityName(safeRegio);
     const info = getRegioInfo(safeRegio);
     const override = getRegioOverride(basePath, safeRegio);
 
     return constructMetadata({
-      title: override?.title ?? `${serviceName} ${city} | Zakelijke Schoonmaak`,
+      title: override?.title ?? fitTitle(`${serviceName} ${city} | Vast team`, `${serviceName} ${city}`),
       description:
         override?.description ??
-        `Professionele ${serviceName.toLowerCase()} in ${city} (${info.bedrijventerreinen})${
-          info.omgeving.length > 0 ? ` en ${info.omgeving.slice(0, 3).join(", ")}` : ""
-        }. Vaste schoonmaakploeg, heldere afspraken en offerte op maat.`,
+        fitDescription(
+          `${serviceName} in ${city} en omgeving, onder meer op ${info.bedrijventerreinen}. Vast team, schoonmaak buiten werktijd en offerte op maat.`,
+          `${serviceName} in ${city} en omgeving. Vast team, afspraken vooraf, schoonmaak buiten werktijd en een offerte op maat.`,
+          `${serviceName} in ${city}. Vast team en offerte op maat.`
+        ),
       path: `/${basePath}/${safeRegio}`,
       robots: { index: true, follow: true },
     });
@@ -59,12 +61,12 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
 
   function RegioPage({ params }: { params: { regio: string } }) {
     const safeRegio = decodeURIComponent(params.regio).trim().toLowerCase();
-    if (!regioData[safeRegio]) notFound();
+    if (!hasServicePages(safeRegio)) notFound();
 
     const city = formatCityName(safeRegio);
     const info = getRegioInfo(safeRegio);
     const serviceData = getService(SERVICE_SLUG_MAP[basePath] ?? basePath);
-    const nearbyClusterSlugs = getClusterCities(info.cluster, safeRegio).slice(0, 6);
+    const nearbyClusterSlugs = getNearbyCities(safeRegio, { serviceOnly: true }).slice(0, 6);
     const override = getRegioOverride(basePath, safeRegio);
     const b2bFocus = override?.b2bFocus ?? info.b2bFocus;
 

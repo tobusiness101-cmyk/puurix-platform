@@ -27,7 +27,8 @@ export function RegioCardSections({
       {sections.map((section, i) => (
         <section
           key={section.heading}
-          className={`border-b border-[#DDD9CC] py-16 sm:py-20 ${i % 2 === 0 ? "bg-white" : "bg-[#F5F3EE]"}`}
+          id={section.id}
+          className={`scroll-mt-28 border-b border-[#DDD9CC] py-16 sm:py-20 ${i % 2 === 0 ? "bg-white" : "bg-[#F5F3EE]"}`}
         >
           <div className="container mx-auto max-w-[1150px] px-6 sm:px-8">
             <div className="max-w-3xl">

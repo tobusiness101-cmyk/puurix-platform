@@ -12,5 +12,5 @@ export const company = {
     addressRegion: "Gelderland",
     addressCountry: "NL",
   },
-  regionsSummary: "Utrecht, Gelderland, Zuid-Holland Zuid & Noord-Brabant",
+  regionsSummary: "Barneveld en ongeveer 25 km rondom: Gelderse Vallei, Amersfoort en de Veluwe-rand",
 } as const;

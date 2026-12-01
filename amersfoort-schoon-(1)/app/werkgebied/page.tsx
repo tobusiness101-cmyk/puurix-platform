@@ -2,36 +2,41 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
-import { formatCityName, regioData } from "@/lib/regios";
+import { formatCityName, regioData, type RegioCluster } from "@/lib/regios";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Werkgebied",
+  title: "Werkgebied rond Barneveld",
   description:
-    "Puurix verzorgt zakelijke schoonmaak vanuit Barneveld. Bekijk in welke plaatsen we werken en vraag een kennismaking op locatie aan.",
+    "Puurix verzorgt zakelijke schoonmaak vanuit Barneveld, in Amersfoort, Ede, Veenendaal en de plaatsen tot ongeveer 25 km rondom. Bekijk alle plaatsen.",
   path: "/werkgebied",
 });
 
 
 
 export default function WerkgebiedPage() {
-  const regions = Object.entries(regioData);
+  const groups: Array<{ cluster: RegioCluster; heading: string }> = [
+    { cluster: "Amersfoort, Barneveld & Gelderse Vallei", heading: "Barneveld en omgeving (ongeveer 25 km)" },
+    { cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid", heading: "Drechtsteden en Zuid-Holland Zuid" },
+    { cluster: "Breda, Oosterhout & Noord-Brabant", heading: "Breda, Oosterhout en Noord-Brabant" },
+  ];
 
   return (
     <main className="min-h-screen bg-[#F5F3EE] text-ink">
       <section className="bg-[#0B2E27] pb-16 pt-36 text-white sm:pb-20 sm:pt-44">
         <div className="container mx-auto max-w-[1100px] px-6 sm:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E6D3AC]">Waar we werken</p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-tight sm:text-6xl">Schoonmaak in uw regio</h1>
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-tight sm:text-6xl">Schoonmaak in Barneveld en omgeving</h1>
           <p className="mt-5 max-w-2xl text-lg leading-7 text-white/75">
-            Puurix werkt in steden en plaatsen in Brabant, Gelderland en Utrecht. Kies uw plaats voor informatie over onze lokale dienstverlening.
+            Puurix is gevestigd in Barneveld en werkt vooral in de Gelderse Vallei, Amersfoort en de Veluwe-rand, tot ongeveer 25 km rondom. Kies uw plaats voor informatie over onze lokale dienstverlening.
           </p>
         </div>
       </section>
-      <section className="container mx-auto max-w-[1100px] px-6 py-16 sm:px-8 sm:py-20">
-        <h2 className="font-display text-3xl font-medium sm:text-4xl">Plaatsen in ons werkgebied</h2>
+      {groups.map(({ cluster, heading }) => (
+      <section key={cluster} className="container mx-auto max-w-[1100px] px-6 py-12 sm:px-8 sm:py-16">
+        <h2 className="font-display text-3xl font-medium sm:text-4xl">{heading}</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {regions.map(([slug, info]) => (
+          {Object.entries(regioData).filter(([, info]) => info.cluster === cluster).map(([slug, info]) => (
             <li key={slug}>
               <Link href={`/schoonmaakbedrijf/${slug}`} className="group flex h-full min-h-36 flex-col justify-between border border-[#DDD9CC] bg-white p-6 transition-colors hover:border-accent">
                 <span>
@@ -44,6 +49,7 @@ export default function WerkgebiedPage() {
           ))}
         </ul>
       </section>
+      ))}
       <Footer />
     </main>
   );

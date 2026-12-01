@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
 
+/** Langste titel (inclusief " | Puurix") die Google meestal volledig toont. */
+const MAX_TITLE = 60;
+/** Langste meta description die Google meestal volledig toont. */
+const MAX_DESCRIPTION = 155;
+
+/** Kiest de eerste titel die mét " | Puurix" binnen 60 tekens past, anders de laatste. */
+export function fitTitle(...candidates: string[]): string {
+  return candidates.find((t) => `${t} | Puurix`.length <= MAX_TITLE) ?? candidates[candidates.length - 1];
+}
+
+/** Kiest de eerste description die binnen 155 tekens past, anders de laatste. */
+export function fitDescription(...candidates: string[]): string {
+  return candidates.find((d) => d.length <= MAX_DESCRIPTION) ?? candidates[candidates.length - 1];
+}
+
 interface MetadataProps {
   title: string;
   description: string;

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { regioData } from "@/lib/regios";
+import { getServiceRegioSlugs, regioData } from "@/lib/regios";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://puurix.nl";
@@ -49,8 +49,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // 3. Verrijkte B2B Dienst + Regio combinaties (/[dienst]/[regio])
+  // Plaatsen met hubOnly (bijv. Lunteren) hebben alleen een overzichtspagina.
   const dienstRegioUrls: MetadataRoute.Sitemap = dienstPaginas.flatMap((dienst) =>
-    regios.map((regio) => ({
+    getServiceRegioSlugs().map((regio) => ({
       url: `${baseUrl}/${dienst}/${regio}`,
       lastModified,
       priority: 0.8,
