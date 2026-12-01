@@ -11,7 +11,7 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 |---|---|---|---|
 | 0 | Nieuwe diensten /glazenwassen en /gevelreiniging | glasbewassing, gevelreiniging | Klaar (1 dec 2026) |
 | 1 | /kantoorschoonmaak/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak kantoor | Volgende |
-| 2 | / (homepage) | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Gepland |
+| 2 | / (homepage), incl. klantreviews die zonder cookies zichtbaar zijn | schoonmaakbedrijf barneveld, zakelijke schoonmaak | Gepland |
 | 3 | /schoonmaakbedrijf/amersfoort | schoonmaakbedrijf amersfoort, schoonmaak amersfoort | Gepland |
 | 4 | /kantoorschoonmaak | schoon kantoor, kantoor schoonmaken | Gepland |
 | 5 | /schoonmaakbedrijf/barneveld | schoonmaakbedrijf barneveld | Gepland |
@@ -26,6 +26,11 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Gepland |
 | 15 | /particuliere-schoonmaak | – | Gepland |
 | 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Gepland |
+| 17 | Artikel: Wat kost gevelreiniging? | gevelreiniging kosten (390), wat kost gevelreiniging (140) | Gepland |
+| 18 | Artikel: Wat kost een glazenwasser voor een bedrijfspand? | glazenwasser kosten (210) | Gepland |
+| 19 | Artikel: Hoe vaak moet een kantoor schoongemaakt worden? | schoon kantoor (720, cluster) | Gepland |
+| 20 | Artikel: Gevel impregneren, wanneer is het zinvol? | gevel impregneren (1.000) | Alleen als Puurix impregneert |
+| 21 | Artikel: Softwash gevelreiniging | softwash gevelreiniging (140) | Alleen als Puurix softwash gebruikt |
 
 ---
 
