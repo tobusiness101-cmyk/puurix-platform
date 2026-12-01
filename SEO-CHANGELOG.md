@@ -25,7 +25,7 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 13 | /werkgebied | – | Klaar (1 dec 2026) |
 | 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Klaar (1 dec 2026) |
 | 15 | /particuliere-schoonmaak | – | Klaar (1 dec 2026) |
-| 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Volgende |
+| 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Klaar (1 dec 2026) |
 | 17 | Artikel: Wat kost gevelreiniging? | gevelreiniging kosten (390), wat kost gevelreiniging (140) | Gepland |
 | 18 | Artikel: Wat kost een glazenwasser voor een bedrijfspand? | glazenwasser kosten (210) | Gepland |
 | 19 | Artikel: Hoe vaak moet een kantoor schoongemaakt worden? | schoon kantoor (720, cluster) | Gepland |
@@ -89,6 +89,23 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 16 – /bedankt, /privacybeleid, /algemene-voorwaarden (1 dec 2026)
+
+### Analyse
+| Pagina | Bevinding |
+|---|---|
+| /bedankt | Terecht `noindex, nofollow`. Ads-leadconversie telt alleen na een echt verzonden formulier (sessionStorage-controle), niet bij herladen: in orde. Kop "Aanvraag Ontvangen" met hoofdletter. Geen belmogelijkheid voor wie haast heeft. "Binnen 24 uur contact" is een belofte van Puurix zelf. |
+| /privacybeleid | Canonical in orde (sinds de eerste ronde). Noemt Google Analytics, Google Ads, Meta, Clarity, Trustoo, Trustpilot en Web3Forms. De nieuwe meetgebeurtenissen (`cta_click`, `calculator_use`, `service_type`) bevatten geen persoonsgegevens; geen aanpassing nodig. |
+| /algemene-voorwaarden | Canonical in orde. Kort (133 woorden), maar een juridische tekst: niet aangepast. |
+
+### Gewijzigd
+- /bedankt: kop "Aanvraag ontvangen"; regel "Liever meteen even overleggen? Bel ons op 06 24 47 31 02" (de klik telt als `contact_click` en Ads-belconversie).
+
+### Te bevestigen
+- "Binnen 24 uur contact" op /bedankt: kunnen jullie dat altijd waarmaken, ook in het weekend? Zo niet, dan "binnen één werkdag".
 
 ---
 
