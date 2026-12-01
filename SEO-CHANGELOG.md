@@ -20,8 +20,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 8 | /schoonmaakbedrijf/ede | schoonmaakbedrijf ede | Klaar (1 dec 2026) |
 | 9 | /zakelijke-tarieven | kosten kantoorschoonmaak | Klaar (1 dec 2026) |
 | 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Klaar (1 dec 2026) |
-| 11 | /medische-schoonmaak | schoonmaak praktijk | Volgende |
-| 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Gepland |
+| 11 | /medische-schoonmaak | schoonmaak praktijk | Klaar (1 dec 2026) |
+| 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Volgende |
 | 13 | /werkgebied | – | Gepland |
 | 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Gepland |
 | 15 | /particuliere-schoonmaak | – | Gepland |
@@ -89,6 +89,30 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 11 – /medische-schoonmaak (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Geen eigen schema, geen kruimelpad, geen formulier (knoppen naar de homepage). Lijst van 40 links "Medische schoonmaak [plaats]" inclusief Brabant en Zuid-Holland. |
+| Tekst | Onbewezen nalevings- en procesclaims: description "conform de WIP-richtlijnen", hero "werken volgens strikte hygiëne- en WIP-richtlijnen" (de WIP-richtlijnen zijn bovendien opgevolgd door de SRI-richtlijnen), "gescreend team", "vaste logboekregistratie en periodieke kwaliteitscontrole". H1 "Hygiëne volgens protocol voor een veilige praktijk." bevat geen zoekwoord. "Bereken Direct Uw Prijs" en "transparante rekentool" zijn beloftes/hoofdletters die elders al zijn rechtgezet. |
+| Tracking | Geen knoppen gemeten. |
+
+### Gewijzigd
+- H1: "Schoonmaak voor praktijken en zorglocaties." Description zonder WIP-claim (155 tekens).
+- Hero: "met een vast team en vaste werkinstructies per ruimte, buiten de spreekuren" in plaats van de WIP-claim.
+- Lijst: "gescreend" en "logboekregistratie en periodieke kwaliteitscontrole" vervangen door "vast en herkenbaar team" en "afspraken per ruimte vastgelegd en periodiek met u geëvalueerd". Kop "Onze medische schoonmaakprotocollen…" → "Zo maken we uw praktijk schoon".
+- Schema (Service, BreadcrumbList, FAQPage) en kruimelpad; FAQ (4): welke praktijken, verschil met kantoorschoonmaak, buiten spreekuren, kosten.
+- Plaatsenlijst: alleen kerngebied (14), plaatsnaam als ankertekst, link naar /werkgebied.
+- Formulier op de pagina met "Praktijk / Zorginstelling" ingevuld; tracking op `praktijk_hero_rekentool`, `praktijk_hero_offerte`, `praktijk_rekentool`.
+
+### Te bevestigen
+- Werken jullie met kleurcodering per zone (staat al op de pagina: "kleurgecodeerde microvezelsystemen")?
+- Hebben medewerkers een VOG of andere screening? Dan kan "gescreend" terug, met uitleg.
+- Werken jullie aantoonbaar volgens de SRI-richtlijnen (opvolger van WIP), bijv. met scholing? Dan kan dat als concreet punt terug.
 
 ---
 
