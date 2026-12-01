@@ -22,8 +22,8 @@ Nieuwste ronde bovenaan. Zoekvolumes: OpenSEO/DataForSEO, landelijk maandvolume,
 | 10 | /short-stay | hotelschoonmaak, wisselschoonmaak | Klaar (1 dec 2026) |
 | 11 | /medische-schoonmaak | schoonmaak praktijk | Klaar (1 dec 2026) |
 | 12 | /opleveringsschoonmaak | opleveringsschoonmaak | Klaar (1 dec 2026) |
-| 13 | /werkgebied | – | Volgende |
-| 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Gepland |
+| 13 | /werkgebied | – | Klaar (1 dec 2026) |
+| 14 | /kennisbank/horeca-en-scholen-schoonmaak | horeca schoonmaak, schoonmaak scholen | Volgende |
 | 15 | /particuliere-schoonmaak | – | Gepland |
 | 16 | /bedankt, /privacybeleid, /algemene-voorwaarden | – | Gepland |
 | 17 | Artikel: Wat kost gevelreiniging? | gevelreiniging kosten (390), wat kost gevelreiniging (140) | Gepland |
@@ -89,6 +89,23 @@ Conclusie: voor Amersfoort zoeken mensen op "schoonmaakbedrijf amersfoort" en "s
 | gevelreiniging barneveld | 10 | |
 
 Beperking: de OpenSEO-credits raakten tijdens dit onderzoek op. De brede zoekideeën voor "kantoorschoonmaak" en "glazenwasser" zijn daardoor niet opgehaald; de gerichte metingen hierboven wel.
+
+---
+
+## Ronde 13 – /werkgebied (1 dec 2026)
+
+### Analyse
+| Onderdeel | Bevinding |
+|---|---|
+| Techniek | Title, description, canonical en H1 in orde sinds de eerdere rondes. Geen kruimelpad of BreadcrumbList. Geen belknop-balk. |
+| Tekst | Plaatsen in willekeurige volgorde (Amersfoort eerst, Barneveld tweede, Lunteren onderaan). Geen vervolgstap als iemands plaats ontbreekt (Voorthuizen, Kootwijkerbroek e.d. hebben geen eigen pagina). |
+| Tracking | Niet te zien welke plaatsen bezoekers aanklikken. |
+
+### Gewijzigd
+- Kruimelpad (Home / Werkgebied) met BreadcrumbList-schema.
+- Kerngebied gesorteerd op afstand vanaf Barneveld: Barneveld, Lunteren, Renswoude, Scherpenzeel, Leusden, Nijkerk, Ede, Veenendaal, … Overige regio's ongewijzigd onderaan.
+- Nieuwe sectie "Staat uw plaats er niet bij?" met de kleinere kernen rond Barneveld, belknop en offerteknop; belknop-balk toegevoegd.
+- Tracking: `cta_click` per plaatskaart (`werkgebied_[plaats]`) en `werkgebied_offerte`. Zo zie je in GA4 welke plaatsen het meest bekeken worden.
 
 ---
 
