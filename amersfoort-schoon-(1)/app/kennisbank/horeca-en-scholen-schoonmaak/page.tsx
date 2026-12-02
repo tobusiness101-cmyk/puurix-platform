@@ -7,6 +7,8 @@ import { StickyContact } from "@/components/StickyContact";
 import { constructMetadata } from "@/lib/seo";
 import { company } from "@/lib/company";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
+import { HORECA_REGIOS } from "@/lib/createRegioPage";
+import { formatCityName } from "@/lib/regios";
 
 export const metadata: Metadata = constructMetadata({
   title: "Schoonmaak voor horeca, scholen en kinderopvang",
@@ -236,6 +238,17 @@ export default function KennisbankArtikelPage() {
             <Link href="/schoonmaakbedrijf/ede" className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2 text-sm font-semibold text-ink hover:text-accent hover:border-accent transition-colors">
               Schoonmaakbedrijf Ede
             </Link>
+          </div>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            {HORECA_REGIOS.map((slug) => (
+              <Link
+                key={slug}
+                href={`/horeca-schoonmaak/${slug}`}
+                className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2 text-sm font-semibold text-ink hover:text-accent hover:border-accent transition-colors"
+              >
+                Horeca schoonmaak {formatCityName(slug)}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

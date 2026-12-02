@@ -157,6 +157,38 @@ export const servicePages: Record<string, ServicePage> = {
     ],
     regionalRegions: ["oosterhout", "breda", "tilburg"],
   },
+  hotelschoonmaak: {
+    slug: "hotelschoonmaak",
+    name: "Hotelschoonmaak",
+    eyebrow: "Hotels, groepsaccommodaties & vakantieparken",
+    title: "Hotelschoonmaak en housekeeping rond aankomst en vertrek",
+    intro:
+      "In een hotel of groepsaccommodatie telt elke wissel. De gast ziet niet hoe hard er gewerkt is, wel of de kamer, de badkamer en de ontvangst op orde zijn.",
+    description:
+      "Hotelschoonmaak, housekeeping en wisselschoonmaak voor hotels, groepsaccommodaties en vakantieparken, gepland rond aankomst en vertrek.",
+    audience: "Hotels, B&B's, groepsaccommodaties, conferentielocaties en vakantieparken",
+    promise: "Kamers en algemene ruimtes die op tijd klaar zijn voor de volgende gasten.",
+    sections: [
+      { heading: "Kamers en slaapzalen", body: "Na vertrek maken we kamers en slaapzalen schoon volgens een vaste checklist, zodat elke kamer er bij aankomst hetzelfde uitziet." },
+      { heading: "Badkamers en sanitair", body: "Douches, toiletten en wastafels krijgen bij elke wissel aandacht: kalk, haren en zeepresten horen niet bij de eerste indruk." },
+      { heading: "Ontvangst en algemene ruimtes", body: "Entree, gangen, trappen, ontbijt- en recreatieruimtes houden we op een vaste frequentie schoon, ook tijdens drukke periodes." },
+      { heading: "Planning rond aankomst en vertrek", body: "We plannen het team op uw wisselmomenten en schalen op bij grote groepen of volle weekenden, binnen de afgesproken capaciteit." },
+    ],
+    checklist: [
+      "Kamer- en wisselschoonmaak na vertrek",
+      "Badkamers, douches en toiletten",
+      "Entree, gangen en algemene ruimtes",
+      "Bedden opmaken en linnen volgens afspraak",
+      "Planning op aankomst- en vertrekdagen",
+      "Vast team dat uw accommodatie kent",
+    ],
+    faq: [
+      { question: "Kunnen jullie op vaste wisseldagen werken?", answer: "Ja. We plannen het team op uw aankomst- en vertrekmomenten, ook in het weekend, binnen de afgesproken capaciteit." },
+      { question: "Werken jullie ook voor groepsaccommodaties?", answer: "Ja. Zo verzorgen we de schoonmaak en housekeeping van Allegoeds groepshotel Het Bosgoed in Lunteren: kamers, slaapzalen, sanitair en algemene ruimtes." },
+      { question: "Kunnen bedden en linnen worden meegenomen?", answer: "Dat kan, als het onderdeel is van de afspraken. We leggen vooraf vast wie het linnen levert en wat er bij elke wissel gebeurt." },
+    ],
+    regionalRegions: ["barneveld", "ede", "amersfoort", "putten", "ermelo", "lunteren"],
+  },
   "horeca-schoonmaak": {
     slug: "horeca-schoonmaak",
     name: "Horeca & Restaurant schoonmaak",

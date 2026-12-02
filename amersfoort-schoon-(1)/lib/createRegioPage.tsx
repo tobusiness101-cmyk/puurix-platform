@@ -11,35 +11,65 @@ import { Rekentool } from "@/components/Rekentool";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { StickyContact } from "@/components/StickyContact";
 import { RegioCardSections, RegioTrustPoints } from "@/components/RegioCardSections";
-import { getRegioOverride } from "@/lib/regio-overrides";
+import { getRegioOverride, type RegioPageOverride } from "@/lib/regio-overrides";
 
 interface RegioPageConfig {
   serviceName: string;
   basePath: string;
+  /** Link voor het kruimelpad als /{basePath} zelf geen pagina is. */
+  hubHref?: string;
+  /** Alleen deze plaatsen krijgen een pagina (standaard: alle plaatsen met dienstpagina's). */
+  regios?: readonly string[];
+  /** Hotels en horeca: geen tekst over bedrijventerreinen, wel over de plaatsen eromheen. */
+  hospitality?: boolean;
+  description?: (city: string) => string;
+  cardSections?: (city: string) => NonNullable<RegioPageOverride["cardSections"]>;
+  extraFaqs?: (city: string) => { question: string; answer: string }[];
 }
+
+/** Plaatsen met een eigen pagina /horeca-schoonmaak/{plaats}. */
+export const HORECA_REGIOS = ["barneveld", "ede", "amersfoort"] as const;
+export const hasHorecaPage = (slug: string) => (HORECA_REGIOS as readonly string[]).includes(slug);
 
 const SERVICE_SLUG_MAP: Record<string, string> = {
   "kantoorschoonmaak": "kantoor-schoonmaken",
   "medische-schoonmaak": "medische-schoonmaak",
   "opleveringsschoonmaak": "opleveringsschoonmaak",
-  "short-stay": "short-stay-schoonmaak",
+  "short-stay": "hotelschoonmaak",
+  "horeca-schoonmaak": "horeca-schoonmaak",
 };
 
 const ALL_SERVICES = [
   { label: "Kantoorschoonmaak", path: "kantoorschoonmaak" },
   { label: "Medische & Praktijkschoonmaak", path: "medische-schoonmaak" },
   { label: "Opleveringsschoonmaak (Bouw)", path: "opleveringsschoonmaak" },
-  { label: "Hotels, Recreatie & Short-stay", path: "short-stay" },
+  { label: "Hotelschoonmaak", path: "short-stay" },
+  { label: "Horeca schoonmaak", path: "horeca-schoonmaak" },
 ];
 
-export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
+export function createRegioPage({
+  serviceName,
+  basePath,
+  hubHref,
+  regios,
+  hospitality = false,
+  description,
+  cardSections,
+  extraFaqs,
+}: RegioPageConfig) {
+  const hub = hubHref ?? `/${basePath}`;
+  const isPage = (slug: string) => hasServicePages(slug) && (!regios || regios.includes(slug));
+  const serviceExists = (path: string, slug: string) => path !== "horeca-schoonmaak" || hasHorecaPage(slug);
+
   function generateStaticParams() {
-    return getServiceRegioSlugs().map((regio) => ({ regio }));
+    return getServiceRegioSlugs()
+      .filter(isPage)
+      .map((regio) => ({ regio }));
   }
 
   function generateMetadata({ params }: { params: { regio: string } }): Metadata {
     const safeRegio = decodeURIComponent(params.regio).trim().toLowerCase();
-    if (!hasServicePages(safeRegio)) return {};
+    if (!isPage(safeRegio)) return {};
 
     const city = formatCityName(safeRegio);
     const info = getRegioInfo(safeRegio);
@@ -49,6 +79,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
       title: override?.title ?? fitTitle(`${serviceName} ${city} | Vast team`, `${serviceName} ${city}`),
       description:
         override?.description ??
+        description?.(city) ??
         fitDescription(
           `${serviceName} in ${city} en omgeving, onder meer op ${info.bedrijventerreinen}. Vast team, schoonmaak buiten werktijd en offerte op maat.`,
           `${serviceName} in ${city} en omgeving. Vast team, afspraken vooraf, schoonmaak buiten werktijd en een offerte op maat.`,
@@ -61,27 +92,33 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
 
   function RegioPage({ params }: { params: { regio: string } }) {
     const safeRegio = decodeURIComponent(params.regio).trim().toLowerCase();
-    if (!hasServicePages(safeRegio)) notFound();
+    if (!isPage(safeRegio)) notFound();
 
     const city = formatCityName(safeRegio);
     const info = getRegioInfo(safeRegio);
     const serviceData = getService(SERVICE_SLUG_MAP[basePath] ?? basePath);
-    const nearbyClusterSlugs = getNearbyCities(safeRegio, { serviceOnly: true }).slice(0, 6);
+    const nearbyClusterSlugs = getNearbyCities(safeRegio, { serviceOnly: true }).filter(isPage).slice(0, 6);
     const override = getRegioOverride(basePath, safeRegio);
-    const b2bFocus = override?.b2bFocus ?? info.b2bFocus;
+    const b2bFocus = override?.b2bFocus ?? (hospitality && serviceData ? serviceData.audience.charAt(0).toLowerCase() + serviceData.audience.slice(1) : undefined) ?? info.b2bFocus;
+    const omgeving = info.omgeving.length > 0 ? info.omgeving.join(", ") : "";
 
     const localizedFaqs = [
       ...(serviceData?.faq ?? []),
+      ...(extraFaqs?.(city) ?? []),
       ...(override?.extraFaqs ?? []),
-      {
-        question: `Op welke bedrijventerreinen en locaties in ${city} voeren jullie ${serviceName.toLowerCase()} uit?`,
-        answer: `Wij zijn in heel ${city} actief, waaronder op ${info.bedrijventerreinen}${
-          info.omgeving.length > 0
-            ? ` en in omliggende plaatsen zoals ${info.omgeving.join(", ")}`
-            : ""
-        }. Wij koppelen een vast, regionaal team aan uw pand.`,
-      },
+      hospitality
+        ? {
+            question: `In welke plaatsen rond ${city} verzorgen jullie ${serviceName.toLowerCase()}?`,
+            answer: `In heel ${city}${omgeving ? ` en in omliggende plaatsen zoals ${omgeving}` : ""}. Wij koppelen een vast, regionaal team aan uw locatie.`,
+          }
+        : {
+            question: `Op welke bedrijventerreinen en locaties in ${city} voeren jullie ${serviceName.toLowerCase()} uit?`,
+            answer: `Wij zijn in heel ${city} actief, waaronder op ${info.bedrijventerreinen}${
+              omgeving ? ` en in omliggende plaatsen zoals ${omgeving}` : ""
+            }. Wij koppelen een vast, regionaal team aan uw pand.`,
+          },
     ];
+    const sections = [...(cardSections?.(city) ?? []), ...(override?.cardSections ?? [])];
 
     const jsonLd = {
       "@context": "https://schema.org",
@@ -109,7 +146,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://puurix.nl/" },
-            { "@type": "ListItem", position: 2, name: serviceName, item: `https://puurix.nl/${basePath}` },
+            { "@type": "ListItem", position: 2, name: serviceName, item: `https://puurix.nl${hub}` },
             { "@type": "ListItem", position: 3, name: `${serviceName} ${city}`, item: `https://puurix.nl/${basePath}/${safeRegio}` },
           ],
         },
@@ -146,7 +183,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href={`/${basePath}`} className="transition-colors hover:text-white">{serviceName}</Link>
+                  <Link href={hub} className="transition-colors hover:text-white">{serviceName}</Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li aria-current="page" className="text-white/85">{city}</li>
@@ -163,16 +200,27 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-white/85">
               {override?.intro ??
-                `Op zoek naar een betrouwbare B2B-partner voor ${serviceName.toLowerCase()} in ${city}? ${info.highlight}`}
+                (hospitality
+                  ? `Op zoek naar betrouwbare ${serviceName.toLowerCase()} in ${city}? Puurix werkt voor ${b2bFocus} in ${city}${
+                      omgeving ? ` en omgeving` : ""
+                    }, met een vast team en een planning rond uw drukste momenten.`
+                  : `Op zoek naar een betrouwbare B2B-partner voor ${serviceName.toLowerCase()} in ${city}? ${info.highlight}`)}
             </p>
             {override?.trustPoints && <RegioTrustPoints points={override.trustPoints} />}
 
             <div className="mt-6 inline-flex flex-wrap items-center gap-2 border border-white/20 bg-white/5 px-4 py-2.5 text-sm text-[#E6D3AC]">
               <Building2 className="h-4 w-4 shrink-0" />
-              <span>
-                <strong>Werkgebied {city}:</strong> {info.bedrijventerreinen}
-                {info.omgeving.length > 0 && ` (+ ${info.omgeving.join(", ")})`}
-              </span>
+              {hospitality ? (
+                <span>
+                  <strong>Werkgebied:</strong> {city}
+                  {omgeving && `, ${omgeving}`}
+                </span>
+              ) : (
+                <span>
+                  <strong>Werkgebied {city}:</strong> {info.bedrijventerreinen}
+                  {omgeving && ` (+ ${omgeving})`}
+                </span>
+              )}
             </div>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -208,9 +256,19 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
                 </h2>
                 <p className="mt-4 text-base leading-7 text-stone-600">
                   {serviceData?.intro}{" "}
-                  In {city} richten wij ons specifiek op {b2bFocus}. Of uw pand nu gevestigd is op{" "}
-                  <strong>{info.bedrijventerreinen}</strong> of in het centrum van {city}: wij stemmen de
-                  schoonmaakfrequentie en werktijden volledig af op uw bedrijfsvoering.
+                  {hospitality ? (
+                    <>
+                      In {city}
+                      {omgeving && ` en omgeving (${omgeving})`} werken wij voor {b2bFocus}. Wij stemmen de
+                      werkzaamheden en tijden af op uw openingstijden en drukke momenten.
+                    </>
+                  ) : (
+                    <>
+                      In {city} richten wij ons specifiek op {b2bFocus}. Of uw pand nu gevestigd is op{" "}
+                      <strong>{info.bedrijventerreinen}</strong> of in het centrum van {city}: wij stemmen de
+                      schoonmaakfrequentie en werktijden volledig af op uw bedrijfsvoering.
+                    </>
+                  )}
                 </p>
 
                 {serviceData && (
@@ -269,7 +327,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
           </div>
         </section>
 
-        {override?.cardSections && <RegioCardSections sections={override.cardSections} />}
+        {sections.length > 0 && <RegioCardSections sections={sections} />}
 
         {/* LOKALE VEELGESTELDE VRAGEN */}
         <section className="border-b border-[#DDD9CC] bg-[#F5F3EE] py-16 sm:py-20">
@@ -300,7 +358,7 @@ export function createRegioPage({ serviceName, basePath }: RegioPageConfig) {
                   Combineer of bekijk onze overige zakelijke specialisaties in {city}:
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
-                  {ALL_SERVICES.filter((s) => s.path !== basePath).map((s) => (
+                  {ALL_SERVICES.filter((s) => s.path !== basePath && serviceExists(s.path, safeRegio)).map((s) => (
                     <Link
                       key={s.path}
                       href={`/${s.path}/${safeRegio}`}

@@ -106,9 +106,9 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             href: "/short-stay#vakantieparken",
           },
           {
-            title: "Horeca & scholen",
-            body: "Gastruimtes en sanitair schoon voordat de eerste gasten binnenkomen; lokalen en gangen na schooltijd.",
-            href: "/kennisbank/horeca-en-scholen-schoonmaak",
+            title: "Horeca & restaurants",
+            body: "Keuken, restaurant en sanitair schoon voordat de eerste gasten binnenkomen, na sluitingstijd of vroeg in de ochtend.",
+            href: "/horeca-schoonmaak/barneveld",
           },
           {
             title: "Zakelijke glazenwasser",
@@ -268,9 +268,14 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             href: "/opleveringsschoonmaak/amersfoort",
           },
           {
-            title: "Hotels & short-stay",
+            title: "Hotelschoonmaak",
             body: "Kamers, sanitair en algemene ruimtes op tijd klaar voor de volgende gasten.",
             href: "/short-stay/amersfoort",
+          },
+          {
+            title: "Horeca & restaurants",
+            body: "Keuken, restaurant en sanitair in de binnenstad, na sluitingstijd of vroeg in de ochtend.",
+            href: "/horeca-schoonmaak/amersfoort",
           },
           {
             title: "Glazenwassen",
@@ -386,9 +391,14 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             href: "/medische-schoonmaak/ede",
           },
           {
-            title: "Hotels & groepsaccommodaties",
+            title: "Hotelschoonmaak & groepsaccommodaties",
             body: "Kamers, sanitair en algemene ruimtes, afgestemd op aankomst en vertrek van uw gasten, ook in Lunteren en Otterlo.",
             href: "/short-stay/ede",
+          },
+          {
+            title: "Horeca & restaurants",
+            body: "Keuken, restaurant en sanitair voor restaurants, lunchrooms en zalen, na sluitingstijd of vroeg in de ochtend.",
+            href: "/horeca-schoonmaak/ede",
           },
           {
             title: "Bouw- en opleveringsschoonmaak",

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getServiceRegioSlugs, regioData } from "@/lib/regios";
 import { projecten as projectData } from "@/lib/projecten";
+import { HORECA_REGIOS } from "@/lib/createRegioPage";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://puurix.nl";
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/gevelreiniging`, lastModified, priority: 0.9 },
     { url: `${baseUrl}/zakelijke-tarieven`, lastModified, priority: 0.8 },
     { url: `${baseUrl}/kennisbank/horeca-en-scholen-schoonmaak`, lastModified, priority: 0.7 },
+    ...HORECA_REGIOS.map((slug) => ({ url: `${baseUrl}/horeca-schoonmaak/${slug}`, lastModified, priority: 0.8 })),
     { url: `${baseUrl}/particuliere-schoonmaak`, lastModified, priority: 0.8 },
     { url: `${baseUrl}/algemene-voorwaarden`, lastModified, priority: 0.3 },
     { url: `${baseUrl}/privacybeleid`, lastModified, priority: 0.3 },

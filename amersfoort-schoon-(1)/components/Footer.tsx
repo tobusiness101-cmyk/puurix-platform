@@ -9,7 +9,7 @@ const services = [
   { label: "Glazenwassen", href: "/glazenwassen" },
   { label: "Gevelreiniging", href: "/gevelreiniging" },
   { label: "Opleveringsschoonmaak", href: "/opleveringsschoonmaak" },
-  { label: "Hotels, recreatie & short-stay", href: "/short-stay" },
+  { label: "Hotelschoonmaak & vakantieparken", href: "/short-stay" },
   { label: "Zakelijke rekentool", href: "/zakelijke-tarieven" },
   { label: "Particuliere schoonmaak", href: "/particuliere-schoonmaak" },
 ];

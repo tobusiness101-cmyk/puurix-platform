@@ -20,5 +20,6 @@ export const config = {
     "/medische-schoonmaak/:path*",
     "/opleveringsschoonmaak/:path*",
     "/short-stay/:path*",
+    "/horeca-schoonmaak/:path*",
   ],
 };

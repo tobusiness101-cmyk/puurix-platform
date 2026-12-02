@@ -12,6 +12,7 @@ import { formatCityName, getNearbyCities, getRegioInfo, hasServicePages, regioDa
 import { constructMetadata, fitDescription, fitTitle } from "@/lib/seo";
 import { company } from "@/lib/company";
 import { getRegioOverride } from "@/lib/regio-overrides";
+import { hasHorecaPage } from "@/lib/createRegioPage";
 import { RegioCardSections, RegioTrustPoints } from "@/components/RegioCardSections";
 
 export function generateStaticParams() {
@@ -221,7 +222,8 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
               [withServicePages ? `Kantoorschoonmaak ${city}` : "Kantoorschoonmaak", serviceHref("kantoorschoonmaak")],
               [withServicePages ? `Medische schoonmaak ${city}` : "Medische schoonmaak", serviceHref("medische-schoonmaak")],
               [withServicePages ? `Opleveringsschoonmaak ${city}` : "Opleveringsschoonmaak", serviceHref("opleveringsschoonmaak")],
-              [withServicePages ? `Hotels & Short-stay ${city}` : "Hotels & Short-stay", serviceHref("short-stay")],
+              [withServicePages ? `Hotelschoonmaak ${city}` : "Hotelschoonmaak", serviceHref("short-stay")],
+              ...(hasHorecaPage(safeRegio) ? [[`Horeca schoonmaak ${city}`, `/horeca-schoonmaak/${safeRegio}`]] : []),
               ["Glazenwassen", "/glazenwassen"],
               ["Gevelreiniging", "/gevelreiniging"],
             ].map(([label, href]) => (
