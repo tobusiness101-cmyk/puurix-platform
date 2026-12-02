@@ -21,6 +21,12 @@ export type Project = {
   intro: string;
   werkzaamheden: string[];
   review?: { tekst: string; naam: string; rol: string };
+  /** Optioneel blok voor zakelijke opdrachtgevers: dezelfde dienst, met links naar dienst- en plaatspagina's. */
+  zakelijk?: {
+    kop: string;
+    tekst: string[];
+    links: { label: string; href: string }[];
+  };
   /** Alleen projecten in het kerngebied krijgen een plek in het overzicht bovenaan. */
   kerngebied: boolean;
 };
@@ -54,16 +60,16 @@ export const projecten: Project[] = [
   },
   {
     slug: "dieptereiniging-woning-barneveld",
-    titel: "Dieptereiniging van een woning in Barneveld",
+    titel: "Dieptereiniging keuken en badkamer in Barneveld",
     samenvatting:
-      "Een grondige dieptereiniging van een woning in Barneveld: keuken, badkamer, sanitair en vloeren, met heldere afspraken vooraf.",
+      "Dieptereiniging van keuken, badkamer en sanitair in Barneveld, met foto's voor en na. Ook voor verhuurders, vakantieparken en bedrijven in de regio.",
     plaats: "Barneveld",
     plaatsHref: "/schoonmaakbedrijf/barneveld",
-    dienst: "Particuliere schoonmaak",
-    dienstHref: "/particuliere-schoonmaak",
+    dienst: "Dieptereiniging",
+    dienstHref: "/opleveringsschoonmaak/barneveld",
     formulierType: "Anders",
     intro:
-      "Voor een woning in Barneveld verzorgde Puurix een eenmalige dieptereiniging. Vooraf hebben we samen afgesproken welke ruimtes en onderdelen aan de beurt kwamen.",
+      "In een woning in Barneveld verzorgde Puurix een eenmalige dieptereiniging van keuken, badkamer en sanitair. Vooraf hebben we samen afgesproken welke ruimtes en onderdelen aan de beurt kwamen. Op de foto's ziet u een deel van het resultaat: vette, roestige keukengrepen en kastdeuren weer schoon, en een frisse wastafel in de badkamer.",
     werkzaamheden: [
       "Keuken: werkbladen, kastjes en apparatuur aan de buitenkant",
       "Badkamer en toilet: sanitair, tegels en voegen",
@@ -74,6 +80,22 @@ export const projecten: Project[] = [
       tekst: "Heldere communicatie en de dieptereiniging supergoed gegaan.",
       naam: "Minerva",
       rol: "Particulier, Barneveld",
+    },
+    zakelijk: {
+      kop: "Dieptereiniging voor bedrijven in Barneveld en omgeving",
+      tekst: [
+        "Dezelfde grondige aanpak zetten we in voor zakelijke opdrachtgevers. Denk aan een eindschoonmaak of opleveringsschoonmaak bij een huurderswissel, het grondig reinigen van vakantiewoningen en groepsaccommodaties tussen twee seizoenen, of een periodieke dieptereiniging van keukens, pantry's en sanitair in kantoren en praktijken.",
+        "Wij werken vanuit Barneveld in de hele Gelderse Vallei en op de Veluwe: in Barneveld, Voorthuizen, Lunteren, Ede, Nijkerk en Amersfoort. Na een kennismaking op locatie ontvangt u een helder schoonmaakplan met een offerte op maat.",
+      ],
+      links: [
+        { label: "Opleveringsschoonmaak Barneveld", href: "/opleveringsschoonmaak/barneveld" },
+        { label: "Vakantieparken & short-stay Barneveld", href: "/short-stay/barneveld" },
+        { label: "Kantoorschoonmaak Barneveld", href: "/kantoorschoonmaak/barneveld" },
+        { label: "Schoonmaakbedrijf Ede", href: "/schoonmaakbedrijf/ede" },
+        { label: "Schoonmaakbedrijf Nijkerk", href: "/schoonmaakbedrijf/nijkerk" },
+        { label: "Schoonmaakbedrijf Lunteren", href: "/schoonmaakbedrijf/lunteren" },
+        { label: "Schoonmaakbedrijf Amersfoort", href: "/schoonmaakbedrijf/amersfoort" },
+      ],
     },
     kerngebied: true,
   },

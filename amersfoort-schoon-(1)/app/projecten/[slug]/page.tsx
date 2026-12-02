@@ -160,6 +160,31 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
+      {/* ZAKELIJK: dezelfde dienst voor bedrijven, met plaats- en dienstlinks */}
+      {project.zakelijk && (
+        <section className="border-t border-[#DDD9CC] bg-white py-16 sm:py-20">
+          <div className="container mx-auto max-w-[1100px] px-6 sm:px-8">
+            <h2 className="max-w-3xl text-3xl font-medium sm:text-4xl">{project.zakelijk.kop}</h2>
+            {project.zakelijk.tekst.map((alinea) => (
+              <p key={alinea.slice(0, 40)} className="mt-5 max-w-3xl text-base leading-7 text-stone-600">
+                {alinea}
+              </p>
+            ))}
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              {project.zakelijk.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <QuoteCalculator defaultType={project.formulierType} />
       <Footer />
       <StickyContact />
