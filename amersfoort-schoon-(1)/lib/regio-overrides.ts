@@ -81,7 +81,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
       "Schoonmaakbedrijf in Barneveld voor bedrijfspanden op De Harselaar, kantoren, hotels, vakantieparken, horeca en scholen. Vast team, offerte op maat.",
     h1Prefix: "Zakelijk schoonmaakbedrijf in",
     intro:
-      "Puurix is gevestigd in Barneveld en verzorgt schoonmaak voor bedrijven in de gemeente: van kantoren en bedrijfspanden op De Harselaar en De Briellaerd tot hotels en vakantieparken rond Voorthuizen en Garderen. U krijgt een vast team en vooraf duidelijke afspraken.",
+      "Puurix is gevestigd in Barneveld en verzorgt schoonmaak voor bedrijven in de gemeente: van kantoren en bedrijfspanden op De Harselaar en De Briellaerd tot hotels en vakantieparken rond Voorthuizen en Garderen. U krijgt een vast team, periodieke schoonmaak op vaste dagen en vooraf duidelijke afspraken.",
     trustPoints,
     cardSections: [
       {
@@ -111,8 +111,8 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
             href: "/kennisbank/horeca-en-scholen-schoonmaak",
           },
           {
-            title: "Glazenwassen",
-            body: "Ramen, glazen entrees en etalages van bedrijfspanden in Barneveld, op een vaste frequentie.",
+            title: "Zakelijke glazenwasser",
+            body: "Als zakelijke glazenwasser in Barneveld wassen we ramen, glazen entrees en etalages van bedrijfspanden, op een vaste frequentie.",
             href: "/glazenwassen",
           },
           {
@@ -151,6 +151,11 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
         question: "Werken jullie ook op bedrijventerrein De Harselaar?",
         answer:
           "Ja. Voor bedrijfspanden op Harselaar-Oost en Harselaar-Zuid verzorgen we de schoonmaak van kantoren, kantines, sanitair en entree, op tijden die passen bij uw werkdag.",
+      },
+      {
+        question: "Verzorgen jullie periodieke schoonmaak voor bedrijven in Barneveld?",
+        answer:
+          "Ja. De meeste zakelijke klanten kiezen voor periodieke schoonmaak: wekelijks of meerdere keren per week, op vaste dagen en met een vast team. Zoekt u een schoonmaak- of poetsbedrijf voor uw kantoor of bedrijfspand in Barneveld, dan stemmen we de frequentie af op het gebruik van elke ruimte.",
       },
       {
         question: "Voor welke soorten bedrijven werkt Puurix in Barneveld?",
