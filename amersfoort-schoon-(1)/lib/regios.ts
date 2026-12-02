@@ -1,6 +1,5 @@
 export type RegioCluster =
   | "Amersfoort, Barneveld & Gelderse Vallei"
-  | "Dordrecht, Drechtsteden & Zuid-Holland Zuid"
   | "Breda, Oosterhout & Noord-Brabant";
 
 export type RegioInfo = {
@@ -155,115 +154,7 @@ export const regioData: Record<string, RegioInfo> = {
   },
 
   // ============================================================================
-  // CLUSTER 2: DORDRECHT, DRECHTSTEDEN & ZUID-HOLLAND ZUID
-  // ============================================================================
-  dordrecht: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Zwijndrecht", "Papendrecht", "Sliedrecht", "Dubbeldam"],
-    bedrijventerreinen: "Dordtse Kil I t/m IV, Amstelwijck, Leerpark, Krabbepolder en De Staart",
-    b2bFocus: "hoofdkantoren, maritieme en logistieke dienstverleners, hotels, zorgpraktijken en bouwopleveringen",
-    highlight:
-      "Van representatieve kantoorpanden op Amstelwijck en het Leerpark tot grootschalige bedrijventerreinen zoals Dordtse Kil I t/m IV en Krabbepolder: wij zijn uw vaste B2B-schoonmaakpartner in Dordrecht.",
-  },
-  zwijndrecht: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Dordrecht", "Hendrik-Ido-Ambacht", "Heerjansdam", "Barendrecht"],
-    bedrijventerreinen: "Groote Lindt, Bakestein en De Geer",
-    b2bFocus: "kantoorpanden langs de A16, handelsbedrijven, scheepvaartkantoren en bouwopleveringen",
-    highlight:
-      "Direct aan de A16 en de Oude Maas verzorgen wij de periodieke kantoorschoonmaak, praktijkschoonmaak en opleveringsschoonmaak op onder meer Groote Lindt en Bakestein.",
-  },
-  papendrecht: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Dordrecht", "Sliedrecht", "Alblasserdam", "Oud-Alblas"],
-    bedrijventerreinen: "Oosteind, Nieuwland en Burgemeester Keijzerweg",
-    b2bFocus: "technologische en maritieme kantoren, zakelijke dienstverlening en medische praktijken",
-    highlight:
-      "Voor de hoogwaardige technologische, maritieme en zakelijke dienstverleners op onder meer Oosteind en Nieuwland in Papendrecht leveren wij stipte kantoor- en bedrijfsschoonmaak.",
-  },
-  sliedrecht: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Papendrecht", "Hardinxveld-Giessendam", "Wijngaarden"],
-    bedrijventerreinen: "Stationspark, Nijverwaard, Kerkerak en Noord-Oost Kwadrant",
-    b2bFocus: "kantoorvilla's op het Stationspark, maritieme hoofdkantoren, meubelboulevard en MKB",
-    highlight:
-      "Met een grote dichtheid aan kantoorvilla's op het Stationspark en bedrijfspanden op Nijverwaard houden wij zakelijk Sliedrecht dagelijks en wekelijks brandschoon.",
-  },
-  "hendrik-ido-ambacht": {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Zwijndrecht", "Ridderkerk", "Alblasserdam"],
-    bedrijventerreinen: "Ambachtsezoom en Antoniapolder",
-    b2bFocus: "nieuwbouw bedrijfspanden op Ambachtsezoom, kantoren, VvE's en zorgpraktijken",
-    highlight:
-      "Van het duurzame bedrijvenpark Ambachtsezoom langs de A16 tot Antoniapolder en lokale praktijken: wij verzorgen vlekkeloze zakelijke schoonmaak in Hendrik-Ido-Ambacht.",
-  },
-  alblasserdam: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Papendrecht", "Hendrik-Ido-Ambacht", "Kinderdijk", "Oud-Alblas"],
-    bedrijventerreinen: "Nieuwland Parc, Vinkenwaard en Hoogendijk",
-    b2bFocus: "bedrijfspanden op Nieuwland Parc, maritieme sector, hotels en kantoren",
-    highlight:
-      "Zowel op bedrijventerrein Nieuwland Parc en Vinkenwaard als bij zakelijke en hospitality-locaties in Alblasserdam zorgen wij voor betrouwbaar periodiek onderhoud.",
-  },
-  "hardinxveld-giessendam": {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Sliedrecht", "Gorinchem", "Boven-Hardinxveld", "Giessendam"],
-    bedrijventerreinen: "Nieuweweg, Peulen en De Schrank",
-    b2bFocus: "bouw- en aannemersbedrijven, maritieme kantoren en opleveringsschoonmaak",
-    highlight:
-      "Voor de sterke bouw-, infra- en maritieme sector op bedrijventerreinen Peulen en Nieuweweg in Hardinxveld-Giessendam leveren wij zowel vaste kantoorschoonmaak als snelle bouwopleveringen.",
-  },
-  gorinchem: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Schelluinen", "Arkel", "Dalem", "Sleeuwijk", "Vuren"],
-    bedrijventerreinen: "Papland, Avelingen-West & Oost en Oost I & II",
-    b2bFocus: "grootschalige kantoren op Papland en Avelingen, congres- en hotellocaties en nieuwbouw",
-    highlight:
-      "Op het knooppunt van de A15 en A27 ontzorgen wij kantoren, bedrijven, hotels en nieuwbouwprojecten op onder andere Papland, Avelingen en Oost I & II in Gorinchem.",
-  },
-  ridderkerk: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Barendrecht", "Hendrik-Ido-Ambacht", "Bolnes", "Rijsoord"],
-    bedrijventerreinen: "Donkersloot, Cornelisland en Nieuw-Reijerwaard",
-    b2bFocus: "logistieke hoofdkantoren, AGF-handelsbedrijven en MKB-kantoren",
-    highlight:
-      "Centraal tussen Rotterdam en Dordrecht bedienen wij kantoren en bedrijfspanden op onder meer Donkersloot, Cornelisland en Nieuw-Reijerwaard in Ridderkerk.",
-  },
-  barendrecht: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Ridderkerk", "Zwijndrecht", "Heerjansdam"],
-    bedrijventerreinen: "Vaanpark, Dierenstein, Bijdorp en Cornelisland",
-    b2bFocus: "moderne kantoorpanden op Vaanpark, handelsbedrijven en medische praktijken",
-    highlight:
-      "Van de representatieve kantoorpanden op Vaanpark langs de A29 tot bedrijven op Dierenstein en Bijdorp: Puurix staat garant voor een verzorgde werkomgeving in Barendrecht.",
-  },
-  "hoeksche-waard": {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Oud-Beijerland", "Numansdorp", "Strijen", "'s-Gravendeel", "Puttershoek", "Mijnsheerenland"],
-    bedrijventerreinen: "De Bosschen (Oud-Beijerland), Middelsluis (Numansdorp) en Boonsweg (Heinenoord)",
-    b2bFocus: "MKB-kantoren, bedrijfspanden, praktijken en bouwopleveringen in de gehele gemeente Hoeksche Waard",
-    highlight:
-      "Van bedrijventerrein De Bosschen in Oud-Beijerland en Boonsweg in Heinenoord tot kantoren in Numansdorp en Strijen: wij bedienen het bedrijfsleven in de gehele Hoeksche Waard.",
-  },
-  molenlanden: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Groot-Ammers", "Giessenburg", "Arkel", "Nieuw-Lekkerland", "Bleskensgraaf", "Meerkerk"],
-    bedrijventerreinen: "Gelkenes (Groot-Ammers), Transportweg (Meerkerk) en Planetenlaan (Nieuw-Lekkerland)",
-    b2bFocus: "regionale bedrijfspanden, kantoren en logistieke locaties langs de A27 en Lek",
-    highlight:
-      "In de gemeente Molenlanden verzorgen wij de vaste kantoorschoonmaak en opleveringsschoonmaak voor ondernemers in onder meer Groot-Ammers, Meerkerk, Giessenburg en Nieuw-Lekkerland.",
-  },
-  altena: {
-    cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid",
-    omgeving: ["Werkendam", "Woudrichem", "Sleeuwijk", "Almkerk", "Hank", "Nieuwendijk", "Genderen"],
-    bedrijventerreinen: "Beatrixhaven en Bruine Kilhaven (Werkendam), Doornhoek (Almkerk) en Rijksweg (Nieuwendijk)",
-    b2bFocus: "maritieme bedrijven in Werkendam, MKB-kantoren langs de A27 en recreatie bij de Biesbosch",
-    highlight:
-      "Als directe schakel tussen Brabant en Dordrecht zijn wij dagelijks actief op de bedrijventerreinen in Werkendam, Sleeuwijk, Almkerk, Woudrichem en Hank.",
-  },
-
-  // ============================================================================
-  // CLUSTER 3: BREDA, OOSTERHOUT & NOORD-BRABANT
+  // CLUSTER 2: BREDA, OOSTERHOUT & NOORD-BRABANT
   // ============================================================================
   breda: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
@@ -390,9 +281,6 @@ const CITY_OVERRIDES: Record<string, string> = {
   "gilze-en-rijen": "Gilze en Rijen",
   "loon-op-zand": "Loon op Zand",
   "s-hertogenbosch": "'s-Hertogenbosch",
-  "hendrik-ido-ambacht": "Hendrik-Ido-Ambacht",
-  "hardinxveld-giessendam": "Hardinxveld-Giessendam",
-  "hoeksche-waard": "Hoeksche Waard",
 };
 
 export function parseRegioSlug(slug: string): string {
@@ -416,7 +304,15 @@ export function getClusterCities(cluster: RegioCluster, excludeSlug?: string): s
     .map(([slug]) => slug);
 }
 
-/** Plaatsen die ook de vier dienstpagina's hebben (/kantoorschoonmaak/[plaats] enz.). */
+/**
+ * Plaatsen waar Puurix niet meer werkt (regio Dordrecht / Drechtsteden, verwijderd dec 2026).
+ * Hun oude pagina's sturen permanent naar /werkgebied (middleware.ts).
+ */
+export const REMOVED_TOWNS: readonly string[] = [
+  "dordrecht", "zwijndrecht", "papendrecht", "sliedrecht", "hendrik-ido-ambacht", "alblasserdam",
+  "hardinxveld-giessendam", "gorinchem", "ridderkerk", "barendrecht", "hoeksche-waard", "molenlanden", "altena",
+];
+
 /**
  * Alleen deze plaatsen hebben eigen dienstpagina's (/kantoorschoonmaak/{plaats},
  * /medische-schoonmaak/{plaats}, /opleveringsschoonmaak/{plaats}, /short-stay/{plaats}),

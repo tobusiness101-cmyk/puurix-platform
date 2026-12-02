@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // pagina's gewijzigd waren. Zonder lastModified beslist Google zelf.
   const lastModified = undefined;
 
-  // Alle actieve steden/regio's uit lib/regios.ts (inclusief Amersfoort/Barneveld e.o. & Dordrecht/Drechtsteden)
+  // Alle actieve steden/regio's uit lib/regios.ts (Amersfoort/Barneveld e.o. en Noord-Brabant)
   const regios = Object.keys(regioData);
 
   // Diensten landingspagina's

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Puurix Schoonmaakbedrijf | Premium Schoonmaakdiensten",
     description:
-      "Professionele schoonmaak voor bedrijven en instellingen in de Gelderse Vallei, regio Amersfoort, Drechtsteden en Noord-Brabant. Vraag vrijblijvend een offerte aan.",
+      "Professionele schoonmaak voor bedrijven en instellingen in de Gelderse Vallei, regio Amersfoort en Noord-Brabant. Vraag vrijblijvend een offerte aan.",
     siteName: "Puurix Schoonmaakbedrijf",
     locale: "nl_NL",
     type: "website",

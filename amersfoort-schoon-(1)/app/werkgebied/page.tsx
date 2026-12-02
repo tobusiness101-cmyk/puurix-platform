@@ -32,7 +32,6 @@ function slugsVoorCluster(cluster: RegioCluster): string[] {
 export default function WerkgebiedPage() {
   const groups: Array<{ cluster: RegioCluster; heading: string }> = [
     { cluster: "Amersfoort, Barneveld & Gelderse Vallei", heading: "Barneveld en omgeving (ongeveer 25 km)" },
-    { cluster: "Dordrecht, Drechtsteden & Zuid-Holland Zuid", heading: "Drechtsteden en Zuid-Holland Zuid" },
     { cluster: "Breda, Oosterhout & Noord-Brabant", heading: "Breda, Oosterhout en Noord-Brabant" },
   ];
 
