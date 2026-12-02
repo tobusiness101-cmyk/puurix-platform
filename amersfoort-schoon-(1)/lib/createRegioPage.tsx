@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, MapPin, Building2 } from "lucide-react";
-import { formatCityName, getNearbyCities, getRegioInfo, getServiceRegioSlugs, hasServicePages } from "@/lib/regios";
+import { formatCityName, getNearbyCities, getRegioInfo, hasServicePage, regioData } from "@/lib/regios";
 import { getService } from "@/lib/seo-services";
 import { constructMetadata, fitDescription, fitTitle } from "@/lib/seo";
 import { company } from "@/lib/company";
@@ -58,11 +58,13 @@ export function createRegioPage({
   extraFaqs,
 }: RegioPageConfig) {
   const hub = hubHref ?? `/${basePath}`;
-  const isPage = (slug: string) => hasServicePages(slug) && (!regios || regios.includes(slug));
-  const serviceExists = (path: string, slug: string) => path !== "horeca-schoonmaak" || hasHorecaPage(slug);
+  const isPage = (slug: string) =>
+    regios ? Boolean(regioData[slug]) && regios.includes(slug) : hasServicePage(basePath, slug);
+  const serviceExists = (path: string, slug: string) =>
+    path === "horeca-schoonmaak" ? hasHorecaPage(slug) : hasServicePage(path, slug);
 
   function generateStaticParams() {
-    return getServiceRegioSlugs()
+    return Object.keys(regioData)
       .filter(isPage)
       .map((regio) => ({ regio }));
   }

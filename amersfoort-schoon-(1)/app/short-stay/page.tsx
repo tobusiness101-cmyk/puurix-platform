@@ -4,7 +4,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { Star, Clock, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { formatCityName, getClusterCities, hasServicePages } from "@/lib/regios";
+import { formatCityName, getClusterCities, hasServicePage } from "@/lib/regios";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { company } from "@/lib/company";
@@ -82,7 +82,7 @@ const jsonLd = {
 
 export default function ShortStaySchoonmaakPage() {
   // Alleen het kerngebied rond Barneveld; alle plaatsen staan op /werkgebied.
-  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").filter(hasServicePages);
+  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").filter((s) => hasServicePage("short-stay", s));
 
   return (
     <div className="min-h-screen bg-[#F5F3EE]">

@@ -52,9 +52,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // 3. Verrijkte B2B Dienst + Regio combinaties (/[dienst]/[regio])
-  // Plaatsen met hubOnly (bijv. Lunteren) hebben alleen een overzichtspagina.
+  // Alleen plaatsen met een eigen pagina voor die dienst (SERVICE_PAGES in lib/regios.ts).
   const dienstRegioUrls: MetadataRoute.Sitemap = dienstPaginas.flatMap((dienst) =>
-    getServiceRegioSlugs().map((regio) => ({
+    getServiceRegioSlugs(dienst).map((regio) => ({
       url: `${baseUrl}/${dienst}/${regio}`,
       lastModified,
       priority: 0.8,

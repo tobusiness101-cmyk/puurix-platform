@@ -4,7 +4,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { Clock, ClipboardList, Users, CheckCircle2, ArrowRight, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { formatCityName, getClusterCities, hasServicePages } from "@/lib/regios";
+import { formatCityName, getClusterCities, hasServicePage } from "@/lib/regios";
 import { QuoteCalculator } from "@/components/QuoteCalculator";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { company } from "@/lib/company";
@@ -90,7 +90,8 @@ const jsonLd = {
 
 export default function KantoorSchoonmaakPage() {
   // Kerngebied rond Barneveld; de volledige lijst staat op /werkgebied.
-  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").filter(hasServicePages);
+  const regioSlugs = getClusterCities("Amersfoort, Barneveld & Gelderse Vallei").filter((s) => hasServicePage("kantoorschoonmaak", s));
+  const brabantSlugs = getClusterCities("Breda, Oosterhout & Noord-Brabant").filter((s) => hasServicePage("kantoorschoonmaak", s));
 
   return (
     <div className="min-h-screen bg-[#F5F3EE]">
@@ -264,6 +265,23 @@ export default function KantoorSchoonmaakPage() {
               </Link>
             ))}
           </div>
+
+          {brabantSlugs.length > 0 && (
+            <>
+              <h3 className="mt-12 text-2xl font-medium text-primary mb-3">Kantoorschoonmaak in regio Breda en Oosterhout</h3>
+              <div className="flex flex-wrap gap-2.5">
+                {brabantSlugs.map((slug) => (
+                  <Link
+                    key={slug}
+                    href={`/kantoorschoonmaak/${slug}`}
+                    className="border border-[#DDD9CC] bg-[#F5F3EE] px-4 py-2 text-xs sm:text-sm font-semibold text-ink hover:border-accent hover:text-accent transition-colors"
+                  >
+                    Kantoorschoonmaak {formatCityName(slug)}
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 

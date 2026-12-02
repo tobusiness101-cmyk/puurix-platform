@@ -891,7 +891,342 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
     ],
   },
 
+  // ==========================================================================
+  // KANTOORSCHOONMAAK REGIO BREDA EN OOSTERHOUT
+  // Alleen controleerbare feiten (bestemmingsplannen, gemeentelijke stukken,
+  // Omroep Brabant), opgezocht in dec 2026. Geen klanten of claims die we niet
+  // kunnen onderbouwen; de projecten in Oosterhout en Breda zijn echte opdrachten.
+  // ==========================================================================
+  ...brabantKantoor({
+    slug: "oosterhout",
+    city: "Oosterhout",
+    intro:
+      "Kantoorschoonmaak in Oosterhout, van kantorenpark Hoevestein tot de kantoren bij bedrijven op Weststad, Vijf Eiken en Everdenberg. Een vast team, schoonmaak buiten werktijd en een offerte op maat.",
+    b2bFocus: "kantoren op Hoevestein en Europark en kantoren bij bedrijfspanden op Weststad-Statendam, Vijf Eiken en Everdenberg",
+    heading: "Hoevestein, Europark en de bedrijventerreinen langs de A27",
+    localIntro:
+      "In Oosterhout werkt een groot deel van de mensen op een bedrijventerrein of kantorenpark: volgens de gemeente meer dan vier op de tien banen. Naast kantorenpark Hoevestein en Europark gaat het om Weststad-Statendam in het noordwesten, Vijf Eiken langs de A27 en Everdenberg aan de zuidoostkant.",
+    cards: [
+      {
+        title: "Kantoren op Hoevestein en Europark",
+        body: "Werkplekken, vergaderruimtes, pantry en sanitair, op vaste dagen en buiten kantoortijd waar dat nodig is.",
+      },
+      {
+        title: "Kantoren bij bedrijfspanden",
+        body: "Op Weststad, Vijf Eiken en Everdenberg zitten kantoren vaak naast een hal of werkplaats. We maken kantoor, kantine, kleedruimte en sanitair schoon.",
+      },
+      {
+        title: "Project: dieptereiniging kantoor in Oosterhout",
+        body: "Een zwaar vervuild kantoorpand van 800 m² hebben we in één weekend schoongemaakt en klaargemaakt voor de nieuwe huurder.",
+        href: "/projecten/kantoor-dieptereiniging-oosterhout",
+      },
+    ],
+    faq: {
+      question: "Kunnen jullie een kantoor in Oosterhout opleveren voor een nieuwe huurder?",
+      answer:
+        "Ja. Zo hebben we in Oosterhout een kantoorpand van 800 m² in één weekend schoongemaakt voor een nieuwe huurder. Daarna kan de vaste kantoorschoonmaak direct starten.",
+    },
+  }),
+  ...brabantKantoor({
+    slug: "breda",
+    city: "Breda",
+    intro:
+      "Kantoorschoonmaak in Breda, in het centrum, op Rithmeesterpark en bij bedrijven op Emer, Steenakker en Hoogeind. Een vast team, schoonmaak buiten werktijd en een offerte op maat.",
+    b2bFocus: "kantoren in het centrum en op Rithmeesterpark, en kantoren bij bedrijfspanden op Emer, Steenakker, Hoogeind en De Krogten",
+    heading: "Van het centrum en Rithmeesterpark tot Emer en Steenakker",
+    localIntro:
+      "Breda heeft een grote kantorenmarkt: volgens de gemeente zo'n 860.000 m² kantoorruimte (2022). Nieuwe kantoren komen vooral in het centrum en op Rithmeesterpark. Daarnaast zitten veel kantoren bij bedrijven op terreinen als Emer, Steenakker, Hoogeind en De Krogten.",
+    cards: [
+      {
+        title: "Kantoren in het centrum en op Rithmeesterpark",
+        body: "Werkplekken, vergaderruimtes, ontvangst, pantry en sanitair, vóór of na kantoortijd.",
+      },
+      {
+        title: "Kantoren bij bedrijfspanden",
+        body: "Op Emer, Steenakker, Hoogeind en De Krogten: kantoor, kantine en sanitair naast de hal of werkplaats. Ook bij logistieke bedrijven op Hazeldonk.",
+      },
+      {
+        title: "Project: oplevering na verbouwing in Breda",
+        body: "Na een intensieve verbouwing hebben we een locatie in Breda stofvrij opgeleverd, binnen een strakke deadline.",
+        href: "/projecten/bouwoplevering-breda",
+      },
+    ],
+    faq: {
+      question: "Kunnen jullie na een verbouwing eerst opleveren en daarna vast schoonmaken?",
+      answer:
+        "Ja. In Breda hebben we na een verbouwing een locatie stofvrij opgeleverd. Daarna kan de vaste kantoorschoonmaak starten met hetzelfde team.",
+    },
+  }),
+  ...brabantKantoor({
+    slug: "teteringen",
+    city: "Teteringen",
+    intro:
+      "Kantoorschoonmaak in Teteringen, aan de noordoostkant van Breda: voor kantoren langs de Oosterhoutseweg en in het dorp. Een vast team en schoonmaak buiten werktijd.",
+    b2bFocus: "kantoren langs de Oosterhoutseweg en zakelijke dienstverleners en praktijken in het dorp",
+    heading: "Tussen Breda en Oosterhout",
+    localIntro:
+      "Teteringen is sinds 1997 een dorpswijk van Breda en ligt aan de weg naar Oosterhout. Kantoren zitten hier vooral langs de Oosterhoutseweg en verspreid in het dorp, vaak kleinere panden van zakelijke dienstverleners.",
+    cards: [
+      {
+        title: "Kleinere kantoren",
+        body: "Een vast schema, bijvoorbeeld één of twee keer per week, ook voor een kantoor met een paar werkplekken.",
+      },
+      {
+        title: "Praktijken",
+        body: "Wachtruimte, behandelkamer en sanitair met vaste werkinstructies, rond uw spreekuren.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "dongen",
+    city: "Dongen",
+    intro:
+      "Kantoorschoonmaak in Dongen, voor kantoren bij bedrijven op Tichelrijt en De Wildert en in het centrum. Een vast team, schoonmaak buiten werktijd en een offerte op maat.",
+    b2bFocus: "kantoren bij bedrijfspanden op Tichelrijt en De Wildert en kantoren en praktijken in het centrum",
+    heading: "Tichelrijt, De Wildert en het centrum",
+    localIntro:
+      "Tichelrijt is een van de grootste bedrijventerreinen van Dongen: een gemengd terrein langs het Wilhelminakanaal, alleen Tichelrijt I al zo'n 85 hectare. De Wildert is kleinschaliger, met een paar grote bedrijven.",
+    cards: [
+      {
+        title: "Kantoren op Tichelrijt",
+        body: "Kantoor, kantine, kleedruimte en sanitair bij bedrijfspanden, op tijden die passen bij uw ploegen.",
+      },
+      {
+        title: "De Wildert",
+        body: "Kantoren en personeelsruimtes bij grotere bedrijven, met een vast schema per ruimte.",
+      },
+      {
+        title: "Centrum",
+        body: "Kantoren en praktijken in het centrum van Dongen, vóór of na openingstijd.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "geertruidenberg",
+    city: "Geertruidenberg",
+    intro:
+      "Kantoorschoonmaak in de gemeente Geertruidenberg, met bedrijventerrein Dombosch in Raamsdonksveer. Een vast team, schoonmaak buiten werktijd en een offerte op maat.",
+    b2bFocus: "kantoren bij bedrijfspanden op Dombosch in Raamsdonksveer en kantoren in Geertruidenberg en Raamsdonk",
+    heading: "Dombosch I en II in Raamsdonksveer",
+    localIntro:
+      "Dombosch I en II liggen aan de noordkant van Raamsdonksveer, tussen de A27, de Bergsche Maas en de Donge, vlak bij knooppunt Hooipolder (A27/A59). Met zo'n 165 hectare is het een van de grootste bedrijventerreinen in de regio.",
+    cards: [
+      {
+        title: "Kantoren op Dombosch",
+        body: "Kantoor, kantine en sanitair bij bedrijfspanden, gepland rond uw werktijden en ploegen.",
+      },
+      {
+        title: "Geertruidenberg en Raamsdonk",
+        body: "Kleinere kantoren en praktijken in de kernen, met een vast schema per week.",
+      },
+    ],
+    faq: {
+      question: "Werken jullie op Dombosch in Raamsdonksveer?",
+      answer: "Ja. Voor bedrijfspanden op Dombosch I en II verzorgen we de schoonmaak van kantoren, kantines en sanitair.",
+    },
+  }),
+  ...brabantKantoor({
+    slug: "drimmelen",
+    city: "Drimmelen",
+    intro:
+      "Kantoorschoonmaak in de gemeente Drimmelen, met de bedrijventerreinen Brieltjenspolder en Stuivezand in Made. Een vast team en schoonmaak buiten werktijd.",
+    b2bFocus: "kantoren bij bedrijfspanden op Brieltjenspolder en Stuivezand in Made en kantoren in Made en Terheijden",
+    heading: "Brieltjenspolder en Stuivezand in Made",
+    localIntro:
+      "De meeste bedrijven in de gemeente Drimmelen zitten in Made. Brieltjenspolder ligt aan de zuidwestkant van Made langs de A59 (sinds 2000, zo'n 11 hectare); daarnaast is er bedrijventerrein Stuivezand in Made.",
+    cards: [
+      {
+        title: "Kantoren bij bedrijfspanden",
+        body: "Kantoor, kantine en sanitair op Brieltjenspolder en Stuivezand, op tijden die passen bij uw werkdag.",
+      },
+      {
+        title: "Made, Terheijden en de dorpen",
+        body: "Kleinere kantoren en praktijken in Made, Terheijden en de Zwaluwen, met een vast schema.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "tilburg",
+    city: "Tilburg",
+    intro:
+      "Kantoorschoonmaak in Tilburg, van de Spoorzone tot de kantoren bij bedrijven op Vossenberg, Kraaiven, Katsbogten en Loven. Een vast team en schoonmaak buiten werktijd.",
+    b2bFocus: "kantoren in de Spoorzone en kantoren bij bedrijfspanden op Vossenberg, Kraaiven, Katsbogten en Loven",
+    heading: "De Spoorzone en de bedrijventerreinen",
+    localIntro:
+      "Tilburg heeft veel grote bedrijventerreinen, waaronder Vossenberg, Kraaiven, Katsbogten en Loven. Loven en Vossenberg hebben een spoor- en containerterminal, en er zitten veel logistieke bedrijven. In de Spoorzone, het oude NS-terrein, zijn kantoren en bedrijfsruimtes ontwikkeld.",
+    cards: [
+      {
+        title: "Kantoren in de Spoorzone en het centrum",
+        body: "Werkplekken, vergaderruimtes, pantry en sanitair, vóór of na kantoortijd.",
+      },
+      {
+        title: "Kantoren bij logistiek en productie",
+        body: "Op Vossenberg, Loven, Kraaiven en Katsbogten: kantoor, kantine, kleedruimte en sanitair naast de hal, afgestemd op uw ploegen.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "etten-leur",
+    city: "Etten-Leur",
+    intro:
+      "Kantoorschoonmaak in Etten-Leur, met de kantoren bij bedrijven op Vosdonk langs de A58. Een vast team, schoonmaak buiten werktijd en een offerte op maat.",
+    b2bFocus: "kantoren bij bedrijfspanden op Vosdonk en kantoren en praktijken in het centrum",
+    heading: "Vosdonk aan de A58",
+    localIntro:
+      "Vosdonk ligt aan de westkant van Etten-Leur, direct aan de A58 (afrit 19), en is bruto zo'n 350 hectare groot. Op Vosdonk-Noord, het voormalige Fri-Jado-terrein, komen nieuwe bedrijfskavels bij.",
+    cards: [
+      {
+        title: "Kantoren op Vosdonk",
+        body: "Kantoor, kantine, kleedruimte en sanitair bij bedrijfspanden, op tijden die passen bij uw werkdag.",
+      },
+      {
+        title: "Centrum",
+        body: "Kantoren en praktijken in het centrum van Etten-Leur, vóór of na openingstijd.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "waalwijk",
+    city: "Waalwijk",
+    intro:
+      "Kantoorschoonmaak in Waalwijk, voor kantoren bij bedrijven op Haven en Zanddonk. Een vast team, schoonmaak buiten werktijd en een offerte op maat.",
+    b2bFocus: "kantoren bij logistieke en andere bedrijven op Haven en Zanddonk en kantoren in het centrum",
+    heading: "Haven en Zanddonk",
+    localIntro:
+      "Het bedrijventerrein Haven is uitgegroeid tot een logistiek centrum met een regionale functie; op Haven 8 is ruimte voor grootschalige logistiek. Zanddonk ligt bij de N261, met snelle aansluiting op de A59.",
+    cards: [
+      {
+        title: "Kantoren bij logistieke bedrijven",
+        body: "Kantoor, chauffeursruimte, kantine en sanitair op Haven, afgestemd op ploegen en venstertijden.",
+      },
+      {
+        title: "Zanddonk en het centrum",
+        body: "Kantoren en bedrijfspanden op Zanddonk en kantoren in het centrum van Waalwijk, met een vast schema.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "kaatsheuvel",
+    city: "Kaatsheuvel",
+    intro:
+      "Kantoorschoonmaak in Kaatsheuvel, voor kantoren bij bedrijven op Bedrijvenpark Kaatsheuvel en in het dorp. Een vast team en schoonmaak buiten werktijd.",
+    b2bFocus: "kantoren bij bedrijfspanden op Bedrijvenpark Kaatsheuvel (voorheen De Kets) en kantoren in het dorp",
+    heading: "Bedrijvenpark Kaatsheuvel",
+    localIntro:
+      "Bedrijvenpark Kaatsheuvel, vroeger bedrijventerrein De Kets, ligt aan de noordkant van het dorp en grenst aan bedrijventerrein Berkhaag in Sprang-Capelle.",
+    cards: [
+      {
+        title: "Kantoren op het bedrijvenpark",
+        body: "Kantoor, kantine en sanitair bij bedrijfspanden, gepland rond uw werktijden.",
+      },
+      {
+        title: "Kantoren en praktijken in het dorp",
+        body: "Kleinere kantoren en praktijken in Kaatsheuvel, met een vast schema per week.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "loon-op-zand",
+    city: "Loon op Zand",
+    intro:
+      "Kantoorschoonmaak in Loon op Zand, voor kantoren bij bedrijven op De Hoogt en in het dorp. Een vast team en schoonmaak buiten werktijd.",
+    b2bFocus: "kantoren bij bedrijfspanden op De Hoogt en kleinere kantoren en praktijken in het dorp",
+    heading: "De Hoogt en het dorp",
+    localIntro:
+      "In Loon op Zand zitten de meeste bedrijfspanden op bedrijventerrein De Hoogt. Het dorp ligt aan de rand van Nationaal Park De Loonse en Drunense Duinen; kantoren zijn hier vaak kleiner.",
+    cards: [
+      {
+        title: "Kantoren op De Hoogt",
+        body: "Kantoor, kantine en sanitair bij bedrijfspanden, op tijden die passen bij uw werkdag.",
+      },
+      {
+        title: "Kleinere kantoren en praktijken",
+        body: "Een vast schema, bijvoorbeeld één of twee keer per week, ook voor een paar werkplekken.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "gilze-en-rijen",
+    city: "Gilze en Rijen",
+    intro:
+      "Kantoorschoonmaak in Gilze en Rijen, op De Haansberg in Rijen, Broekakkers in Gilze en Midden-Brabant Poort langs de A58. Een vast team en schoonmaak buiten werktijd.",
+    b2bFocus: "kantoren bij bedrijfspanden op De Haansberg, Broekakkers en Midden-Brabant Poort",
+    heading: "De Haansberg, Broekakkers en Midden-Brabant Poort",
+    localIntro:
+      "Op De Haansberg in Rijen zitten op het voormalige Ericsson-terrein verschillende bedrijven uit de luchtvaartsector. Broekakkers ligt aan de noordoostkant van Gilze, langs de N260. Midden-Brabant Poort is het nieuwste terrein, langs de A58 tussen Breda en Tilburg.",
+    cards: [
+      {
+        title: "Kantoren op De Haansberg",
+        body: "Kantoren, vergaderruimtes, kantine en sanitair bij bedrijven in Rijen, buiten werktijd waar nodig.",
+      },
+      {
+        title: "Broekakkers en Midden-Brabant Poort",
+        body: "Kantoor, kantine en sanitair bij bedrijfspanden in Gilze en langs de A58, met een vast schema.",
+      },
+    ],
+  }),
+  ...brabantKantoor({
+    slug: "alphen-chaam",
+    city: "Alphen-Chaam",
+    intro:
+      "Kantoorschoonmaak in Alphen-Chaam, voor kantoren bij bedrijven op Baarleseweg-Noord in Chaam en in de dorpen. Een vast team en een vast schema.",
+    b2bFocus: "kantoren bij bedrijfspanden op Baarleseweg-Noord in Chaam en kleinere kantoren en praktijken in Alphen en Chaam",
+    heading: "Baarleseweg-Noord en de dorpen",
+    localIntro:
+      "Alphen-Chaam is een landelijke gemeente. Bedrijventerrein Baarleseweg-Noord in Chaam is met zo'n 4,6 hectare klein; de meeste kantoren zijn kleinere panden in Alphen, Chaam en Galder.",
+    cards: [
+      {
+        title: "Kleinere kantoren en praktijken",
+        body: "Een vast schema, bijvoorbeeld één keer per week, met duidelijke afspraken over wat er per bezoek gebeurt.",
+      },
+      {
+        title: "Bedrijfspanden op Baarleseweg-Noord",
+        body: "Kantoor, kantine en sanitair bij bedrijfspanden in Chaam.",
+      },
+    ],
+  }),
 };
+
+type BrabantKantoorInput = {
+  slug: string;
+  city: string;
+  intro: string;
+  b2bFocus: string;
+  heading: string;
+  localIntro: string;
+  cards: RegioCard[];
+  faq?: { question: string; answer: string };
+};
+
+/** Eerste volledige zin van de intro; is die kort, dan met een korte belofte erachter (max. 160 tekens). */
+function brabantDescription(intro: string): string {
+  const first = intro.split(/(?<=\.)\s+/)[0];
+  const withPromise = `${first} Vast team en offerte op maat.`;
+  return withPromise.length <= 160 ? withPromise : first;
+}
+
+/** Kantoorschoonmaak-pagina voor een plaats in regio Breda/Oosterhout, op basis van gecontroleerde lokale feiten. */
+function brabantKantoor(o: BrabantKantoorInput): Record<string, RegioPageOverride> {
+  return {
+    [`kantoorschoonmaak:${o.slug}`]: {
+      title: `Kantoorschoonmaak ${o.city} | Vast team`,
+      description: brabantDescription(o.intro),
+      intro: o.intro,
+      b2bFocus: o.b2bFocus,
+      trustPoints,
+      cardSections: [
+        {
+          eyebrow: `Kantoorschoonmaak in ${o.city}`,
+          heading: o.heading,
+          intro: o.localIntro,
+          cards: o.cards,
+        },
+        werkwijze(o.city),
+      ],
+      extraFaqs: [kostenFaq(o.city), ...(o.faq ? [o.faq] : []), buitenWerktijdFaq],
+    },
+  };
+}
 
 export function getRegioOverride(basePath: string, regio: string): RegioPageOverride | undefined {
   return regioOverrides[`${basePath}:${regio}`];

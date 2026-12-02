@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/StickyContact";
 import { TrustMarquee } from "@/components/TrustMarquee";
 import { HowItWorks } from "@/components/HowItWorks";
-import { formatCityName, getNearbyCities, getRegioInfo, hasServicePages, regioData } from "@/lib/regios";
+import { formatCityName, getNearbyCities, getRegioInfo, hasServicePage, regioData } from "@/lib/regios";
 import { constructMetadata, fitDescription, fitTitle } from "@/lib/seo";
 import { company } from "@/lib/company";
 import { getRegioOverride } from "@/lib/regio-overrides";
@@ -49,8 +49,8 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
   const override = getRegioOverride("schoonmaakbedrijf", safeRegio);
   const faqs = override?.extraFaqs ?? [];
   const b2bFocus = override?.b2bFocus ?? info.b2bFocus;
-  const withServicePages = hasServicePages(safeRegio);
-  const serviceHref = (path: string) => (withServicePages ? `/${path}/${safeRegio}` : `/${path}`);
+  const has = (path: string) => hasServicePage(path, safeRegio);
+  const serviceHref = (path: string) => (has(path) ? `/${path}/${safeRegio}` : `/${path}`);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -145,7 +145,7 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
                 data-track="hub_hero_kantoorschoonmaak"
                 className="inline-flex min-h-14 items-center justify-center border border-[#F5F3EE]/70 px-7 text-sm font-bold text-[#F5F3EE] transition-colors hover:bg-[#F5F3EE] hover:text-accent"
               >
-                {withServicePages ? `Kantoorschoonmaak in ${city}` : "Kantoorschoonmaak"}
+                {has("kantoorschoonmaak") ? `Kantoorschoonmaak in ${city}` : "Kantoorschoonmaak"}
               </Link>
             </div>
           )}
@@ -219,10 +219,10 @@ export default function RegioPage({ params }: { params: { regio: string } }) {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              [withServicePages ? `Kantoorschoonmaak ${city}` : "Kantoorschoonmaak", serviceHref("kantoorschoonmaak")],
-              [withServicePages ? `Medische schoonmaak ${city}` : "Medische schoonmaak", serviceHref("medische-schoonmaak")],
-              [withServicePages ? `Opleveringsschoonmaak ${city}` : "Opleveringsschoonmaak", serviceHref("opleveringsschoonmaak")],
-              [withServicePages ? `Hotelschoonmaak ${city}` : "Hotelschoonmaak", serviceHref("short-stay")],
+              [has("kantoorschoonmaak") ? `Kantoorschoonmaak ${city}` : "Kantoorschoonmaak", serviceHref("kantoorschoonmaak")],
+              [has("medische-schoonmaak") ? `Medische schoonmaak ${city}` : "Medische schoonmaak", serviceHref("medische-schoonmaak")],
+              [has("opleveringsschoonmaak") ? `Opleveringsschoonmaak ${city}` : "Opleveringsschoonmaak", serviceHref("opleveringsschoonmaak")],
+              [has("short-stay") ? `Hotelschoonmaak ${city}` : "Hotelschoonmaak", serviceHref("short-stay")],
               ...(hasHorecaPage(safeRegio) ? [[`Horeca schoonmaak ${city}`, `/horeca-schoonmaak/${safeRegio}`]] : []),
               ["Glazenwassen", "/glazenwassen"],
               ["Gevelreiniging", "/gevelreiniging"],

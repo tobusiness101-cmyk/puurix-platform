@@ -159,106 +159,106 @@ export const regioData: Record<string, RegioInfo> = {
   breda: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Ginneken", "Prinsenbeek", "Bavel", "Ulvenhout", "Teteringen"],
-    bedrijventerreinen: "Hazeldonk, Rithmeesterpark, Hoogeind, Steenakker en Emer",
+    bedrijventerreinen: "het centrum, Rithmeesterpark, Emer, Steenakker, Hoogeind en De Krogten",
     b2bFocus: "kantoorpanden, bedrijfsverzamelgebouwen, tandartspraktijken, hotels en bouwopleveringen",
     highlight:
-      "Van kantoorpanden rond het Chassé Park en Hoogeind tot bedrijventerreinen bij Hazeldonk en Steenakker: wij kennen Breda door en door en rijden dagelijks door de hele regio.",
+      "Van kantoren in het centrum en op Rithmeesterpark tot bedrijfspanden op Emer, Steenakker en Hoogeind, en logistiek op Hazeldonk aan de A16.",
   },
   oosterhout: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Dorst", "Den Hout", "Oosteind"],
-    bedrijventerreinen: "Hoevestein, Everdenberg, Weststad en Vijf Eiken",
-    b2bFocus: "kantorenpark Hoevestein, tandarts- en zorgpraktijken, MKB-panden en bouwopleveringen",
+    bedrijventerreinen: "Hoevestein, Europark, Weststad-Statendam, Vijf Eiken en Everdenberg",
+    b2bFocus: "kantorenpark Hoevestein, tandarts- en zorgpraktijken, mkb-panden en bouwopleveringen",
     highlight:
-      "Van kantorenpark Hoevestein bij de A27 tot bedrijventerrein Everdenberg en Weststad: wij onderhouden kantoor-, praktijk- en bedrijfspanden door heel Oosterhout.",
+      "Van kantorenpark Hoevestein en Europark tot Weststad-Statendam, Vijf Eiken langs de A27 en Everdenberg: in Oosterhout werken meer dan vier op de tien mensen op een bedrijventerrein of kantorenpark.",
   },
   tilburg: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Berkel-Enschot", "Udenhout", "Goirle"],
-    bedrijventerreinen: "Vossenberg, Kraaiven, Katsbogten, Loven en Spoorzone",
-    b2bFocus: "grootschalige kantoren, logistieke centra, medische praktijken en vastgoedopleveringen",
+    bedrijventerreinen: "Vossenberg, Kraaiven, Katsbogten, Loven en de Spoorzone",
+    b2bFocus: "kantoren, logistieke bedrijven, medische praktijken en vastgoedopleveringen",
     highlight:
-      "Van moderne kantoren in de Spoorzone tot bedrijventerreinen als Vossenberg, Katsbogten en Kraaiven: Tilburg is een van de grootste zakelijke knooppunten van Brabant waar wij dagelijks werken.",
+      "Van kantoren in de Spoorzone tot bedrijventerreinen als Vossenberg en Loven, met hun spoor- en containerterminal, en Kraaiven en Katsbogten.",
   },
   "etten-leur": {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Sprundel", "Rijsbergen", "Zundert", "Sint Willebrord"],
-    bedrijventerreinen: "Vosdonk en kantorenpark Parcstaete",
-    b2bFocus: "kantoorlocaties op Parcstaete, bedrijfspanden op Vosdonk en zorgpraktijken",
+    bedrijventerreinen: "Vosdonk",
+    b2bFocus: "kantoren en bedrijfspanden op Vosdonk en zorgpraktijken",
     highlight:
-      "Van kantorenlocatie Parcstaete tot bedrijventerrein Vosdonk, een van de grootste aaneengesloten bedrijventerreinen van Brabant: wij houden Etten-Leur zakelijk schoon.",
+      "Vosdonk ligt aan de westkant van Etten-Leur, direct aan de A58, en is met zo'n 350 hectare het grote bedrijventerrein van de gemeente.",
   },
   teteringen: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Breda", "Oosterhout"],
-    bedrijventerreinen: "Bedrijvenpark de Posthoorn en Oosterhoutseweg",
-    b2bFocus: "zakelijke kantoorvilla's, praktijken en nieuwbouwopleveringen",
+    bedrijventerreinen: "de Oosterhoutseweg en het dorp",
+    b2bFocus: "kleinere kantoren, praktijken en nieuwbouwopleveringen",
     highlight:
-      "Van de kantoren rond de Oosterhoutseweg tot de bedrijfspanden op Bedrijvenpark de Posthoorn: ook in Teteringen bent u bij ons aan het juiste adres.",
+      "Teteringen is sinds 1997 een dorpswijk van Breda, aan de weg naar Oosterhout. Kantoren zitten hier vooral langs de Oosterhoutseweg en in het dorp.",
   },
   waalwijk: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Sprang-Capelle", "Waspik", "Drunen"],
-    bedrijventerreinen: "Haven I t/m VIII en Zanddonk",
-    b2bFocus: "hoofdkantoren en logistieke kantoren op Haven, showrooms en MKB",
+    bedrijventerreinen: "Haven en Zanddonk",
+    b2bFocus: "kantoren bij logistieke bedrijven op Haven, showrooms en mkb",
     highlight:
-      "Van de moderne bedrijven op Haven, een van de grootste bedrijventerreinen van de regio, tot Zanddonk en het centrum: wij houden zakelijk Waalwijk vlekkeloos schoon.",
+      "Bedrijventerrein Haven is uitgegroeid tot een logistiek centrum met een regionale functie; Zanddonk ligt bij de N261, vlak bij de A59.",
   },
   kaatsheuvel: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Loon op Zand", "De Moer", "Sprang-Capelle"],
-    bedrijventerreinen: "De Kets, Het Hoog en recreatiegebied Efteling",
-    b2bFocus: "hotels, vakantieparken, B&B's, horeca en MKB-kantoren",
+    bedrijventerreinen: "Bedrijvenpark Kaatsheuvel (voorheen De Kets)",
+    b2bFocus: "hotels, vakantieparken, B&B's, horeca en mkb-kantoren",
     highlight:
-      "Dankzij de Efteling kent Kaatsheuvel een ongekende dichtheid aan hotels, vakantieparken en horeca. Wij zorgen voor representatieve, hygiënische kamers en kantoorruimtes.",
+      "Kaatsheuvel is de thuisbasis van de Efteling, met veel hotels, vakantieparken en horeca in de omgeving. Bedrijfspanden zitten op Bedrijvenpark Kaatsheuvel aan de noordkant van het dorp.",
   },
   "alphen-chaam": {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Alphen", "Chaam", "Galder", "Strijbeek", "Bavel"],
-    bedrijventerreinen: "Baarleseweg (Alphen) en lokale dorpskernen",
-    b2bFocus: "recreatieparken, groepsaccommodaties en lokale MKB-kantoren",
+    bedrijventerreinen: "Baarleseweg-Noord (Chaam)",
+    b2bFocus: "recreatieparken, groepsaccommodaties en lokale mkb-kantoren",
     highlight:
-      "Van recreatie- en groepsaccommodaties in de buitengebieden tot de lokale ondernemers en kantoren in Alphen en Chaam: wij leveren betrouwbare schoonmaak op maat.",
+      "Een landelijke gemeente met recreatieparken in het buitengebied en een klein bedrijventerrein, Baarleseweg-Noord in Chaam.",
   },
   dongen: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["'s Gravenmoer", "Dongen-Vaart", "Klein-Dongen"],
     bedrijventerreinen: "Tichelrijt en De Wildert",
-    b2bFocus: "MKB-bedrijfspanden op Tichelrijt, kantoren en praktijken",
+    b2bFocus: "mkb-bedrijfspanden op Tichelrijt, kantoren en praktijken",
     highlight:
-      "Zowel op bedrijventerrein Tichelrijt en De Wildert als in het centrum van Dongen zorgen wij voor een brandschoon en professioneel visitekaartje voor uw onderneming.",
+      "Tichelrijt is een groot, gemengd bedrijventerrein langs het Wilhelminakanaal; De Wildert is kleinschaliger, met een paar grote bedrijven.",
   },
   drimmelen: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Made", "Terheijden", "Hooge Zwaluwe", "Lage Zwaluwe", "Wagenberg"],
-    bedrijventerreinen: "Brieltgenspolder (Made) en jachthavengebied Biesbosch",
-    b2bFocus: "kantoren in Made en Terheijden, jachthaven-horeca en recreatieverblijven",
+    bedrijventerreinen: "Brieltjenspolder en Stuivezand (Made)",
+    b2bFocus: "kantoren in Made en Terheijden, bedrijfspanden en recreatieverblijven bij de Biesbosch",
     highlight:
-      "Gelegen aan de Biesbosch bedienen wij met trots de kantoren op de Brieltgenspolder in Made, lokale praktijken en recreatielocaties in Drimmelen en Terheijden.",
+      "De meeste bedrijven zitten in Made, op Brieltjenspolder langs de A59 en op Stuivezand; Drimmelen zelf ligt aan de Biesbosch.",
   },
   geertruidenberg: {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Raamsdonksveer", "Raamsdonk"],
-    bedrijventerreinen: "Dombosch (Raamsdonksveer) en Centraleweg",
-    b2bFocus: "kantoor- en bedrijfspanden op Dombosch langs de A27/A59",
+    bedrijventerreinen: "Dombosch I en II (Raamsdonksveer)",
+    b2bFocus: "kantoor- en bedrijfspanden op Dombosch bij knooppunt Hooipolder (A27/A59)",
     highlight:
-      "Van het historische centrum van Geertruidenberg tot het grote zakelijke bedrijventerrein Dombosch in Raamsdonksveer: wij werken met een vaste ploeg en duidelijke afspraken.",
+      "Van de historische vestingstad Geertruidenberg tot Dombosch in Raamsdonksveer, met zo'n 165 hectare een van de grootste bedrijventerreinen in de regio.",
   },
   "gilze-en-rijen": {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Gilze", "Rijen", "Hulten", "Molenschot"],
-    bedrijventerreinen: "Haansberg (Rijen) en Broekakkers (Gilze)",
-    b2bFocus: "MKB-kantoren, bedrijfspanden en recreatieparken tussen Breda en Tilburg",
+    bedrijventerreinen: "De Haansberg (Rijen), Broekakkers (Gilze) en Midden-Brabant Poort",
+    b2bFocus: "mkb-kantoren, bedrijfspanden en luchtvaartgerelateerde bedrijven tussen Breda en Tilburg",
     highlight:
-      "Dankzij de centrale ligging tussen Breda en Tilburg en de zakelijke bedrijventerreinen Haansberg en Broekakkers bieden wij uiterst snelle en flexibele diensten.",
+      "Tussen Breda en Tilburg: De Haansberg in Rijen, met bedrijven uit de luchtvaartsector op het voormalige Ericsson-terrein, Broekakkers in Gilze en Midden-Brabant Poort langs de A58.",
   },
   "loon-op-zand": {
     cluster: "Breda, Oosterhout & Noord-Brabant",
     omgeving: ["Kaatsheuvel", "De Moer"],
-    bedrijventerreinen: "De Spoel en de Loonse en Drunense Duinen",
+    bedrijventerreinen: "De Hoogt",
     b2bFocus: "hotels, verblijfsrecreatie, zorgpraktijken en lokale kantoren",
     highlight:
-      "Naast de sterke hotel- en recreatiesector rondom de Loonse en Drunense Duinen verzorgen wij de hoogwaardige kantoor- en praktijkschoonmaak voor het MKB in Loon op Zand.",
+      "Aan de rand van Nationaal Park De Loonse en Drunense Duinen, met de meeste bedrijfspanden op bedrijventerrein De Hoogt.",
   },
 };
 
@@ -314,20 +314,36 @@ export const REMOVED_TOWNS: readonly string[] = [
 ];
 
 /**
- * Alleen deze plaatsen hebben eigen dienstpagina's (/kantoorschoonmaak/{plaats},
- * /medische-schoonmaak/{plaats}, /opleveringsschoonmaak/{plaats}, /short-stay/{plaats}),
- * omdat er unieke lokale tekst voor is. Alle andere plaatsen hebben alleen
- * /schoonmaakbedrijf/{plaats}; hun oude dienstpagina's sturen daar permanent naartoe
- * (middleware.ts). Een plaats toevoegen? Schrijf eerst unieke tekst in lib/regio-overrides.ts.
+ * Per dienst: welke plaatsen een eigen pagina /{dienst}/{plaats} hebben, omdat er unieke
+ * lokale tekst voor is (lib/regio-overrides.ts). Een dienstpagina in een plaats die hier
+ * niet staat, stuurt permanent naar /schoonmaakbedrijf/{plaats} (middleware.ts).
+ * Een plaats toevoegen? Schrijf eerst unieke tekst met echte, controleerbare feiten.
  */
-export const SERVICE_PAGE_TOWNS: readonly string[] = ["barneveld", "ede", "amersfoort", "veenendaal"];
+const KERN = ["barneveld", "ede", "amersfoort", "veenendaal"] as const;
+const BRABANT_KANTOOR = [
+  "oosterhout", "breda", "teteringen", "dongen", "geertruidenberg", "drimmelen", "tilburg",
+  "etten-leur", "waalwijk", "kaatsheuvel", "loon-op-zand", "gilze-en-rijen", "alphen-chaam",
+] as const;
 
-export function hasServicePages(slug: string): boolean {
-  return Boolean(regioData[slug]) && !regioData[slug].hubOnly && SERVICE_PAGE_TOWNS.includes(slug);
+export const SERVICE_PAGES: Record<string, readonly string[]> = {
+  kantoorschoonmaak: [...KERN, ...BRABANT_KANTOOR],
+  "medische-schoonmaak": KERN,
+  opleveringsschoonmaak: KERN,
+  "short-stay": KERN,
+};
+
+/** Heeft deze plaats een eigen pagina voor deze dienst? */
+export function hasServicePage(service: string, slug: string): boolean {
+  return Boolean(regioData[slug]) && !regioData[slug].hubOnly && Boolean(SERVICE_PAGES[service]?.includes(slug));
 }
 
-export function getServiceRegioSlugs(): string[] {
-  return Object.keys(regioData).filter(hasServicePages);
+/** Heeft deze plaats voor minstens één dienst een eigen pagina? */
+export function hasServicePages(slug: string): boolean {
+  return Object.keys(SERVICE_PAGES).some((service) => hasServicePage(service, slug));
+}
+
+export function getServiceRegioSlugs(service?: string): string[] {
+  return Object.keys(regioData).filter((slug) => (service ? hasServicePage(service, slug) : hasServicePages(slug)));
 }
 
 // Ongeveer het centrum van elke plaats in het kerngebied, voor "omliggende plaatsen".

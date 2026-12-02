@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { hasServicePages, regioData, REMOVED_TOWNS } from "@/lib/regios";
+import { hasServicePage, regioData, REMOVED_TOWNS } from "@/lib/regios";
 
 // 1. Stad-pagina's bestaan alleen in kleine letters (bijv. /schoonmaakbedrijf/barneveld).
 //    Varianten met hoofdletters sturen we permanent door, zodat Google één versie telt.
-// 2. Plaatsen zonder eigen dienstpagina's (zie SERVICE_PAGE_TOWNS in lib/regios.ts):
+// 2. Plaatsen zonder eigen pagina voor die dienst (zie SERVICE_PAGES in lib/regios.ts):
 //    /kantoorschoonmaak/{plaats} enz. gaan permanent naar /schoonmaakbedrijf/{plaats}.
 // 3. Plaatsen waar we niet meer werken (REMOVED_TOWNS): alle pagina's naar /werkgebied.
 // Alles in één stap, dus nooit een redirect-keten.
@@ -18,7 +18,7 @@ export function middleware(request: NextRequest) {
   const m = target.match(FOLDED_SERVICES);
   if (town && REMOVED_TOWNS.includes(town)) {
     target = "/werkgebied";
-  } else if (m && regioData[m[2]] && !hasServicePages(m[2])) {
+  } else if (m && regioData[m[2]] && !hasServicePage(m[1], m[2])) {
     target = `/schoonmaakbedrijf/${m[2]}`;
   }
 
