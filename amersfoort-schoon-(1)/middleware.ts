@@ -1,15 +1,25 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { hasServicePages, regioData } from "@/lib/regios";
 
-// Stad-pagina's bestaan alleen in kleine letters (bijv. /schoonmaakbedrijf/barneveld).
-// Varianten met hoofdletters (/schoonmaakbedrijf/Barneveld) sturen we permanent door,
-// zodat Google maar één versie van elke pagina telt.
+// 1. Stad-pagina's bestaan alleen in kleine letters (bijv. /schoonmaakbedrijf/barneveld).
+//    Varianten met hoofdletters sturen we permanent door, zodat Google één versie telt.
+// 2. Plaatsen zonder eigen dienstpagina's (zie SERVICE_PAGE_TOWNS in lib/regios.ts):
+//    /kantoorschoonmaak/{plaats} enz. gaan permanent naar /schoonmaakbedrijf/{plaats}.
+// Beide in één stap, dus nooit een redirect-keten.
+const FOLDED_SERVICES = /^\/(kantoorschoonmaak|medische-schoonmaak|opleveringsschoonmaak|short-stay)\/([a-z-]+)\/?$/;
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const lower = pathname.toLowerCase();
-  if (pathname === lower) return NextResponse.next();
+  let target = pathname.toLowerCase();
 
+  const m = target.match(FOLDED_SERVICES);
+  if (m && regioData[m[2]] && !hasServicePages(m[2])) {
+    target = `/schoonmaakbedrijf/${m[2]}`;
+  }
+
+  if (target === pathname) return NextResponse.next();
   const url = request.nextUrl.clone();
-  url.pathname = lower;
+  url.pathname = target;
   return NextResponse.redirect(url, 301);
 }
 

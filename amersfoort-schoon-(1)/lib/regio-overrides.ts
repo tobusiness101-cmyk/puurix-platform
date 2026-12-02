@@ -719,7 +719,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           {
             title: "Kantoren langs de A28",
             body: "Werkplekken, vergaderruimtes, pantry en sanitair, op vaste dagen en buiten kantoortijd waar nodig.",
-            href: "/kantoorschoonmaak/nijkerk",
+            href: "/kantoorschoonmaak",
           },
           {
             title: "Showrooms & bedrijfspanden",
@@ -728,12 +728,12 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           {
             title: "Praktijken",
             body: "Behandelkamers, wachtkamers en sanitair met vaste werkinstructies.",
-            href: "/medische-schoonmaak/nijkerk",
+            href: "/medische-schoonmaak",
           },
           {
             title: "Bouw- en opleveringsschoonmaak",
             body: "Nieuwbouw of verbouwing stofvrij en klaar voor gebruik opgeleverd.",
-            href: "/opleveringsschoonmaak/nijkerk",
+            href: "/opleveringsschoonmaak",
           },
         ],
       },
@@ -768,7 +768,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           {
             title: "Keizerswoert",
             body: "Aan de noordwestkant van Putten, langs het spoor Amersfoort–Zwolle. Kantoren, kantines en sanitair bij bedrijfspanden.",
-            href: "/kantoorschoonmaak/putten",
+            href: "/kantoorschoonmaak",
           },
           {
             title: "Hoge Eng",
@@ -777,7 +777,7 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           {
             title: "Hotels & vakantieparken",
             body: "Kamers, bungalows en algemene ruimtes, gepland rond uw wisseldagen.",
-            href: "/short-stay/putten",
+            href: "/short-stay",
           },
         ],
       },
@@ -816,17 +816,17 @@ export const regioOverrides: Record<string, RegioPageOverride> = {
           {
             title: "Veldzicht",
             body: "Kantoren, kantines en sanitair bij bedrijfspanden op Veldzicht-Noord en Veldzicht-Zuid.",
-            href: "/kantoorschoonmaak/ermelo",
+            href: "/kantoorschoonmaak",
           },
           {
             title: "Zorg & praktijken",
             body: "Behandelkamers, wachtkamers en sanitair met vaste werkinstructies en een planning rond uw spreekuren.",
-            href: "/medische-schoonmaak/ermelo",
+            href: "/medische-schoonmaak",
           },
           {
             title: "Hotels & vakantieparken",
             body: "Kamers, bungalows en algemene ruimtes, gepland rond uw wisseldagen.",
-            href: "/short-stay/ermelo",
+            href: "/short-stay",
           },
         ],
       },

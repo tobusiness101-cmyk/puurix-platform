@@ -417,8 +417,17 @@ export function getClusterCities(cluster: RegioCluster, excludeSlug?: string): s
 }
 
 /** Plaatsen die ook de vier dienstpagina's hebben (/kantoorschoonmaak/[plaats] enz.). */
+/**
+ * Alleen deze plaatsen hebben eigen dienstpagina's (/kantoorschoonmaak/{plaats},
+ * /medische-schoonmaak/{plaats}, /opleveringsschoonmaak/{plaats}, /short-stay/{plaats}),
+ * omdat er unieke lokale tekst voor is. Alle andere plaatsen hebben alleen
+ * /schoonmaakbedrijf/{plaats}; hun oude dienstpagina's sturen daar permanent naartoe
+ * (middleware.ts). Een plaats toevoegen? Schrijf eerst unieke tekst in lib/regio-overrides.ts.
+ */
+export const SERVICE_PAGE_TOWNS: readonly string[] = ["barneveld", "ede", "amersfoort", "veenendaal"];
+
 export function hasServicePages(slug: string): boolean {
-  return Boolean(regioData[slug]) && !regioData[slug].hubOnly;
+  return Boolean(regioData[slug]) && !regioData[slug].hubOnly && SERVICE_PAGE_TOWNS.includes(slug);
 }
 
 export function getServiceRegioSlugs(): string[] {
